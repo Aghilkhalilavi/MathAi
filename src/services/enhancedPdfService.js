@@ -78,6 +78,28 @@ function findBrowser() {
   return candidates.find(p => fs.existsSync(p)) || null;
 }
 
+// Optional Steel cloud browser: keep the local launch when STEEL_API_KEY is empty.
+async function launchOnSteel(launchLocal, connect) {
+  const key = process.env.STEEL_API_KEY?.trim()
+  if (!key) return launchLocal()
+  const { default: Steel } = await import('steel-sdk')
+  const steel = new Steel({ steelAPIKey: key, maxRetries: 0 })
+  const session = await steel.sessions.create({ timeout: 900000, inactivityTimeout: 300000 }, { maxRetries: 0 })
+  const release = () => steel.sessions.release(session.id)
+  try {
+    const b = await connect(session.websocketUrl)
+    let closed = false
+    return Object.assign(b, {close: async () => {
+      if (closed) return
+      closed = true
+      try { await b.disconnect() } finally { await release() }
+    }})
+  } catch {
+    await release()
+    throw new Error('Steel connection failed')
+  }
+}
+
 // ── Math expression evaluation for graphing ────────────────────
 function evaluateExpression(expr, x) {
   try {
@@ -610,17 +632,6 @@ export class EnhancedPDFGenerator {
     return { available: true, version: 'enhanced-puppeteer', compiler: this.executablePath };
   }
 
-  async _getBrowser() {
-    if (!this.browserPromise) {
-      this.browserPromise = puppeteer.launch({
-        executablePath: this.executablePath,
-        headless: true,
-        args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
-      });
-    }
-    return this.browserPromise;
-  }
-
   // ── Main generation method ───────────────────────────────────
   async generateFromSolution({ query, solution, title, author, metadata = {} }) {
     if (this.activeJobs >= this.maxConcurrent) {
@@ -663,30 +674,40 @@ export class EnhancedPDFGenerator {
       fs.writeFileSync(htmlPath, html, 'utf8');
 
       // ── Render PDF ────────────────────────────────────────────
-      const browser = await this._getBrowser();
-      page = await browser.newPage();
-      await page.goto('file:///' + htmlPath.replace(/\\/g, '/'), { waitUntil: 'networkidle0', timeout: 30000 });
-      await page.evaluate(() => document.fonts.ready);
+      const browser = await launchOnSteel(
+        () => puppeteer.launch({
+          executablePath: this.executablePath,
+          headless: true,
+          args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+        }),
+        url => puppeteer.connect({ browserWSEndpoint: url })
+      );
+      try {
+        page = await browser.newPage();
+        await page.goto('file:///' + htmlPath.replace(/\\/g, '/'), { waitUntil: 'networkidle0', timeout: 30000 });
+        await page.evaluate(() => document.fonts.ready);
 
-      // Wait for Plotly to render if present
-      if (graphData) {
-        await page.waitForFunction(() => {
-          const el = document.getElementById('plotly-graph');
-          return el && el.children.length > 0;
-        }, { timeout: 5000 }).catch(() => {});
-      }
+        // Wait for Plotly to render if present
+        if (graphData) {
+          await page.waitForFunction(() => {
+            const el = document.getElementById('plotly-graph');
+            return el && el.children.length > 0;
+          }, { timeout: 5000 }).catch(() => {});
+        }
 
-      const buf = Buffer.from(await page.pdf({
-        format: 'A4',
-        printBackground: true,
-        margin: { top: '0mm', bottom: '14mm', left: '0mm', right: '0mm' },
-      }));
+        const buf = Buffer.from(await page.pdf({
+          format: 'A4',
+          printBackground: true,
+          margin: { top: '0mm', bottom: '14mm', left: '0mm', right: '0mm' },
+        }));
 
-      const sizeMB = buf.length / 1024 / 1024;
-      if (sizeMB > this.maxFileSizeMB) throw new Error(`PDF بیش از حد بزرگ: ${sizeMB.toFixed(1)}MB`);
+        const sizeMB = buf.length / 1024 / 1024;
+        if (sizeMB > this.maxFileSizeMB) throw new Error(`PDF بیش از حد بزرگ: ${sizeMB.toFixed(1)}MB`);
 
-      this.stats.total++;
-      return buf;
+        this.stats.total++;
+        return buf;
+
+      } finally { await browser.close() }
 
     } catch (err) {
       this.stats.errors++;
@@ -724,20 +745,30 @@ export class EnhancedPDFGenerator {
       htmlPath = path.join(RENDER_DIR, `render-img-${Date.now()}-${Math.random().toString(36).slice(2)}.html`);
       fs.writeFileSync(htmlPath, html, 'utf8');
 
-      const browser = await this._getBrowser();
-      page = await browser.newPage();
-      await page.setViewport({ width: 760, height: 900 });
-      await page.goto('file:///' + htmlPath.replace(/\\/g, '/'), { waitUntil: 'networkidle0', timeout: 30000 });
-      await page.evaluate(() => document.fonts.ready);
+      const browser = await launchOnSteel(
+        () => puppeteer.launch({
+          executablePath: this.executablePath,
+          headless: true,
+          args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+        }),
+        url => puppeteer.connect({ browserWSEndpoint: url })
+      );
+      try {
+        page = await browser.newPage();
+        await page.setViewport({ width: 760, height: 900 });
+        await page.goto('file:///' + htmlPath.replace(/\\/g, '/'), { waitUntil: 'networkidle0', timeout: 30000 });
+        await page.evaluate(() => document.fonts.ready);
 
-      if (graphData) {
-        await page.waitForFunction(() => {
-          const el = document.getElementById('plotly-graph');
-          return el && el.children.length > 0;
-        }, { timeout: 5000 }).catch(() => {});
-      }
+        if (graphData) {
+          await page.waitForFunction(() => {
+            const el = document.getElementById('plotly-graph');
+            return el && el.children.length > 0;
+          }, { timeout: 5000 }).catch(() => {});
+        }
 
-      return Buffer.from(await page.screenshot({ type: 'png', fullPage: true }));
+        return Buffer.from(await page.screenshot({ type: 'png', fullPage: true }));
+      } finally { await browser.close() }
+
     } catch (err) {
       throw new Error(`خطا در ساختِ عکسِ راه‌حل: ${err.message}`);
     } finally {
