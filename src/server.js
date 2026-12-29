@@ -688,9 +688,12 @@ try {
   // another port, etc.) while still being a concrete, credential-compatible origin.
   const corsOrigins = process.env.CORS_ORIGINS
     ? process.env.CORS_ORIGINS.split(',').map(o => o.trim())
-    : (process.env.NODE_ENV === 'production'
-        ? (() => { console.error('❌  CORS_ORIGINS MUST be set in production!'); console.error('   Set CORS_ORIGINS=https://yourdomain.com in .env'); process.exit(1); })()
-        : /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/);
+    // Render sets RENDER_EXTERNAL_URL (https://<service>.onrender.com) automatically.
+    : process.env.RENDER_EXTERNAL_URL
+      ? [process.env.RENDER_EXTERNAL_URL, /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/]
+      : (process.env.NODE_ENV === 'production'
+          ? (() => { console.error('❌  CORS_ORIGINS MUST be set in production!'); console.error('   Set CORS_ORIGINS=https://yourdomain.com in .env'); process.exit(1); })()
+          : /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/);
 
   app.use(cors({
     origin: corsOrigins,
