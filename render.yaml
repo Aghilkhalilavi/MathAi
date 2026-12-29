@@ -1,0 +1,18 @@
+# Render Blueprint — deploy "ریاضی‌یار" (Math Solver AI) as a web service.
+# Usage: Render Dashboard → New → Blueprint → pick this repo (Aghilkhalilavi/MathAi).
+# Render asks for the two secret values during setup (sync: false).
+services:
+  - type: web
+    name: mathai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
