@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>پشتیبانی — ریاضی‌یار</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body::before{content:'';position:fixed;inset:0;background:url('/images/bg-profile.svg') center/cover no-repeat;opacity:.35;z-index:-1;pointer-events:none}
+.support-wrap{max-width:900px;margin:0 auto;padding:1.5rem 1rem}
+.page-hero{padding:2rem 0 1.5rem;text-align:center}
+.page-hero h1{font-size:1.9rem;font-weight:900;color:var(--ink)}
+
+/* ── Ticket list ── */
+.ticket-card{background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:var(--r-xl);padding:1rem 1.25rem;margin-bottom:.75rem;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:1rem}
+.ticket-card:hover{transform:translateY(-2px);box-shadow:var(--sh-lg)}
+.tk-icon{width:46px;height:46px;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.tk-icon.open{background:#eff6ff}
+.tk-icon.answered{background:var(--moss-bg)}
+.tk-icon.closed{background:var(--paper-2)}
+.tk-info{flex:1;min-width:0}
+.tk-subject{font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-meta{font-size:.75rem;color:var(--ink-3);margin-top:2px}
+.status-badge{font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:50px}
+.badge-open{background:#eff6ff;color:#1d4ed8}
+.badge-answered{background:var(--moss-bg);color:var(--moss)}
+.badge-closed{background:var(--paper-2);color:var(--ink-3)}
+
+/* ── Avatar ── */
+.avatar-circle{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.75rem;background:var(--moss);flex-shrink:0;overflow:hidden}
+.avatar-circle img{width:100%;height:100%;object-fit:cover}
+
+/* ── Chat view ── */
+.chat-view{display:flex;flex-direction:column;height:calc(100dvh - 220px);max-height:640px}
+.chat-header{background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:1rem 1.25rem;display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;background:rgba(245,244,240,.85);display:flex;flex-direction:column;gap:.6rem}
+.msg-wrap{display:flex;flex-direction:column;max-width:75%}
+.msg-wrap.mine{align-self:flex-end;align-items:flex-end}
+.msg-wrap.theirs{align-self:flex-start;align-items:flex-start}
+.msg-bubble{padding:.65rem 1rem;border-radius:var(--r-xl);font-size:.9rem;line-height:1.6;word-break:break-word;white-space:pre-wrap}
+.msg-bubble.mine{background:var(--moss);color:#fff;border-bottom-right-radius:4px}
+.msg-bubble.theirs{background:rgba(255,255,255,.95);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg-bubble.admin-msg{border-right:3px solid var(--moss)}
+.msg-time{font-size:.65rem;color:var(--ink-3);margin-top:3px;padding:0 4px;display:flex;align-items:center;gap:.4rem}
+.msg-actions{display:none;gap:.3rem}
+.msg-wrap:hover .msg-actions{display:flex}
+.msg-actions button{background:none;border:none;color:var(--ink-3);font-size:.7rem;cursor:pointer;padding:0}
+.msg-actions button:hover{color:var(--moss)}
+.msg-attach img{max-width:220px;border-radius:var(--r-lg);margin-top:.4rem;display:block}
+.msg-attach audio{margin-top:.4rem;max-width:220px}
+.chat-input-area{background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:0 0 var(--r-xl) var(--r-xl);border-top:none;padding:1rem;display:flex;flex-direction:column;gap:.5rem;flex-shrink:0}
+.chat-input-row{display:flex;gap:.6rem;align-items:flex-end}
+.chat-input-area textarea{flex:1;border:1.5px solid var(--border);border-radius:var(--r-lg);padding:.65rem 1rem;font-family:var(--font);font-size:.92rem;resize:none;min-height:44px;max-height:120px;background:var(--paper);color:var(--ink);outline:none;transition:border-color .18s}
+.chat-input-area textarea:focus{border-color:var(--moss)}
+.send-btn{width:46px;height:46px;background:var(--moss);border:none;border-radius:50%;color:#fff;font-size:1.1rem;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.send-btn:hover{background:var(--moss-h);transform:scale(1.05)}
+.attach-row{display:flex;gap:.5rem;align-items:center}
+.attach-chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--paper-2);border-radius:50px;padding:.3rem .8rem;font-size:.75rem}
+.attach-chip .rm{cursor:pointer;color:#ef4444;font-weight:700}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+/* ── New ticket form ── */
+.new-ticket-card{background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:var(--r-xl);padding:1.5rem}
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--ink-3)}
+.empty-state .icon{font-size:3rem;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<div id="navbar-root"></div>
+
+<div class="support-wrap">
+  <div class="page-hero">
+    <div class="section-label mb-2">مرکز پشتیبانی</div>
+    <h1>💬 پشتیبانی ریاضی‌یار</h1>
+    <p style="color:var(--ink-2)">سوال یا مشکلی دارید؟ تیکت بزنید — در کمترین زمان پاسخ می‌گیرید</p>
+  </div>
+
+  <div id="alertBox" class="alert d-none mb-3"></div>
+
+  <!-- LIST VIEW -->
+  <div id="listView">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+      <div><strong>تیکت‌های شما</strong></div>
+      <button class="btn btn-moss" onclick="showNewForm()"><i class="bi bi-plus-lg me-1"></i> تیکت جدید</button>
+    </div>
+    <div id="ticketsList"><div class="empty-state"><div class="icon">⏳</div>در حال بارگذاری...</div></div>
+    <div class="d-flex justify-content-center mt-3" id="listPager"></div>
+  </div>
+
+  <!-- NEW TICKET FORM -->
+  <div id="newTicketForm" style="display:none">
+    <div class="new-ticket-card">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <button class="btn btn-outline-secondary btn-sm" onclick="showList()"><i class="bi bi-arrow-right"></i></button>
+        <h5 class="mb-0 fw-800">📝 تیکت جدید</h5>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">عنوان *</label>
+        <input type="text" class="form-control" id="tkSubject" placeholder="مثلاً: مشکل در حل مسئله انتگرال" maxlength="200">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">توضیحات *</label>
+        <textarea class="form-control" id="tkMessage" rows="5" maxlength="3000" placeholder="مشکل خود را با جزئیات کامل توضیح دهید..."></textarea>
+        <div class="form-text" id="tkMsgCount">۰ / ۳۰۰۰</div>
+      </div>
+      <div class="mb-3">
+        <div class="attach-row">
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="pickFile('newFile')"><i class="bi bi-paperclip me-1"></i>عکس/PDF</button>
+          <input type="file" id="newFile" accept="image/*,application/pdf" style="display:none" onchange="handleFile(event,'new')">
+          <span id="newAttachChip"></span>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-moss" id="submitTicketBtn" onclick="submitTicket()"><i class="bi bi-send-check me-1"></i> ارسال تیکت</button>
+        <button class="btn btn-outline-secondary" onclick="showList()">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT VIEW -->
+  <div id="chatView" style="display:none">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <button class="btn btn-outline-secondary btn-sm" onclick="showList()"><i class="bi bi-arrow-right"></i></button>
+      <span style="font-size:.8rem;color:var(--ink-3)" id="chatBreadcrumb">بازگشت به لیست</span>
+    </div>
+    <div class="chat-view">
+      <div class="chat-header">
+        <div id="chatStatusIcon" style="font-size:1.4rem">🎫</div>
+        <div style="flex:1;min-width:0">
+          <div class="fw-700" id="chatSubject" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">در حال بارگذاری...</div>
+          <div style="font-size:.75rem;color:var(--ink-3)" id="chatMeta"></div>
+        </div>
+        <div id="chatStatusBadge"></div>
+        <button class="btn btn-outline-secondary btn-sm" id="editTicketBtn" onclick="startEditTicket()" title="ویرایش عنوان/متن"><i class="bi bi-pencil"></i></button>
+        <button class="btn btn-outline-danger btn-sm" id="deleteTicketBtn" onclick="deleteTicket()" title="حذف تیکت"><i class="bi bi-trash"></i></button>
+        <button class="btn btn-outline-secondary btn-sm" id="closeTicketBtn" onclick="closeTicket()" style="display:none">
+          <i class="bi bi-x-circle me-1"></i> بستن تیکت
+        </button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="empty-state"><div class="icon">⏳</div>در حال بارگذاری پیام‌ها...</div>
+      </div>
+      <div class="chat-input-area" id="chatInputArea">
+        <div class="attach-row">
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="pickFile('msgFile')"><i class="bi bi-paperclip"></i></button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="msgRecBtn" onclick="toggleRecord()"><i class="bi bi-mic"></i></button>
+          <input type="file" id="msgFile" accept="image/*,application/pdf" style="display:none" onchange="handleFile(event,'msg')">
+          <span id="msgAttachChip"></span>
+        </div>
+        <div class="chat-input-row">
+          <textarea id="msgInput" placeholder="پیام خود را بنویسید..." rows="1" oninput="autoResize(this)"></textarea>
+          <button class="send-btn" onclick="sendMessage()"><i class="bi bi-send-fill"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index:9999">
+  <div id="toast" class="toast text-bg-dark rounded-pill" data-bs-delay="3000">
+    <div class="toast-body fw-600 text-center" id="toastMsg"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/navbar.js"></script>
+<script>
+const tk = localStorage.getItem('tk');
+let currentTicketId = null;
+let detailVersion = 0;
+let currentPage = 1;
+let currentUserId = null;
+let isAdminUser = false;
+let currentTicketData = null;
+let currentMessagesData = [];
+let pollTimer = null;
+let listPollTimer = null;
+let knownTicketState = {}; // id -> {messageCount, status} — برای تشخیص تغییر در نظرسنجی لیست
+const pending = { new: null, msg: null };
+let recorder = null;
+
+if (!tk) { location.href = '/login.html?next=/support.html'; }
+
+(async function loadMe() {
+  try {
+    const r = await fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + tk } });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (d?.ok && d.user) {
+      currentUserId = d.user.id;
+      // پیدا شد ۲۰۲۶-۰۹-۰۴ در گزارشِ کاربر — تبِ پشتیبانیِ سایت همیشه فقط
+      // تیکت‌هایِ خودِ همون حساب رو می‌دید، حتی برایِ ادمین — یعنی تیکت‌هایِ
+      // ساخته‌شده از رباتِ تلگرام/بله (که userId جدایی دارن مگر لینک شده
+      // باشن) اصلاً دیده نمی‌شدن. بک‌اند از قبل ?all=true رو برایِ ادمین
+      // پشتیبانی می‌کرد، فقط اینجا صداش نمی‌زدیم
+      isAdminUser = !!d.user.isAdmin;
+      if (isAdminUser) loadTickets(currentPage);
+    }
+  } catch {}
+})();
+
+function toast(msg, type) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.className = 'toast rounded-pill text-bg-' + (type || 'dark');
+  new bootstrap.Toast(t).show();
+}
+
+async function api(url, method, body) {
+  const opts = { headers: { 'Authorization': 'Bearer ' + tk } };
+  if (method) opts.method = method;
+  if (body) { opts.body = JSON.stringify(body); opts.headers['Content-Type'] = 'application/json'; }
+  try {
+    const r = await fetch(url, { ...opts, signal: AbortSignal.timeout(20000) });
+    return await r.json();
+  } catch {
+    return { ok: false, error: 'ارتباط با سرور برقرار نشد. دوباره تلاش کنید.' };
+  }
+}
+
+function stopPolling() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+function stopListPolling() { if (listPollTimer) { clearInterval(listPollTimer); listPollTimer = null; } }
+
+// ── صدای اعلان — یک بیپ کوتاه تولیدشده با Web Audio، بدون نیاز به فایل صوتی ──
+function playNotifySound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type = 'sine';
+    o.frequency.setValueAtTime(880, ctx.currentTime);
+    g.gain.setValueAtTime(0.15, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    o.start();
+    o.stop(ctx.currentTime + 0.35);
+  } catch {}
+}
+
+// ── Views ──────────────────────────────────────────────────────
+function showList() {
+  detailVersion++;
+  stopPolling();
+  document.getElementById('listView').style.display = '';
+  document.getElementById('newTicketForm').style.display = 'none';
+  document.getElementById('chatView').style.display = 'none';
+  currentTicketId = null;
+  loadTickets(currentPage);
+  stopListPolling();
+  listPollTimer = setInterval(() => loadTickets(currentPage, true), 15000);
+}
+function showNewForm() {
+  stopPolling();
+  detailVersion++;
+  currentTicketId = null;
+  stopListPolling();
+  document.getElementById('listView').style.display = 'none';
+  document.getElementById('newTicketForm').style.display = '';
+  document.getElementById('chatView').style.display = 'none';
+}
+function showChat(ticketId) {
+  stopListPolling();
+  document.getElementById('listView').style.display = 'none';
+  document.getElementById('newTicketForm').style.display = 'none';
+  document.getElementById('chatView').style.display = '';
+  openTicket(ticketId);
+}
+
+// ── Load tickets ───────────────────────────────────────────────
+const STATUS_ICON = { open:'🟡', answered:'🔵', closed:'⬜' };
+const STATUS_FA = { open:'باز', answered:'پاسخ‌داده‌شده', closed:'بسته' };
+
+async function loadTickets(page, isPoll) {
+  page = page || 1; currentPage = page;
+  const data = await api('/api/support/questions?page=' + page + '&limit=15' + (isAdminUser ? '&all=true' : ''));
+  const list = document.getElementById('ticketsList');
+  const items = data?.items || [];
+
+  // در حالت نظرسنجی (isPoll)، اگر پیام جدیدی روی هر تیکتی اضافه شده باشد
+  // (messageCount بیشتر از آخرین باری که دیدیم) صدای اعلان پخش می‌شود
+  if (isPoll) {
+    const changed = items.filter(t => {
+      const prev = knownTicketState[t.id];
+      return prev && (t.messageCount || 0) > prev.messageCount;
+    });
+    if (changed.length) {
+      playNotifySound();
+      toast('💬 پیام جدید در یکی از تیکت‌های شما', 'info');
+      changed.forEach(t => window.pushNotification?.(`تیکت «${t.title}»`, 'پشتیبانی'));
+    }
+  }
+  for (const t of items) knownTicketState[t.id] = { messageCount: t.messageCount || 0, status: t.status };
+
+  if (!items.length) {
+    list.innerHTML = '<div class="empty-state"><div class="icon">🎫</div><div>هنوز تیکتی ارسال نکردی</div><div class="small mt-1">با زدن «تیکت جدید» شروع کن</div></div>';
+    document.getElementById('listPager').innerHTML = '';
+    return;
+  }
+
+  list.innerHTML = items.map(t => `
+    <div class="ticket-card" onclick="showChat('${t.id}')">
+      <div class="tk-icon ${t.status}">${STATUS_ICON[t.status]||'🎫'}</div>
+      <div class="tk-info">
+        <div class="tk-subject">${esc(t.title)}${isAdminUser ? ` <span class="text-secondary small">— ${esc(t.authorName || 'کاربر')}</span>` : ''}</div>
+        <div class="tk-meta">${fmtDate(t.createdAt)} · ${t.messageCount || 0} پیام</div>
+      </div>
+      <span class="status-badge badge-${t.status}">${STATUS_FA[t.status]||t.status}</span>
+    </div>`).join('');
+
+  const total = data.total || 0;
+  const pages = Math.ceil(total / 15);
+  const pager = document.getElementById('listPager');
+  pager.innerHTML = '';
+  if (pages > 1) {
+    for (let p = 1; p <= pages; p++) {
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-sm ' + (p === page ? 'btn-moss' : 'btn-outline-secondary');
+      btn.style.margin = '0 2px';
+      btn.textContent = p;
+      btn.onclick = () => loadTickets(p);
+      pager.appendChild(btn);
+    }
+  }
+}
+
+// ── Open ticket (chat) ─────────────────────────────────────────
+async function openTicket(ticketId) {
+  stopPolling();
+  const version = ++detailVersion;
+  currentTicketId = ticketId;
+  document.getElementById('chatMessages').innerHTML = '<div class="empty-state"><div class="icon">⏳</div>بارگذاری...</div>';
+  document.getElementById('chatSubject').textContent = '...';
+
+  const data = await api('/api/support/questions/' + ticketId);
+  if (version !== detailVersion) return;
+  if (!data?.ok) { toast(data?.error || 'خطا در بارگذاری تیکت', 'danger'); showList(); return; }
+
+  renderTicketHeader(data.question);
+  currentMessagesData = data.messages || [];
+  renderMessages();
+
+  stopPolling();
+  pollTimer = setInterval(refreshMessages, 8000);
+}
+
+async function refreshMessages() {
+  const version = detailVersion;
+  if (!currentTicketId) return;
+  const data = await api('/api/support/questions/' + currentTicketId);
+  if (version !== detailVersion) return;
+  if (!data?.ok) return;
+
+  // پیام‌های واقعاً جدید (که قبلاً ندیده بودیم) و از طرف خودمان نیستند → اعلان صدادار
+  const prevIds = new Set(currentMessagesData.map(m => m.id));
+  const newOnes = (data.messages || []).filter(m => !prevIds.has(m.id) && !(currentUserId && m.userId === currentUserId));
+
+  renderTicketHeader(data.question);
+  currentMessagesData = data.messages || [];
+  renderMessages();
+
+  if (newOnes.length) {
+    playNotifySound();
+    const senderName = newOnes[0].isAdmin ? 'پشتیبانی' : (newOnes[0].authorName || 'کاربر');
+    toast(`💬 پیام جدید از ${senderName}`, 'info');
+    window.pushNotification?.(newOnes[0].body?.slice(0, 80) || 'پیام جدید', senderName);
+  }
+}
+
+function renderTicketHeader(ticket) {
+  currentTicketData = ticket;
+  document.getElementById('chatSubject').textContent = ticket.title;
+  document.getElementById('chatStatusIcon').textContent = STATUS_ICON[ticket.status] || '🎫';
+  document.getElementById('chatBreadcrumb').textContent = ticket.title;
+  document.getElementById('chatMeta').textContent = fmtDate(ticket.createdAt);
+  document.getElementById('chatStatusBadge').innerHTML = `<span class="status-badge badge-${ticket.status}">${STATUS_FA[ticket.status]||ticket.status}</span>`;
+
+  const canClose = ticket.status !== 'closed';
+  document.getElementById('closeTicketBtn').style.display = canClose ? '' : 'none';
+  document.getElementById('chatInputArea').style.display = canClose ? '' : 'none';
+}
+
+// ── Render messages ────────────────────────────────────────────
+function renderMessages() {
+  const container = document.getElementById('chatMessages');
+  if (!currentMessagesData.length) {
+    container.innerHTML = `<div class="detail-body" style="padding:1rem">${esc(currentTicketData.body)}</div>` +
+      '<div class="empty-state"><div class="icon">💬</div>هنوز پاسخی نیست</div>';
+    return;
+  }
+  const wasAtBottom = container.scrollTop + container.clientHeight >= container.scrollHeight - 30;
+  container.innerHTML = `<div class="msg-wrap theirs"><div class="msg-bubble theirs">${esc(currentTicketData.body)}</div>
+      <div class="msg-time">${esc(currentTicketData.authorName||'شما')} · ${fmtTime(currentTicketData.createdAt)}</div></div>` +
+    currentMessagesData.map(m => buildMsgHTML(m)).join('');
+  if (wasAtBottom || currentMessagesData.length <= 1) container.scrollTop = container.scrollHeight;
+}
+
+function buildMsgHTML(m) {
+  const isMine = currentUserId && m.userId === currentUserId;
+  const cls  = isMine ? 'mine' : 'theirs';
+  const name = m.isAdmin ? '🛡️ پشتیبانی' : (isMine ? 'شما' : (m.authorName || 'کاربر'));
+  const time = fmtTime(m.createdAt);
+  const attach = m.image ? attachmentHtml(m.image, m.attachmentType) : '';
+  return `<div class="msg-wrap ${cls}">
+    <div class="msg-bubble ${cls} ${m.isAdmin ? 'admin-msg' : ''}">${esc(m.body)}${attach}</div>
+    <div class="msg-time">
+      <span>${esc(name)} · ${time}</span>
+      ${isMine ? `<span class="msg-actions">
+        <button onclick="startEditMessage('${m.id}')"><i class="bi bi-pencil"></i></button>
+        <button onclick="deleteMessage('${m.id}')"><i class="bi bi-trash"></i></button>
+      </span>` : ''}
+    </div>
+  </div>`;
+}
+
+function attachmentHtml(src, type) {
+  if (!src) return '';
+  if (type === 'image') return `<div class="msg-attach"><img src="${src}" alt="پیوست"></div>`;
+  if (type === 'audio') return `<div class="msg-attach"><audio controls src="${src}"></audio></div>`;
+  if (type === 'pdf') return `<div class="msg-attach"><a href="${src}" target="_blank">📄 مشاهده PDF</a></div>`;
+  return '';
+}
+
+// ── New ticket ─────────────────────────────────────────────────
+document.getElementById('tkMessage')?.addEventListener('input', function() {
+  document.getElementById('tkMsgCount').textContent = this.value.length + ' / ۳۰۰۰';
+});
+
+async function submitTicket() {
+  const title  = document.getElementById('tkSubject').value.trim();
+  const body  = document.getElementById('tkMessage').value.trim();
+
+  if (title.length < 5) { toast('عنوان باید حداقل ۵ کاراکتر باشد', 'warning'); return; }
+  if (body.length < 10) { toast('توضیحات باید حداقل ۱۰ کاراکتر باشد', 'warning'); return; }
+
+  const btn = document.getElementById('submitTicketBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>در حال ارسال...';
+
+  const payload = { title, body };
+  if (pending.new) payload.image = pending.new.dataUri;
+
+  const data = await api('/api/support/questions', 'POST', payload);
+  btn.disabled = false; btn.innerHTML = '<i class="bi bi-send-check me-1"></i> ارسال تیکت';
+
+  if (data?.ok) {
+    toast('✅ تیکت با موفقیت ارسال شد', 'success');
+    document.getElementById('tkSubject').value = '';
+    document.getElementById('tkMessage').value = '';
+    pending.new = null;
+    document.getElementById('newAttachChip').innerHTML = '';
+    showChat(data.id);
+  } else {
+    toast(data?.error || 'خطا در ارسال', 'danger');
+  }
+}
+
+// ── Edit / delete ticket ───────────────────────────────────────
+function startEditTicket() {
+  const t = currentTicketData;
+  document.getElementById('chatMessages').insertAdjacentHTML('afterbegin', `
+    <div class="new-ticket-card" id="editTicketForm">
+      <div class="mb-2">
+        <label class="form-label">عنوان</label>
+        <input type="text" class="form-control" id="editTkTitle" maxlength="200" value="${escAttr(t.title)}">
+      </div>
+      <div class="mb-2">
+        <label class="form-label">متن</label>
+        <textarea class="form-control" id="editTkBody" rows="4" maxlength="3000">${esc(t.body)}</textarea>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-moss btn-sm" onclick="saveEditTicket()">ذخیره</button>
+        <button class="btn btn-outline-secondary btn-sm" onclick="renderMessages()">انصراف</button>
+      </div>
+    </div>`);
+}
+
+async function saveEditTicket() {
+  const title = document.getElementById('editTkTitle').value.trim();
+  const body = document.getElementById('editTkBody').value.trim();
+  if (title.length < 5 || body.length < 10) { toast('عنوان یا متن خیلی کوتاه است', 'warning'); return; }
+  const data = await api('/api/support/questions/' + currentTicketId, 'PATCH', { title, body });
+  if (data?.ok) { toast('✅ ویرایش شد', 'success'); renderTicketHeader(data.question); renderMessages(); }
+  else toast(data?.error || 'خطا', 'danger');
+}
+
+async function deleteTicket() {
+  if (!confirm('این تیکت حذف شود؟')) return;
+  const data = await api('/api/support/questions/' + currentTicketId, 'DELETE');
+  if (data?.ok) { toast('حذف شد', 'success'); showList(); }
+  else toast(data?.error || 'خطا', 'danger');
+}
+
+// ── Messages: send / edit / delete ──────────────────────────────
+async function sendMessage() {
+  const input = document.getElementById('msgInput');
+  const body = input.value.trim();
+  if (!body && !pending.msg) return;
+
+  const payload = { body: body || ' ' };
+  if (pending.msg) payload.image = pending.msg.dataUri;
+
+  input.value = ''; input.style.height = 'auto';
+  const data = await api(`/api/support/questions/${currentTicketId}/messages`, 'POST', payload);
+  if (data?.ok) {
+    pending.msg = null;
+    document.getElementById('msgAttachChip').innerHTML = '';
+    refreshMessages();
+  } else {
+    toast(data?.error || 'خطا در ارسال پیام', 'danger');
+  }
+}
+
+function handleMsgKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+document.getElementById('msgInput')?.addEventListener('keydown', handleMsgKey);
+
+function startEditMessage(id) {
+  const m = currentMessagesData.find(x => x.id === id);
+  if (!m) return;
+  const wrap = [...document.querySelectorAll('.msg-wrap')].find(el => el.querySelector(`button[onclick="startEditMessage('${id}')"]`));
+  if (!wrap) return;
+  wrap.innerHTML = `
+    <textarea class="form-control mb-1" id="editMsgBody-${id}" rows="2">${esc(m.body)}</textarea>
+    <div class="d-flex gap-2">
+      <button class="btn btn-moss btn-sm" onclick="saveEditMessage('${id}')">ذخیره</button>
+      <button class="btn btn-outline-secondary btn-sm" onclick="renderMessages()">انصراف</button>
+    </div>`;
+}
+
+async function saveEditMessage(id) {
+  const body = document.getElementById('editMsgBody-' + id).value.trim();
+  if (!body) { toast('متن پیام خالی است', 'warning'); return; }
+  const data = await api(`/api/support/questions/${currentTicketId}/messages/${id}`, 'PATCH', { body });
+  if (data?.ok) { toast('✅ ویرایش شد', 'success'); refreshMessages(); }
+  else toast(data?.error || 'خطا', 'danger');
+}
+
+async function deleteMessage(id) {
+  if (!confirm('این پیام حذف شود؟')) return;
+  const data = await api(`/api/support/questions/${currentTicketId}/messages/${id}`, 'DELETE');
+  if (data?.ok) { toast('حذف شد', 'success'); refreshMessages(); }
+  else toast(data?.error || 'خطا', 'danger');
+}
+
+// ── Close ticket ───────────────────────────────────────────────
+async function closeTicket() {
+  if (!confirm('آیا می‌خواهید این تیکت را ببندید؟')) return;
+  const data = await api('/api/support/questions/' + currentTicketId + '/close', 'PATCH');
+  if (data?.ok) {
+    toast('تیکت بسته شد', 'success');
+    refreshMessages();
+  } else toast(data?.error || 'خطا', 'danger');
+}
+
+// ── Attachments: file picker ──────────────────────────────────
+function pickFile(inputId) { document.getElementById(inputId).click(); }
+
+function handleFile(evt, who) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const isImage = file.type.startsWith('image/');
+  const isPdf = file.type === 'application/pdf';
+  if (!isImage && !isPdf) { toast('فقط عکس یا PDF مجاز است', 'warning'); return; }
+  const maxBytes = isImage ? 2 * 1024 * 1024 : 8 * 1024 * 1024;
+  if (file.size > maxBytes) { toast(`حجم فایل بیش از ${Math.round(maxBytes/1024/1024)}MB است`, 'warning'); return; }
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    pending[who] = { dataUri: reader.result, kind: isImage ? 'image' : 'pdf' };
+    renderAttachChip(who, file.name);
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderAttachChip(who, label) {
+  const el = document.getElementById(who + 'AttachChip');
+  el.innerHTML = `<span class="attach-chip"><i class="bi bi-paperclip"></i>${esc(label)}<span class="rm" onclick="clearAttach('${who}')">✕</span></span>`;
+}
+function clearAttach(who) {
+  pending[who] = null;
+  document.getElementById(who + 'AttachChip').innerHTML = '';
+}
+
+// ── Attachments: voice recording ──────────────────────────────
+async function toggleRecord() {
+  if (recorder) { recorder.stop(); return; }
+  if (!navigator.mediaDevices?.getUserMedia) { toast('ضبط صدا در این مرورگر پشتیبانی نمی‌شود', 'warning'); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = [];
+    const mr = new MediaRecorder(stream);
+    mr.ondataavailable = e => chunks.push(e.data);
+    mr.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+      if (blob.size > 8 * 1024 * 1024) { toast('فایل صوتی خیلی بزرگ است', 'warning'); recorder = null; setRecBtn(false); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        pending.msg = { dataUri: reader.result, kind: 'audio' };
+        renderAttachChip('msg', 'پیام صوتی');
+      };
+      reader.readAsDataURL(blob);
+      recorder = null;
+      setRecBtn(false);
+    };
+    mr.start();
+    recorder = mr;
+    setRecBtn(true);
+  } catch {
+    toast('اجازهٔ دسترسی به میکروفون داده نشد', 'warning');
+  }
+}
+function setRecBtn(recording) {
+  const btn = document.getElementById('msgRecBtn');
+  btn.innerHTML = recording ? '<span class="rec-dot"></span>' : '<i class="bi bi-mic"></i>';
+  btn.className = 'btn btn-sm ' + (recording ? 'btn-danger' : 'btn-outline-secondary');
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+// ── Utils ──────────────────────────────────────────────────────
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s) { return esc(s).replace(/"/g,'&quot;'); }
+function fmtDate(d) { if (!d) return '—'; return new Date(d).toLocaleDateString('fa-IR'); }
+function fmtTime(d) {
+  if (!d) return '';
+  const dt = new Date(d);
+  return dt.toLocaleDateString('fa-IR') + ' ' + dt.toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadTickets(1);
+});
+</script>
+</body>
+</html>

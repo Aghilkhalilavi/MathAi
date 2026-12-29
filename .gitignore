@@ -1,0 +1,41 @@
+# Ignore files
+*.zip
+mathweb.zip
+node_modules/
+**/node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+*.log
+logs/
+server-error.log
+server-output.log
+
+# Local data / databases
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Editor / tool directories
+.vscode/
+.cursor/
+.hic/
+.claude/
+.kilocode/
+.freebuff/
+
+# Local scratch files
+/_*.mjs
+/_*.log*
+
+# Stray nested project folders (not part of this repo)
+/Math-Solver-AI-project/
+/math-web/

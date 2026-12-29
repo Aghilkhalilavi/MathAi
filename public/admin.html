@@ -1,0 +1,3567 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت — ریاضی‌یار</title>
+  
+  <!-- CSP -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bs-body-bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-wrap {
+      display: flex;
+      flex: 1;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 250px;
+      background: var(--ink);
+      color: rgba(255,255,255,.6);
+      padding: 1.5rem;
+      position: fixed;
+      top: 62px;
+      right: 0;
+      bottom: 0;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.3s ease;
+      border-left: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sidebar-brand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sidebar-brand .sigma {
+      width: 34px;
+      height: 34px;
+      background: var(--bs-success);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 2px;
+    }
+
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 1rem;
+      color: rgba(255,255,255,0.6);
+      border-radius: 0.75rem;
+      transition: all 0.15s;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .sidebar-menu a:hover {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+    }
+
+    .sidebar-menu a.active {
+      background: var(--bs-success);
+      color: #fff;
+    }
+
+    .sidebar-menu a .badge-sm {
+      margin-right: auto;
+      font-size: 0.6rem;
+      padding: 1px 7px;
+      border-radius: 50rem;
+      background: rgba(255,255,255,0.15);
+      font-weight: 700;
+    }
+
+    .sidebar-section {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.3);
+      margin: 1rem 0 0.5rem 0.5rem;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 89;
+    }
+
+    .sidebar-overlay.show {
+      display: block;
+    }
+
+    /* ── Main ── */
+    .admin-main {
+      margin-right: 250px;
+      flex: 1;
+      min-width: 0; /* اجازه بده flex item از عرض محتوای داخلی خودش (مثل نمودار میله‌ای) کوچک‌تر شود؛
+                       بدون این، محتوای پهن صفحه را از لبه چپ viewport بیرون می‌زند (باگ قبلی) */
+      padding: 1.5rem;
+      background: var(--bs-tertiary-bg);
+      min-height: calc(100vh - 62px);
+      overflow-x: hidden;
+    }
+
+    /* ── Topbar ── */
+    .admin-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--bs-border-color);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      overflow: hidden;
+    }
+
+    .admin-topbar h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .admin-topbar .subtitle {
+      font-size: 0.8rem;
+      color: var(--bs-secondary-color);
+      font-weight: 400;
+    }
+
+    .admin-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bs-success);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--bs-body-color);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.5rem;
+    }
+
+    .menu-toggle:hover {
+      background: var(--bs-tertiary-bg);
+    }
+
+    /* ── Panels ── */
+    .panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .panel-head h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Stat cards ── */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bs-body-bg);
+      padding: 1rem 1.25rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--bs-border-color);
+      transition: all 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .stat-card .val {
+      font-size: 1.6rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .stat-card .lbl {
+      font-size: 0.7rem;
+      color: var(--bs-secondary-color);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 0.5rem;
+    }
+
+    .stat-card .chg {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 50rem;
+      margin-top: 0.5rem;
+      display: inline-block;
+    }
+
+    .chg.up {
+      background: var(--bs-success-bg-subtle);
+      color: var(--bs-success);
+    }
+
+    .chg.down {
+      background: var(--bs-danger-bg-subtle);
+      color: var(--bs-danger);
+    }
+
+    /* ── Charts ── */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); /* minmax(0,..) لازم است تا گرید آیتم بتواند کوچک‌تر از محتوای داخلی‌اش شود */
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .chart-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-box {
+      background: var(--bs-body-bg);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .chart-box h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 100px;
+      overflow-x: auto; /* اگر تعداد روزها زیاد است، خود نمودار اسکرول شود نه کل صفحه (باگ قبلی) */
+      padding-bottom: 2px;
+    }
+
+    .bar-col {
+      min-width: 28px; /* از له‌شدن ستون‌ها جلوگیری می‌کند وقتی نمودار اسکرول‌پذیر است */
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 32px;
+      background: var(--bs-success);
+      border-radius: 3px 3px 0 0;
+      min-height: 3px;
+      opacity: 0.8;
+      transition: height 0.5s ease;
+      cursor: pointer;
+    }
+
+    .bar:hover {
+      opacity: 1;
+    }
+
+    .bar-lbl {
+      font-size: 0.55rem;
+      color: var(--bs-secondary-color);
+      text-align: center;
+      white-space: nowrap;
+      width: 100%;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--bs-body-bg);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      padding: 0.6rem 0.75rem;
+      text-align: right;
+      font-size: 0.7rem;
+      color: var(--bs-secondary-color);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--bs-border-color);
+      background: var(--bs-tertiary-bg);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--bs-border-color);
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: var(--bs-tertiary-bg);
+    }
+
+    /* ── Badges ── */
+    .badge-custom {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 50rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .badge-success {
+      background: var(--bs-success-bg-subtle);
+      color: var(--bs-success);
+    }
+
+    .badge-danger {
+      background: var(--bs-danger-bg-subtle);
+      color: var(--bs-danger);
+    }
+
+    .badge-info {
+      background: var(--bs-info-bg-subtle);
+      color: var(--bs-info);
+    }
+
+    .badge-warning {
+      background: var(--bs-warning-bg-subtle);
+      color: var(--bs-warning);
+    }
+
+    .badge-secondary {
+      background: var(--bs-tertiary-bg);
+      color: var(--bs-secondary-color);
+    }
+
+    /* ── Buttons ── */
+    .btn-sm-custom {
+      padding: 0.25rem 0.7rem;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: all 0.15s;
+      font-family: 'Vazirmatn', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .btn-sm-custom.success {
+      background: var(--bs-success-bg-subtle);
+      color: var(--bs-success);
+    }
+
+    .btn-sm-custom.success:hover {
+      background: var(--bs-success);
+      color: #fff;
+    }
+
+    .btn-sm-custom.danger {
+      background: var(--bs-danger-bg-subtle);
+      color: var(--bs-danger);
+    }
+
+    .btn-sm-custom.danger:hover {
+      background: var(--bs-danger);
+      color: #fff;
+    }
+
+    .btn-sm-custom.info {
+      background: var(--bs-info-bg-subtle);
+      color: var(--bs-info);
+    }
+
+    .btn-sm-custom.info:hover {
+      background: var(--bs-info);
+      color: #fff;
+    }
+
+    .btn-sm-custom.secondary {
+      background: var(--bs-tertiary-bg);
+      color: var(--bs-secondary-color);
+      border: 1px solid var(--bs-border-color);
+    }
+
+    .btn-sm-custom.secondary:hover {
+      background: var(--bs-border-color);
+      color: var(--bs-body-color);
+    }
+
+    .btn-sm-custom.warning {
+      background: var(--bs-warning-bg-subtle);
+      color: var(--bs-warning-text-emphasis, var(--bs-warning));
+    }
+
+    .btn-sm-custom.warning:hover {
+      background: var(--bs-warning);
+      color: #1a1a1a;
+    }
+
+    .btn-sm-custom:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bs-body-bg);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-head h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--bs-secondary-color);
+      border-radius: 0.5rem;
+      padding: 4px 8px;
+      transition: all 0.15s;
+    }
+
+    .modal-close:hover {
+      color: var(--bs-danger);
+      background: var(--bs-danger-bg-subtle);
+    }
+
+    /* ── Forms ── */
+    .fg {
+      margin-bottom: 1rem;
+    }
+
+    .fg label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--bs-secondary-color);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .fg input,
+    .fg select,
+    .fg textarea {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1.5px solid var(--bs-border-color);
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      background: var(--bs-tertiary-bg);
+      color: var(--bs-body-color);
+      font-family: 'Vazirmatn', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .fg input:focus,
+    .fg select:focus,
+    .fg textarea:focus {
+      outline: none;
+      border-color: var(--bs-success);
+      box-shadow: 0 0 0 3px var(--bs-success-bg-subtle);
+    }
+
+    .btn-primary-custom {
+      background: var(--bs-success);
+      color: #fff;
+      border: 2px solid var(--bs-success);
+      padding: 0.5rem 1.5rem;
+      font-weight: 700;
+      border-radius: 0.5rem;
+      transition: all 0.2s;
+      font-family: 'Vazirmatn', sans-serif;
+      cursor: pointer;
+    }
+
+    .btn-primary-custom:hover {
+      background: var(--bs-success-border-subtle);
+      border-color: var(--bs-success-border-subtle);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(26, 92, 58, 0.25);
+    }
+
+    .btn-secondary-custom {
+      background: var(--bs-tertiary-bg);
+      color: var(--bs-body-color);
+      border: 2px solid var(--bs-border-color);
+      padding: 0.5rem 1.5rem;
+      font-weight: 700;
+      border-radius: 0.5rem;
+      transition: all 0.2s;
+      font-family: 'Vazirmatn', sans-serif;
+      cursor: pointer;
+    }
+
+    .btn-secondary-custom:hover {
+      background: var(--bs-border-color);
+    }
+
+    /* ── Key Status ── */
+    .key-status {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: var(--bs-tertiary-bg);
+      border-radius: 0.5rem;
+      border: 1px solid var(--bs-border-color);
+      flex-wrap: wrap;
+    }
+
+    /* ── Pager ── */
+    .pager {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .pager button {
+      padding: 0.25rem 0.7rem;
+      border: 1.5px solid var(--bs-border-color);
+      border-radius: 0.5rem;
+      background: transparent;
+      cursor: pointer;
+      font-family: 'Vazirmatn', sans-serif;
+      color: var(--bs-body-color);
+      font-size: 0.85rem;
+      transition: all 0.15s;
+    }
+
+    .pager button:hover:not(:disabled) {
+      background: var(--bs-success-bg-subtle);
+      border-color: var(--bs-success);
+      color: var(--bs-success);
+    }
+
+    .pager button.active {
+      background: var(--bs-success);
+      color: #fff;
+      border-color: var(--bs-success);
+    }
+
+    .pager button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ── Empty state ── */
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--bs-secondary-color);
+    }
+
+    .empty-state .icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── Loading ── */
+    .loading-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      color: var(--bs-secondary-color);
+      gap: 0.75rem;
+    }
+
+    .spinner {
+      width: 2rem;
+      height: 2rem;
+      border: 3px solid var(--bs-border-color);
+      border-top-color: var(--bs-success);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── Toast ── */
+    .toast-custom {
+      background: var(--bs-dark);
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.75rem;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      transition: all 0.3s ease;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .toast-custom.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast-custom.success {
+      background: var(--bs-success);
+    }
+
+    .toast-custom.error {
+      background: var(--bs-danger);
+    }
+
+    .toast-custom.info {
+      background: var(--bs-dark);
+    }
+
+    /* ── Log Box ── */
+    .log-box {
+      background: var(--bs-dark);
+      color: var(--bs-light);
+      padding: 1rem;
+      border-radius: 0.75rem;
+      font-family: monospace;
+      font-size: 0.72rem;
+      max-height: 400px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.8;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .admin-main {
+        margin-right: 0;
+        padding: 1rem;
+      }
+
+      .menu-toggle {
+        display: block !important;
+      }
+
+      .stat-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stat-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stat-card .val {
+        font-size: 1.2rem;
+      }
+    }
+
+
+/* ══ Decision Trace stepper (جدول سوالات) ══ */
+.trace-stepper { padding: 0.75rem 0.5rem; display: flex; flex-direction: column; gap: 0; }
+.trace-step { display: flex; gap: 0.6rem; position: relative; padding-bottom: 1rem; }
+.trace-step:last-child { padding-bottom: 0; }
+.trace-step::before { content: ''; position: absolute; top: 14px; bottom: -2px; right: 5px; width: 2px; background: var(--bs-border-color); }
+.trace-step:last-child::before { display: none; }
+.trace-dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 3px; flex-shrink: 0; z-index: 1; }
+.trace-body { flex: 1; }
+.trace-head { font-size: 0.85rem; }
+.trace-reason { margin-top: 2px; line-height: 1.5; }
+
+/* ══ «شهرِ ریاضی» — نمودارِ ایزومتریکِ مسیرِ تصمیم (تب مسیر تصمیم زنده) ══
+   الهام‌گرفته از TokenTown (laurentiugabriel.github.io/token-town) — هر
+   مرحله‌ی خطِ‌لوله یک «محله»/ساختمانِ ایزومتریک است (نه یک بیضیِ فلوچارتِ
+   انتزاعی)، سوالِ کاربر روی یک «جاده» بینِ محله‌ها حرکت می‌کند. دیتایِ
+   پشتِ‌صحنه (decisionTrace واقعی، شمارنده‌ها، فلش‌هایِ برگشتی) دقیقاً همانی
+   است که نسخه‌ی قبلی داشت — فقط پوسته عوض شده، نه منطق */
+.flow-scroll-box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.scroll-hint { display: none; text-align: center; font-size: 0.75rem; color: var(--bs-secondary-color); margin-top: 0.4rem; }
+@media (max-width: 700px) { .scroll-hint { display: block; } }
+.flow-svg { display: block; margin: 0 auto; min-width: 680px; }
+
+/* سه وجهِ هر ساختمانِ ایزومتریک — بالا روشن‌ترین (نورِ مستقیم)، راست میانی،
+   چپ تیره‌ترین (سایه) — قراردادِ استانداردِ ایزومتریکِ ۲:۱ */
+.iso-face { stroke: rgba(0,0,0,0.18); stroke-width: 0.75; }
+.iso-bldg { transition: filter .25s, opacity .25s; }
+.iso-bldg.iso-inactive { filter: grayscale(0.75); opacity: 0.5; }
+.iso-bldg.iso-active { opacity: 1; animation: isoGlow 2.1s ease-in-out infinite; }
+@keyframes isoGlow { 0%, 100% { filter: drop-shadow(0 0 0 transparent); } 50% { filter: drop-shadow(0 3px 6px rgba(34,197,94,0.45)); } }
+
+.iso-label { fill: var(--bs-body-color); font-size: 12px; font-weight: 700; font-family: 'Vazirmatn', sans-serif; }
+.iso-sub { font-family: 'Georgia', 'Times New Roman', serif; font-style: italic; font-size: 10.5px; fill: var(--bs-secondary-color); opacity: 0.85; }
+.iso-badge-bg { fill: var(--bs-secondary-color); }
+.iso-badge-bg.iso-active { fill: #22c55e; }
+.iso-badge-text { fill: #fff; font-size: 10.5px; font-weight: 700; font-family: 'Vazirmatn', sans-serif; }
+
+/* جاده‌ی اصلی — نوارِ ایزومتریکِ خاکستری با خطِ‌چین زردِ وسط، شبیهِ آسفالت */
+.iso-road { fill: var(--bs-tertiary-bg); stroke: var(--bs-border-color); stroke-width: 1; }
+.iso-road-line { stroke: #eab308; stroke-width: 1.4; stroke-dasharray: 7 6; opacity: 0.7; }
+/* پیدا شد ۲۰۲۶-۰۹-۰۵ (به‌درخواستِ کاربر): کوچه‌هایِ همگرا به میدانِ «پاسخ
+   نهایی» قبلاً فقط یک خطِ نازکِ فلوچارتی بودند، نه «جاده» — الان مثلِ جاده‌ی
+   اصلی دو لایه‌اند: یک نوارِ آسفالتیِ ضخیم زیرین + یک خطِ‌چینِ زردِ روی آن،
+   تا کاملاً هم‌خانواده‌ی جاده‌ی اصلی به‌نظر برسند، نه یک فلشِ انتزاعی */
+.iso-connector-road { fill: none; stroke: var(--bs-tertiary-bg); stroke-width: 13; stroke-linecap: round; opacity: 0.95; }
+.iso-connector-road.iso-active { stroke: #bbf7d0; }
+.iso-connector-line { fill: none; stroke: #eab308; stroke-width: 1.3; stroke-dasharray: 6 5; opacity: 0.6; }
+.iso-connector-line.iso-active { stroke: #16a34a; stroke-width: 1.8; opacity: 0.9; }
+
+.iso-plaza { fill: var(--bs-tertiary-bg); stroke: var(--bs-border-color); stroke-width: 1.5; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.10)); }
+.iso-plaza.iso-active { stroke: #22c55e; stroke-width: 2.5; }
+
+/* مسیرِ «تحویل به پایگاه‌دانش» (بازگشتی) — به همون شکلِ کوچه‌هایِ بالا، حالا
+   خودش هم یک «جاده»یِ واقعی (نوارِ آسفالتی + خطِ‌چینِ کهربایی)ست، نه فقط یک
+   فلشِ نقطه‌چینِ تنها؛ جهتِ حرکتِ خط‌چین (flowDash) هم‌چنان نشان می‌دهد این
+   مسیر برگشتی/تحویلی است، نه رفت */
+.flow-writeback-road { fill: none; stroke: var(--bs-tertiary-bg); stroke-width: 11; stroke-linecap: round; opacity: 0.9; }
+.flow-writeback { stroke: #d97706; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; opacity: 0.85; }
+.flow-writeback-label { fill: #d97706; font-size: 9.5px; font-family: 'Vazirmatn', sans-serif; opacity: 0.9; }
+@keyframes flowDash { to { stroke-dashoffset: -14; } }
+.flow-writeback { animation: flowDash 1.2s linear infinite; }
+
+/* پیدا شد ۲۰۲۶-۰۹-۰۵ (به‌درخواستِ کاربر): جاده‌ی دوسر-پیکاندارِ موتورِ
+   نمادین↔هوش‌مصنوعی — نمایانگرِ پلِ tool-call دوطرفه‌ای که همین جلسه ساخته
+   شد (AI می‌تواند وسطِ حل از موتورِ نمادین بخواهد چیزی را دقیق حساب کند و
+   جواب را پس بگیرد). رنگِ بنفش تا از جاده‌هایِ سبز/کهربایی/زردِ بقیه جدا
+   باشد؛ marker هم در دو سر (start و end) با orient="auto-start-reverse"
+   یعنی یک تعریفِ واحد، خودش در سرِ شروع برعکس می‌چرخد — نیازی به دو marker نیست */
+.iso-bidi-road { fill: none; stroke: var(--bs-tertiary-bg); stroke-width: 9; stroke-linecap: round; opacity: 0.85; }
+.iso-bidi-line { fill: none; stroke: #7c3aed; stroke-width: 1.6; stroke-dasharray: 5 4; opacity: 0.8; animation: flowDash 1s linear infinite; }
+.iso-bidi-label { fill: #7c3aed; font-size: 9.5px; font-family: 'Vazirmatn', sans-serif; opacity: 0.9; }
+
+/* نمادهایِ کم‌رنگِ ریاضی در آسمانِ پس‌زمینه */
+.flow-bg-symbol { fill: var(--bs-secondary-color); opacity: 0.06; font-family: 'Georgia', serif; }
+
+/* نشانگرِ متحرکِ «سوال» — روی مسیرِ فعال حرکت می‌کند (فقط وقتی latestPath
+   خالی نیست) — دقیقاً همون حسِ TokenTown که یک واحد رو محلهٔ به محله می‌بره */
+/* پیدا شد ۲۰۲۶-۰۹-۰۵ (به‌درخواستِ کاربر): قبلاً یک دایره‌ی ساده بود، الان یک
+   گروهِ SVG (ماشینِ ریاضیِ mathCarSVG) است — fill/stroke دیگر معنا ندارد،
+   فقط drop-shadow برایِ برجسته‌ماندنش روی جاده باقی می‌ماند */
+.flow-marker { filter: drop-shadow(0 0 4px rgba(34,197,94,0.8)); }
+
+/* ══ Live Decision Feed (تب مسیر تصمیم زنده) ══ */
+.live-feed { display: flex; flex-direction: column; gap: 0.6rem; }
+/* opacity عمداً بیرونِ keyframe هم روی ۱ ثابت شده — در محیط‌های headless که
+   CSS animation اجرا/تکمیل نمی‌شود (کشف‌شده در تست زنده: کارت‌ها روی
+   opacity:0 گیر می‌کردند و کاملاً نامرئی می‌ماندند)، این مقدارِ پایه تضمین
+   می‌کند کارت حتی بدونِ اجرای انیمیشن هم کاملاً دیده شود — فقط transform
+   انیمیت می‌شود که نبودنش صرفاً یعنی بدون سرخوردنِ ورودی، نه نامرئی */
+.live-card { background: var(--bs-tertiary-bg); border: 1px solid var(--bs-border-color); border-radius: 0.6rem; padding: 0.7rem 0.9rem; opacity: 1; animation: liveFadeIn 0.4s ease; }
+@keyframes liveFadeIn { from { transform: translateY(-6px); } to { transform: translateY(0); } }
+.live-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+.live-query { font-size: 0.85rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70%; }
+.live-chips { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; }
+.live-chip { font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 1rem; background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); white-space: nowrap; }
+
+/* ══ Math World Background ══ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('/images/bg-admin.svg') center / cover no-repeat;
+  opacity: 0.35;
+  z-index: -1;
+  pointer-events: none;
+}
+.admin-wrap[hidden], #adminAccess[hidden] { display: none; }
+</style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar-root" data-page="admin"></div>
+
+  <div class="container py-4" id="adminAccess">
+    <p id="adminAccessStatus" role="status">در حال بررسی دسترسی مدیریت…</p>
+    <button class="btn btn-moss" id="adminAccessRetry" type="button" hidden>تلاش دوباره</button>
+  </div>
+  <div class="admin-wrap" id="adminWorkspace" hidden>
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="sigma">∑</div>
+        <span>پنل مدیریت</span>
+      </div>
+      <ul class="sidebar-menu">
+        <div class="sidebar-section">داشبورد</div>
+        <li><a href="#" class="active" data-page="dashboard">📊 <span>داشبورد</span> <span class="badge-sm" id="sbQueryBadge">۰</span></a></li>
+        <div class="sidebar-section">مدیریت</div>
+        <li><a href="#" data-page="users">👥 <span>کاربران</span> <span class="badge-sm" id="sbUserBadge">۰</span></a></li>
+        <li><a href="#" data-page="subscriptions">💳 <span>اشتراک‌ها</span></a></li>
+        <li><a href="#" data-page="queries">📝 <span>سوالات</span></a></li>
+        <li><a href="#" data-page="activity">💬 <span>پرسش‌وپاسخ و پشتیبانی</span></a></li>
+        <li><a href="#" data-page="knowledge">🧠 <span>پایگاه دانش</span></a></li>
+        <li><a href="#" data-page="teaching">🎓 <span>خودآموزی AI</span> <span class="badge-sm" id="sbTeachBadge" style="background:var(--bs-success)">●</span></a></li>
+        <li><a href="#" data-page="lessons">📝 <span>درس‌های کاربران</span> <span class="badge-sm" id="sbLessonsBadge" style="background:var(--bs-warning)">۰</span></a></li>
+        <div class="sidebar-section">سیستم</div>
+        <li><a href="#" data-page="livepath">🧭 <span>مسیر تصمیم زنده</span></a></li>
+        <li><a href="#" data-page="analytics">📈 <span>تحلیل</span></a></li>
+        <li><a href="#" data-page="settings">⚙️ <span>تنظیمات</span></a></li>
+        <li><a href="#" data-page="logs">📋 <span>گزارش‌ها</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <ul class="sidebar-menu">
+          <li><a href="/" target="_blank">🏠 <span>صفحه اصلی</span></a></li>
+          <li><a href="/solve.html" target="_blank">🧮 <span>حل مسئله</span></a></li>
+          <li><a href="#" onclick="logout()">🚪 <span>خروج</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Topbar -->
+      <div class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="منوی مدیریت" aria-controls="sidebar" aria-expanded="false">☰</button>
+          <div>
+            <h1 id="pageTitle">داشبورد</h1>
+            <span class="subtitle" id="pageSubtitle">خلاصه وضعیت سیستم</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0;flex:1;justify-content:flex-end">
+          <div class="admin-avatar" id="adminAvatar">M</div>
+          <span class="fw-bold small" id="adminName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px">مدیر</span>
+          <button class="btn-sm-custom secondary" onclick="logout()">خروج</button>
+        </div>
+      </div>
+
+      <!-- ═══ DASHBOARD PANEL ═══ -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="stat-row" id="statRow">
+          <div class="stat-card"><div class="val" id="sTotal">—</div><div class="lbl">کل کاربران</div></div>
+          <div class="stat-card"><div class="val" id="sToday">—</div><div class="lbl">سوالات امروز</div></div>
+          <div class="stat-card"><div class="val" id="sActive">—</div><div class="lbl">اشتراک فعال</div></div>
+          <div class="stat-card"><div class="val" id="sKb">—</div><div class="lbl">پایگاه دانش</div></div>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-box">
+            <h3>📊 فعالیت روزانه (۷ روز)</h3>
+            <div class="bar-chart" id="actChart"></div>
+          </div>
+          <div class="chart-box">
+            <h3>🔄 آخرین فعالیت‌ها</h3>
+            <div id="actList" style="max-height:120px;overflow-y:auto"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="panel-head"><h2>🔑 وضعیت سیستم</h2><button class="btn-sm-custom info" onclick="testApiKey()">تست کلیدهای AI</button></div>
+          <div class="key-status">
+            <span>کلید Mistral API:</span>
+            <span class="badge-secondary badge-custom" id="keyPreview">در حال بررسی...</span>
+            <span id="keyStatus" class="small text-secondary"></span>
+          </div>
+          <div class="key-status">
+            <span>کلید MiMo API:</span>
+            <span class="badge-secondary badge-custom" id="mimoKeyPreview">در حال بررسی...</span>
+            <span id="mimoKeyStatus" class="small text-secondary"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ USERS PANEL ═══ -->
+      <div class="panel" id="panel-users">
+        <div class="panel-head">
+          <h2>👥 مدیریت کاربران</h2>
+          <div class="panel-actions">
+            <button class="btn-sm-custom info" onclick="exportData('users')">📥 خروجی CSV</button>
+            <button class="btn-sm-custom success" onclick="openAddUser()">➕ کاربر جدید</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>نام</th><th>ایمیل</th><th>اشتراک</th><th>وضعیت</th><th>ادمین</th><th>تاریخ</th><th>عملیات</th></tr></thead>
+              <tbody id="usersTbody"></tbody>
+            </table>
+          </div>
+          <div class="scroll-hint">⇄ برای دیدن اشتراک، وضعیت، ادمین، تاریخ و عملیات افقی بکشید</div>
+          <div class="pager" id="usersPager"></div>
+        </div>
+      </div>
+
+      <!-- ═══ SUBSCRIPTIONS PANEL ═══ -->
+      <div class="panel" id="panel-subscriptions">
+        <div class="panel-head">
+          <h2>💳 مدیریت اشتراک‌ها</h2>
+          <div class="panel-actions">
+            <button class="btn-sm-custom info" onclick="exportData('subscriptions')">📥 خروجی</button>
+            <button class="btn-sm-custom success" onclick="openAddSub()">➕ اشتراک جدید</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>کاربر</th><th>ایمیل</th><th>طرح</th><th>وضعیت</th><th>PDF</th><th>شروع</th><th>پایان</th><th>عملیات</th></tr></thead>
+              <tbody id="subsTbody"></tbody>
+            </table>
+          </div>
+          <div class="scroll-hint">⇄ برای دیدن طرح، وضعیت، PDF، تاریخ‌ها و عملیات افقی بکشید</div>
+          <div class="pager" id="subsPager"></div>
+        </div>
+      </div>
+
+      <!-- ═══ QUERIES PANEL ═══ -->
+      <div class="panel" id="panel-queries">
+        <div class="panel-head">
+          <h2>📝 سوالات کاربران</h2>
+          <div class="panel-actions">
+            <select id="queryFilter" onchange="loadQueries(1)" style="padding:0.3rem 0.6rem;border:1px solid var(--bs-border-color);border-radius:0.5rem;background:var(--bs-tertiary-bg);color:var(--bs-body-color);font-family:'Vazirmatn',sans-serif;font-size:0.85rem">
+              <option value="all">همه</option><option value="today">امروز</option><option value="week">هفته</option><option value="month">ماه</option>
+            </select>
+            <button class="btn-sm-custom info" onclick="exportData('queries')">📥 خروجی</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>کاربر</th><th>سوال</th><th>نوع</th><th>سختی</th><th>روش</th><th>تاریخ</th><th>وضعیت</th><th>مسیر</th></tr></thead>
+              <tbody id="queriesTbody"></tbody>
+            </table>
+          </div>
+          <div class="scroll-hint">⇄ برای دیدن نوع، سختی، روش، وضعیت و مسیر تصمیم افقی بکشید</div>
+          <div class="pager" id="queriesPager"></div>
+        </div>
+      </div>
+
+      <!-- ═══ ACTIVITY PANEL (پرسش‌وپاسخِ عمومی + پشتیبانی — وب/تلگرام/بله) ═══ -->
+      <div class="panel" id="panel-activity">
+        <div class="panel-head">
+          <h2>💬 پرسش‌وپاسخ عمومی</h2>
+          <div class="panel-actions">
+            <select id="communityFilter" onchange="loadCommunityActivity(1)" style="padding:0.3rem 0.6rem;border:1px solid var(--bs-border-color);border-radius:0.5rem;background:var(--bs-tertiary-bg);color:var(--bs-body-color);font-family:'Vazirmatn',sans-serif;font-size:0.85rem">
+              <option value="">همه</option><option value="open">بی‌پاسخ</option><option value="answered">پاسخ‌داده‌شده</option>
+            </select>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>کاربر</th><th>عنوان</th><th>وضعیت</th><th>پاسخ‌ها</th><th>تاریخ</th></tr></thead>
+              <tbody id="communityTbody"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="communityPager"></div>
+        </div>
+
+        <div class="panel-head" style="margin-top:1.5rem">
+          <h2>🛟 پشتیبانی ریاضی‌یار</h2>
+          <div class="panel-actions">
+            <select id="supportFilter" onchange="loadSupportActivity(1)" style="padding:0.3rem 0.6rem;border:1px solid var(--bs-border-color);border-radius:0.5rem;background:var(--bs-tertiary-bg);color:var(--bs-body-color);font-family:'Vazirmatn',sans-serif;font-size:0.85rem">
+              <option value="">همه</option><option value="open">باز</option><option value="answered">پاسخ‌داده‌شده</option><option value="closed">بسته</option>
+            </select>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>کاربر</th><th>عنوان</th><th>وضعیت</th><th>پیام‌ها</th><th>تاریخ</th></tr></thead>
+              <tbody id="supportTbody"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="supportPager"></div>
+        </div>
+      </div>
+
+      <!-- ═══ KNOWLEDGE PANEL ═══ -->
+      <div class="panel" id="panel-knowledge">
+        <div class="panel-head">
+          <h2>🧠 پایگاه دانش</h2>
+          <div class="panel-actions">
+            <button class="btn-sm-custom info" onclick="exportData('knowledge')">📥 خروجی</button>
+            <button class="btn-sm-custom danger" onclick="clearKnowledge()">🗑️ پاک کردن</button>
+          </div>
+        </div>
+        <div class="stat-row" style="margin-bottom:1rem">
+          <div class="stat-card"><div class="val" id="kbTotal">۰</div><div class="lbl">کل مدخل‌ها</div></div>
+          <div class="stat-card"><div class="val" id="kbHits">۰</div><div class="lbl">استفاده‌شده</div></div>
+          <div class="stat-card"><div class="val" id="kbRate">۰٪</div><div class="lbl">نرخ موفقیت</div></div>
+          <div class="stat-card"><div class="val" id="kbCats">۰</div><div class="lbl">دسته‌بندی‌ها</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap">
+            <input id="kbSearch" placeholder="🔍 جستجو..." style="flex:1;min-width:180px;padding:0.5rem 0.75rem;border:1.5px solid var(--bs-border-color);border-radius:0.5rem;background:var(--bs-tertiary-bg);font-family:'Vazirmatn',sans-serif;color:var(--bs-body-color)">
+            <button class="btn-sm-custom success" onclick="loadKnowledge(1)">جستجو</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>#</th><th>سوال</th><th>دسته</th><th>سختی</th><th>اطمینان</th><th>استفاده</th><th>عملیات</th></tr></thead>
+              <tbody id="kbTbody"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="kbPager"></div>
+        </div>
+
+        <div class="card" style="margin-top:1rem">
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:1rem">🌐 دانلودِ موضوعی از Math StackExchange</h3>
+          <div style="display:flex;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center">
+            <input id="seTag" placeholder="تگ (مثلاً integration، calculus، abstract-algebra)" style="flex:2;min-width:220px;padding:0.5rem 0.75rem;border:1.5px solid var(--bs-border-color);border-radius:0.5rem;background:var(--bs-tertiary-bg);font-family:'Vazirmatn',sans-serif;color:var(--bs-body-color)">
+            <input id="seMax" type="number" value="30" min="1" max="100" placeholder="تعداد" style="width:90px;padding:0.5rem 0.75rem;border:1.5px solid var(--bs-border-color);border-radius:0.5rem;background:var(--bs-tertiary-bg);color:var(--bs-body-color)">
+            <input id="seMinScore" type="number" value="5" min="0" placeholder="حداقل امتیاز" style="width:110px;padding:0.5rem 0.75rem;border:1.5px solid var(--bs-border-color);border-radius:0.5rem;background:var(--bs-tertiary-bg);color:var(--bs-body-color)">
+            <button class="btn-sm-custom success" onclick="seImportRun(false)">📥 دانلود</button>
+            <button class="btn-sm-custom info" onclick="seImportRun(true)">🔄 به‌روزرسانی</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>تگ</th><th>تعدادِ دانلودشده</th><th>آخرین sync</th><th>آخرین اجرا</th></tr></thead>
+              <tbody id="seImportTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TEACHING (SELF-STUDY) PANEL ═══ -->
+      <div class="panel" id="panel-teaching">
+        <div class="panel-head">
+          <h2>🎓 خودآموزی روزانه Mistral</h2>
+          <div class="panel-actions">
+            <button class="btn-sm-custom success" id="teachRunBtn" onclick="runTeachingNow()">▶️ اجرای دستی جلسه</button>
+            <button class="btn-sm-custom warning" id="teachRunFullBtn" onclick="runTeachingFull()" title="یادگیری کامل و یک‌جای همه ۹ سطح و همه موضوعات — بعد از این، خودآموزی روزانه به‌صورت خودکار ادامه می‌دهد">🚀 آموزش کامل همه سطوح</button>
+            <button class="btn-sm-custom info" onclick="loadTeaching()">🔄 بروزرسانی</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1rem;background:linear-gradient(135deg,var(--bs-success-bg-subtle),var(--bs-tertiary-bg))">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+            <div>
+              <div style="font-size:0.78rem;color:var(--bs-secondary-color);font-weight:600">سطح فعلی یادگیری</div>
+              <div style="font-size:1.4rem;font-weight:800" id="teachCurrentLevel">در حال بارگذاری...</div>
+              <div style="font-size:0.78rem;color:var(--bs-secondary-color)" id="teachLevelIndex"></div>
+            </div>
+            <div style="text-align:left">
+              <div style="font-size:0.78rem;color:var(--bs-secondary-color)">میانگین اطمینان دانش</div>
+              <div style="font-size:1.8rem;font-weight:900;color:var(--bs-success)" id="teachAvgConf">۰٪</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-row" style="margin-bottom:1rem">
+          <div class="stat-card"><div class="val" id="teachTotalFacts">۰</div><div class="lbl">مفاهیم یادگرفته‌شده</div></div>
+          <div class="stat-card"><div class="val" id="teachTopics">۰</div><div class="lbl">موضوعات پوشش‌یافته</div></div>
+          <div class="stat-card"><div class="val" id="teachSessions">۰</div><div class="lbl">جلسات برگزارشده</div></div>
+          <div class="stat-card"><div class="val" id="teachTokensSaved">۰</div><div class="lbl">بازاستفاده (بدون توکن)</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:1rem">
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:1rem">🪜 پلکان ۹ سطحی یادگیری</h3>
+          <div id="teachLadder" style="display:flex;flex-direction:column;gap:0.5rem"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:1rem">
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:1rem">📅 تاریخچه جلسات اخیر</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>تاریخ</th><th>وضعیت</th><th>مباحث</th><th>مفاهیم جدید</th><th>توکن</th><th>مدت</th></tr></thead>
+              <tbody id="teachSessionsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1rem">
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:1rem">🌐 منابع خارجی (اسکریپت‌ها → PDF آپلودی / جستجوی وب / کتاب)</h3>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <button class="btn-sm-custom info" onclick="downloadLevelExport('from_pdf','pdf','رسانه‌های آپلودی')">📄 PDF آپلودی — PDF</button>
+            <button class="btn-sm-custom secondary" onclick="downloadLevelExport('from_pdf','tex','رسانه‌های آپلودی')">📝 PDF آپلودی — TeX</button>
+            <button class="btn-sm-custom info" onclick="downloadLevelExport('from_web','pdf','جستجوی وب')">📄 جستجوی وب — PDF</button>
+            <button class="btn-sm-custom secondary" onclick="downloadLevelExport('from_web','tex','جستجوی وب')">📝 جستجوی وب — TeX</button>
+            <button class="btn-sm-custom info" onclick="downloadLevelExport('from_book','pdf','کتاب‌های خارجی')">📄 کتاب‌ها — PDF</button>
+            <button class="btn-sm-custom secondary" onclick="downloadLevelExport('from_book','tex','کتاب‌های خارجی')">📝 کتاب‌ها — TeX</button>
+          </div>
+          <hr>
+          <div style="font-size:0.85rem;font-weight:700;margin-bottom:0.6rem">📤 آپلود مستقیم کتاب (PDF) یا LaTeX برای خودآموزی</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
+            <input type="file" id="bookFileInput" accept=".pdf,.tex,application/pdf" style="flex:1;min-width:200px;padding:0.4rem;border:1.5px solid var(--bs-border-color);border-radius:0.5rem;background:var(--bs-tertiary-bg);color:var(--bs-body-color)">
+            <input type="text" id="bookTitleInput" placeholder="عنوان کتاب (اختیاری)" style="flex:1;min-width:160px;padding:0.5rem 0.75rem;border:1.5px solid var(--bs-border-color);border-radius:0.5rem;background:var(--bs-tertiary-bg);font-family:'Vazirmatn',sans-serif;color:var(--bs-body-color)">
+            <button class="btn-sm-custom success" id="bookUploadBtn" onclick="uploadBook()">📤 آپلود و یادگیری</button>
+          </div>
+          <div class="form-text" style="margin-top:0.4rem">حداکثر ۳۰ مگابایت. پردازش در پس‌زمینه انجام می‌شود (چند دقیقه طول می‌کشد) — نتیجه در جدول پایین و دکمه‌های «کتاب‌ها» بالا ظاهر می‌شود.</div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:1rem">📚 مرور نکات یادگرفته‌شده (curriculum + اسکریپت‌ها/PDF/وب)</h3>
+          <div style="display:flex;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap">
+            <input id="factSearch" placeholder="🔍 جستجو در متن نکته یا موضوع..." style="flex:1;min-width:180px;padding:0.5rem 0.75rem;border:1.5px solid var(--bs-border-color);border-radius:0.5rem;background:var(--bs-tertiary-bg);font-family:'Vazirmatn',sans-serif;color:var(--bs-body-color)">
+            <select id="factLevelFilter" style="padding:0.5rem 0.75rem;border:1.5px solid var(--bs-border-color);border-radius:0.5rem;background:var(--bs-tertiary-bg);font-family:'Vazirmatn',sans-serif;color:var(--bs-body-color)">
+              <option value="">همهٔ منابع</option>
+            </select>
+            <button class="btn-sm-custom success" onclick="loadFacts(1)">جستجو</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>موضوع</th><th>نکته</th><th>منبع</th><th>دسته</th><th>اطمینان</th><th>استفاده</th><th>تاریخ</th><th>عملیات</th></tr></thead>
+              <tbody id="factsTbody"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="factsPager"></div>
+        </div>
+      </div>
+
+      <!-- ═══ USER LESSONS (MODERATION) PANEL ═══ -->
+      <div class="panel" id="panel-lessons">
+        <div class="panel-head">
+          <h2>📝 درس‌های کاربران به AI</h2>
+          <div class="panel-actions">
+            <select id="lessonsStatusFilter" class="form-select form-select-sm" style="width:auto;display:inline-block" onchange="loadLessons(1)">
+              <option value="">همه</option>
+              <option value="pending">در انتظار</option>
+              <option value="approved">تأییدشده</option>
+              <option value="rejected">ردشده</option>
+            </select>
+            <button class="btn-sm-custom info" onclick="loadLessons(1)">🔄 بروزرسانی</button>
+          </div>
+        </div>
+
+        <div class="stat-row" style="margin-bottom:1rem">
+          <div class="stat-card"><div class="val" id="lessonsTotal">۰</div><div class="lbl">کل درس‌ها</div></div>
+          <div class="stat-card"><div class="val" id="lessonsApproved">۰</div><div class="lbl">تأییدشده</div></div>
+          <div class="stat-card"><div class="val" id="lessonsRejected">۰</div><div class="lbl">ردشده</div></div>
+          <div class="stat-card"><div class="val" id="lessonsContributors">۰</div><div class="lbl">معلمان فعال</div></div>
+        </div>
+
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>عنوان</th><th>نویسنده</th><th>وضعیت</th><th>امتیاز داور</th><th>استفاده</th><th>تاریخ</th><th>عملیات</th></tr></thead>
+              <tbody id="lessonsTbody"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="lessonsPager"></div>
+        </div>
+
+        <div class="card" style="margin-top:1.25rem">
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:1rem">📚 دانش مشترک منتشرشده (قابل استفاده در حل سوالات دیگران)</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>موضوع</th><th>نویسنده</th><th>دسته</th><th>استفاده</th><th>تاریخ</th><th>عملیات</th></tr></thead>
+              <tbody id="sharedKnowledgeTbody"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="sharedKnowledgePager"></div>
+        </div>
+      </div>
+
+      <!-- ═══ LIVE DECISION PATH PANEL ═══ -->
+      <div class="panel" id="panel-livepath">
+        <div class="panel-head"><h2>🧭 مسیر تصمیم زنده</h2>
+          <div class="panel-actions">
+            <span class="text-secondary" style="font-size:0.8rem">هر ۱۵ ثانیه به‌روزرسانی می‌شود</span>
+          </div>
+        </div>
+        <div class="card">
+          <div id="flowchartContent" class="flow-scroll-box"></div>
+          <div class="scroll-hint">⇄ برای دیدن کل نمودار افقی بکشید</div>
+        </div>
+        <div class="card">
+          <div id="liveFeedContent" class="live-feed">
+            <div class="loading-state"><div class="spinner"></div><span>در حال بارگذاری...</span></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1rem">
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:0.25rem">🎯 گپ‌هایِ موتورِ نمادین</h3>
+          <p class="text-secondary" style="font-size:0.78rem;margin-bottom:0.75rem">سوالاتی که موتورِ نمادین روشون مطمئن نبود و به AI اسکالیت شدن — اولویتِ کدوم قابلیت بعداً به‌صورتِ دستی اضافه بشه (نه اجرایِ خودکارِ کد).</p>
+          <div id="symbolicGapsContent">
+            <div class="loading-state"><div class="spinner"></div><span>در حال بارگذاری...</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ANALYTICS PANEL ═══ -->
+      <div class="panel" id="panel-analytics">
+        <div class="panel-head"><h2>📈 تحلیل سوالات</h2>
+          <div class="panel-actions">
+            <button class="btn-sm-custom secondary" onclick="loadAnalytics(7)">۷ روز</button>
+            <button class="btn-sm-custom success" onclick="loadAnalytics(30)">۳۰ روز</button>
+            <button class="btn-sm-custom secondary" onclick="loadAnalytics(90)">۹۰ روز</button>
+          </div>
+        </div>
+        <div id="analyticsContent">
+          <div class="loading-state"><div class="spinner"></div><span>در حال بارگذاری...</span></div>
+        </div>
+      </div>
+
+      <!-- ═══ SETTINGS PANEL ═══ -->
+      <div class="panel" id="panel-settings">
+        <div class="panel-head"><h2>⚙️ تنظیمات سیستم</h2></div>
+        <div class="card" style="max-width:600px">
+          <div class="fg"><label>سقف سوال روزانه (رایگان)</label><input type="number" id="setFreeLimit" value="5" min="1"></div>
+          <div class="fg"><label>سقف سوال روزانه (پایه)</label><input type="number" id="setBasicLimit" value="50" min="1"></div>
+          <div class="fg"><label>PDF برای رایگان</label><select id="setPdfFree"><option value="false">غیرفعال</option><option value="true">فعال</option></select></div>
+          <div class="fg"><label>قیمت پایه (تومان)</label><input type="number" id="setBasicPrice" value="50000" min="0"></div>
+          <div class="fg"><label>قیمت حرفه‌ای (تومان)</label><input type="number" id="setProPrice" value="120000" min="0"></div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+            <button class="btn-primary-custom" id="saveAdminSettings" type="button" disabled onclick="saveSettings()">💾 ذخیره</button>
+            <button class="btn-secondary-custom" onclick="loadSettings()">🔄 بازیابی</button>
+          </div>
+        </div>
+        <div class="card" style="max-width:600px;margin-top:1rem">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.25rem">🔑 ارائه‌دهنده‌های AI</h3>
+          <p class="text-secondary" style="font-size:0.8rem;margin-bottom:1rem">هر تغییری اینجا در فایلِ .env سرور ذخیره می‌شود؛ چون این مقادیر فقط هنگامِ بالا آمدنِ سرور خوانده می‌شوند، بعد از ذخیره باید سرور ری‌استارت شود تا اعمال شود.</p>
+
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.5rem">Mistral (اصلی)</h4>
+          <div class="key-status" style="margin-bottom:0.5rem">
+            <span id="settingsKeyPreview" class="badge-secondary badge-custom">بررسی...</span>
+            <span id="settingsKeyStatus" class="small text-secondary"></span>
+          </div>
+          <div class="fg"><label>کلید API</label><input type="password" id="provMistralKey" placeholder="کلید جدید (خالی = بدون تغییر)"></div>
+          <div class="fg"><label>مدل</label><input type="text" id="provMistralModel" placeholder="mistral-large-latest"></div>
+          <div style="display:flex;gap:0.5rem;margin-bottom:1.25rem">
+            <button class="btn-sm-custom success" onclick="saveAiProvider('mistral')">💾 ذخیره</button>
+            <button class="btn-sm-custom info" onclick="testApiKey()">🔄 تست</button>
+          </div>
+
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.5rem">MiMo</h4>
+          <div class="key-status" style="margin-bottom:0.5rem">
+            <span id="settingsMimoKeyPreview" class="badge-secondary badge-custom">بررسی...</span>
+            <span id="settingsMimoKeyStatus" class="small text-secondary"></span>
+          </div>
+          <div class="fg"><label>کلید API</label><input type="password" id="provMimoKey" placeholder="کلید جدید (خالی = بدون تغییر)"></div>
+          <div class="fg"><label>آدرسِ پایه</label><input type="text" id="provMimoBaseUrl" placeholder="https://api.mimo.ai/v1"></div>
+          <div class="fg"><label>مدل</label><input type="text" id="provMimoModel" placeholder="mimo-7b"></div>
+          <div style="display:flex;gap:0.5rem;margin-bottom:1.25rem">
+            <button class="btn-sm-custom success" onclick="saveAiProvider('mimo')">💾 ذخیره</button>
+            <button class="btn-sm-custom info" onclick="testApiKey()">🔄 تست</button>
+          </div>
+
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.5rem">ارائه‌دهنده‌ی سوم (فعلاً Qwen/OpenRouter/Ollama و مشابه — هر endpointِ سازگار با OpenAI)</h4>
+          <div class="key-status" style="margin-bottom:0.5rem">
+            <span id="settingsQwenKeyPreview" class="badge-secondary badge-custom">بررسی...</span>
+            <span id="settingsQwenKeyStatus" class="small text-secondary"></span>
+          </div>
+          <div class="fg"><label>کلید API</label><input type="password" id="provQwenKey" placeholder="کلید جدید (خالی = بدون تغییر یا بدون کلید برای Ollama)"></div>
+          <div class="fg"><label>آدرسِ پایه</label><input type="text" id="provQwenBaseUrl" placeholder="https://openrouter.ai/api/v1"></div>
+          <div class="fg"><label>مدل</label><input type="text" id="provQwenModel" placeholder="نامِ دقیقِ مدل روی همان سرویس"></div>
+          <div style="display:flex;gap:0.5rem;margin-bottom:1.25rem">
+            <button class="btn-sm-custom success" onclick="saveAiProvider('qwen')">💾 ذخیره</button>
+            <button class="btn-sm-custom info" onclick="testQwenKey()">🔄 تست</button>
+          </div>
+
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.5rem">ارائه‌دهنده‌ی چهارم (Cohere — از endpointِ سازگار با OpenAI)</h4>
+          <div class="key-status" style="margin-bottom:0.5rem">
+            <span id="settingsCohereKeyPreview" class="badge-secondary badge-custom">بررسی...</span>
+            <span id="settingsCohereKeyStatus" class="small text-secondary"></span>
+          </div>
+          <div class="fg"><label>کلید API</label><input type="password" id="provCohereKey" placeholder="کلید جدید (خالی = بدون تغییر)"></div>
+          <div class="fg"><label>آدرسِ پایه</label><input type="text" id="provCohereBaseUrl" placeholder="https://api.cohere.com/compatibility/v1"></div>
+          <div class="fg"><label>مدل</label><input type="text" id="provCohereModel" placeholder="command-a-03-2025"></div>
+          <div style="display:flex;gap:0.5rem;margin-bottom:1.25rem">
+            <button class="btn-sm-custom success" onclick="saveAiProvider('cohere')">💾 ذخیره</button>
+            <button class="btn-sm-custom info" onclick="testCohereKey()">🔄 تست</button>
+          </div>
+
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.5rem">ارائه‌دهنده‌ی پنجم (Kimi/Moonshot — از endpointِ سازگار با OpenAI)</h4>
+          <div class="key-status" style="margin-bottom:0.5rem">
+            <span id="settingsKimiKeyPreview" class="badge-secondary badge-custom">بررسی...</span>
+            <span id="settingsKimiKeyStatus" class="small text-secondary"></span>
+          </div>
+          <div class="fg"><label>کلید API</label><input type="password" id="provKimiKey" placeholder="کلید جدید (خالی = بدون تغییر)"></div>
+          <div class="fg"><label>آدرسِ پایه</label><input type="text" id="provKimiBaseUrl" placeholder="https://api.moonshot.ai/v1"></div>
+          <div class="fg"><label>مدل</label><input type="text" id="provKimiModel" placeholder="moonshot-v1-8k"></div>
+          <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem">
+            <button class="btn-sm-custom success" onclick="saveAiProvider('kimi')">💾 ذخیره</button>
+            <button class="btn-sm-custom info" onclick="testKimiKey()">🔄 تست</button>
+          </div>
+
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.5rem">ارائه‌دهنده‌ی ششم (Google Gemini — از endpointِ سازگار با OpenAI)</h4>
+          <div class="key-status" style="margin-bottom:0.5rem">
+            <span id="settingsGeminiKeyPreview" class="badge-secondary badge-custom">بررسی...</span>
+            <span id="settingsGeminiKeyStatus" class="small text-secondary"></span>
+          </div>
+          <div class="fg"><label>کلید API</label><input type="password" id="provGeminiKey" placeholder="کلید جدید (خالی = بدون تغییر)"></div>
+          <div class="fg"><label>آدرسِ پایه</label><input type="text" id="provGeminiBaseUrl" placeholder="https://generativelanguage.googleapis.com/v1beta/openai"></div>
+          <div class="fg"><label>مدل</label><input type="text" id="provGeminiModel" placeholder="gemini-flash-latest"></div>
+          <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem">
+            <button class="btn-sm-custom success" onclick="saveAiProvider('gemini')">💾 ذخیره</button>
+            <button class="btn-sm-custom info" onclick="testGeminiKey()">🔄 تست</button>
+          </div>
+
+          <div style="margin-top:0.75rem"><button class="btn-sm-custom info" onclick="testApiKey()">🔄 تستِ همه</button></div>
+        </div>
+        <div class="card" style="max-width:600px;margin-top:1rem">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.25rem">🤖 ربات تلگرام</h3>
+          <p class="text-secondary" style="font-size:0.8rem;margin-bottom:1rem">مثل بقیه‌ی توکن‌ها، اینجا هم در .env سرور ذخیره می‌شود و بعد از ذخیره باید سرور ری‌استارت شود.</p>
+          <div class="key-status" style="margin-bottom:0.5rem">
+            <span id="settingsTgPreview" class="badge-secondary badge-custom">بررسی...</span>
+            <span id="settingsTgStatus" class="small text-secondary"></span>
+          </div>
+          <div class="fg"><label>توکن ربات (BotFather)</label><input type="password" id="provTgToken" placeholder="توکن جدید (خالی = بدون تغییر)"></div>
+          <div class="fg"><label>آدرسِ پراکسی (اختیاری، برای شبکه‌هایی که تلگرام مسدود است)</label><input type="text" id="provTgProxyUrl" placeholder="http://user:pass@host:port"></div>
+          <div class="fg"><label>وضعیت</label><select id="provTgEnabled"><option value="true">فعال</option><option value="false">غیرفعال</option></select></div>
+          <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem">
+            <button class="btn-sm-custom success" onclick="saveTelegramBot()">💾 ذخیره</button>
+            <button class="btn-sm-custom info" onclick="testTelegramBot()">🔄 تست</button>
+          </div>
+        </div>
+        <div class="card" style="max-width:600px;margin-top:1rem">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.25rem">🤖 ربات بله</h3>
+          <p class="text-secondary" style="font-size:0.8rem;margin-bottom:1rem">مثل بقیه‌ی توکن‌ها، اینجا هم در .env سرور ذخیره می‌شود و بعد از ذخیره باید سرور ری‌استارت شود. جوابِ این ربات همیشه به‌صورتِ فایلِ PDF ارسال می‌شود.</p>
+          <div class="key-status" style="margin-bottom:0.5rem">
+            <span id="settingsBaleKeyPreview" class="badge-secondary badge-custom">بررسی...</span>
+            <span id="settingsBaleKeyStatus" class="small text-secondary"></span>
+          </div>
+          <div class="fg"><label>توکن ربات</label><input type="password" id="provBaleToken" placeholder="توکن جدید (خالی = بدون تغییر)"></div>
+          <div class="fg"><label>وضعیت</label><select id="provBaleEnabled"><option value="true">فعال</option><option value="false">غیرفعال</option></select></div>
+          <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem">
+            <button class="btn-sm-custom success" onclick="saveBaleBot()">💾 ذخیره</button>
+            <button class="btn-sm-custom info" onclick="testBaleBot()">🔄 تست</button>
+          </div>
+        </div>
+        <div class="card" style="max-width:600px;margin-top:1rem">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.25rem">👑 ادمین‌هایِ ربات</h3>
+          <p class="text-secondary" style="font-size:0.8rem;margin-bottom:1rem">شناسه‌یِ عددیِ کاربر در تلگرام/بله (نه یوزرنیم — از دستورِ /start در ربات یا از پیامِ ادمین به @userinfobot می‌شه گرفت). این افراد در ربات‌ها isAdmin شناخته می‌شن (بدونِ محدودیتِ نرخ).</p>
+          <div class="fg"><label>شناسه‌هایِ ادمینِ تلگرام (با کاما جدا کن)</label><input type="text" id="botAdminTelegramIds" placeholder="مثلاً: 81869792, 123456789"></div>
+          <div class="fg"><label>شناسه‌هایِ ادمینِ بله (با کاما جدا کن)</label><input type="text" id="botAdminBaleIds" placeholder="مثلاً: 235297976"></div>
+          <button class="btn-sm-custom success" onclick="saveBotAdmins()">💾 ذخیره</button>
+        </div>
+        <div class="card" style="max-width:600px;margin-top:1rem">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem">🛠️ نگهداری</h3>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+            <button class="btn-sm-custom danger" onclick="maintenance('clear_cache')">🗑️ پاک کردن کش</button>
+            <button class="btn-sm-custom info" onclick="maintenance('vacuum')">🔄 بهینه‌سازی پایگاه‌داده</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ LOGS PANEL ═══ -->
+      <div class="panel" id="panel-logs">
+        <div class="panel-head">
+          <h2>📋 گزارش‌های سیستم</h2>
+          <div class="panel-actions">
+            <button class="btn-sm-custom info" onclick="loadLogs()">🔄 بروزرسانی</button>
+            <button class="btn-sm-custom danger" onclick="clearLogs()">🗑️ پاک کردن</button>
+          </div>
+        </div>
+        <div class="card"><div class="log-box" id="logBox">در حال بارگذاری...</div></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">عنوان</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container">
+    <div class="toast-custom" id="toast" role="status"></div>
+  </div>
+
+  <script src="/navbar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    (function() {
+      'use strict';
+
+      // ════════════════════════════════════════════════════════════
+      // STATE
+      // ════════════════════════════════════════════════════════════
+      const token = localStorage.getItem('tk');
+      let curPage = 'dashboard';
+      let usersPage = 1, subsPage = 1, queriesPage = 1, kbPage = 1;
+      const PS = 15;
+      let toastTimer = null;
+
+      const PAGE_TITLES = {
+        dashboard:'داشبورد', users:'مدیریت کاربران', subscriptions:'اشتراک‌ها',
+        queries:'سوالات کاربران', activity:'پرسش‌وپاسخ و پشتیبانی', knowledge:'پایگاه دانش', teaching:'خودآموزی AI',
+        lessons:'درس‌های کاربران',
+        livepath:'مسیر تصمیم زنده',
+        analytics:'تحلیل سوالات', settings:'تنظیمات', logs:'گزارش‌ها'
+      };
+      const PAGE_SUBS = {
+        dashboard:'خلاصه وضعیت سیستم', users:'مدیریت و کنترل کاربران',
+        subscriptions:'اشتراک‌های کاربران', queries:'بررسی سوالات',
+        activity:'پرسش‌وپاسخِ عمومی و تیکت‌هایِ پشتیبانی — از وب و ربات‌ها',
+        knowledge:'مدیریت حافظه AI', teaching:'پیشرفت یادگیری روزانه Mistral',
+        lessons:'نظارت بر درس‌هایی که کاربران به AI یاد می‌دهند',
+        livepath:'کدام لایه (نمادین/AI) هر سوال را با چه اطمینانی جواب داد',
+        analytics:'آمار و نمودارها',
+        settings:'تنظیمات سیستم', logs:'گزارش‌های رویداد'
+      };
+
+      // ════════════════════════════════════════════════════════════
+      // UTILITY FUNCTIONS
+      // ════════════════════════════════════════════════════════════
+
+      function toast(msg, type) {
+        type = type || 'info';
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = `toast-custom show ${type}`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 3000);
+      }
+
+      function esc(s) {
+        if (!s) return '';
+        const d = document.createElement('div');
+        d.textContent = s;
+        return d.innerHTML;
+      }
+
+      // منبعِ کاربر از رویِ الگویِ ایمیلِ auto-provision شده تشخیص داده می‌شود —
+      // telegram_<id>@telegram.local / bale_<id>@bale.local (telegramBot.js/
+      // baleBot.js) — بدونِ نیاز به ستونِ جداگانه در دیتابیس
+      function sourceBadge(email) {
+        if (!email) return '';
+        if (/^telegram_\d+@telegram\.local$/.test(email)) return '<span title="ربات تلگرام">🤖✈️</span>';
+        if (/^bale_\d+@bale\.local$/.test(email)) return '<span title="ربات بله">🤖🔵</span>';
+        return '<span title="وب‌سایت">🌐</span>';
+      }
+
+      function n(v, d) {
+        d = d || 0;
+        if (v == null) return '—';
+        const num = parseFloat(v);
+        if (isNaN(num)) return '—';
+        return num.toFixed(d).replace(/\d/g, x => '۰۱۲۳۴۵۶۷۸۹'[x]);
+      }
+
+      function pct(a, b) {
+        return b > 0 ? Math.round(a / b * 100) : 0;
+      }
+
+      function fmtDate(date, t) {
+        t = t || false;
+        if (!date) return '—';
+        const d = new Date(date);
+        if (isNaN(d)) return '—';
+        const o = { year: 'numeric', month: '2-digit', day: '2-digit' };
+        if (t) { o.hour = '2-digit'; o.minute = '2-digit'; }
+        return d.toLocaleDateString('fa-IR', o);
+      }
+
+      function emptyRow(cols, icon, msg) {
+        return `<tr><td colspan="${cols}" class="empty-state"><span class="icon">${icon}</span><p>${msg}</p></td></tr>`;
+      }
+
+      function showTableLoadError(data, tbody, columns, pagerId) {
+        if (data?.ok) return false;
+        if (data) {
+          tbody.innerHTML = emptyRow(columns, '⚠️', esc(data.error || 'بارگیری ناموفق بود.'));
+          if (pagerId) document.getElementById(pagerId).replaceChildren();
+        }
+        return true;
+      }
+
+      function vl(id) {
+        return document.getElementById(id)?.value?.trim() || '';
+      }
+
+      function getRange(c, t) {
+        if (t <= 7) return Array.from({length: t}, (_, i) => i + 1);
+        const r = [1];
+        if (c > 3) r.push('...');
+        for (let i = Math.max(2, c - 1); i <= Math.min(t - 1, c + 1); i++) r.push(i);
+        if (c < t - 2) r.push('...');
+        r.push(t);
+        return r;
+      }
+
+      function logout() {
+        if (confirm('از خروج اطمینان دارید؟')) {
+          localStorage.removeItem('tk');
+          location.href = '/login.html';
+        }
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // API
+      // ════════════════════════════════════════════════════════════
+
+      async function api(url, method, body) {
+        method = method || 'GET';
+        const opts = {
+          method,
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }
+        };
+        if (method === 'GET') opts.signal = AbortSignal.timeout(30000);
+        if (body) opts.body = JSON.stringify(body);
+
+        try {
+          const response = await fetch(url, opts);
+          if (response.status === 401) {
+            if (localStorage.getItem('tk') === token) localStorage.removeItem('tk');
+            location.replace('/login.html?next=%2Fadmin.html');
+            return null;
+          }
+          const data = await response.json();
+          if (!response.ok) return { ok: false, error: data?.error || 'درخواست ناموفق بود.' };
+          return data;
+        } catch (error) {
+          return { ok: false, error: error.name === 'TimeoutError'
+            ? 'سرور به‌موقع پاسخ نداد. دوباره تلاش کنید.'
+            : 'ارتباط با سرور یا خواندن پاسخ ناموفق بود.' };
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        if (!token) {
+          location.replace('/login.html?next=%2Fadmin.html');
+          return;
+        }
+        document.getElementById('adminAccessRetry').addEventListener('click', initializeAdmin);
+        initializeAdmin();
+      });
+
+      async function initializeAdmin() {
+        const status = document.getElementById('adminAccessStatus');
+        const retry = document.getElementById('adminAccessRetry');
+        retry.hidden = true;
+        status.textContent = 'در حال بررسی دسترسی مدیریت…';
+        const data = await api('/api/auth/me');
+        if (!data) return;
+        if (!data.ok) {
+          status.textContent = data.error || 'بررسی دسترسی مدیریت ناموفق بود.';
+          retry.hidden = false;
+          return;
+        }
+        if (!data.user?.isAdmin) {
+          location.replace('/');
+          return;
+        }
+        document.getElementById('adminName').textContent = data.user.name || 'ادمین';
+        document.getElementById('adminAvatar').textContent = (data.user.name || 'M')[0].toUpperCase();
+        document.getElementById('adminAccess').hidden = true;
+        document.getElementById('adminWorkspace').hidden = false;
+        setupMenu();
+        setupMobileMenu();
+        loadDashboard();
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // MENU
+      // ════════════════════════════════════════════════════════════
+
+      function setupMenu() {
+        document.querySelectorAll('.sidebar-menu a[data-page]').forEach(a => {
+          a.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage(this.dataset.page);
+            closeSidebar();
+          });
+        });
+      }
+
+      function showPage(page) {
+        curPage = page;
+        document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+        document.querySelector(`.sidebar-menu a[data-page="${page}"]`)?.classList.add('active');
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(`panel-${page}`)?.classList.add('active');
+        document.getElementById('pageTitle').textContent = PAGE_TITLES[page] || page;
+        document.getElementById('pageSubtitle').textContent = PAGE_SUBS[page] || '';
+        // نمای زنده فقط وقتی این تب بازه poll می‌کند — رفتن به تبِ دیگر باید
+        // interval قبلی را متوقف کند، وگرنه چند interval هم‌زمان جمع می‌شوند
+        if (page !== 'livepath' && liveFeedInterval) { clearInterval(liveFeedInterval); liveFeedInterval = null; }
+        loadPage(page);
+      }
+
+      function loadPage(p) {
+        switch(p) {
+          case 'dashboard': loadDashboard(); break;
+          case 'users': loadUsers(1); break;
+          case 'subscriptions': loadSubs(1); break;
+          case 'queries': loadQueries(1); break;
+          case 'activity': loadCommunityActivity(1); loadSupportActivity(1); break;
+          case 'knowledge': loadKnowledge(1); break;
+          case 'teaching': loadTeaching(); break;
+          case 'lessons': loadLessons(1); loadSharedKnowledgeAdmin(1); break;
+          case 'livepath': startLiveFeed(); break;
+          case 'analytics': loadAnalytics(30); break;
+          case 'settings': loadSettings(); break;
+          case 'logs': loadLogs(); break;
+        }
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // MOBILE
+      // ════════════════════════════════════════════════════════════
+
+      function setupMobileMenu() {
+        const btn = document.getElementById('menuToggle');
+        if (btn) btn.style.display = '';
+        document.getElementById('menuToggle')?.addEventListener('click', function() {
+          const open = document.getElementById('sidebar').classList.toggle('open');
+          document.getElementById('sidebarOverlay').classList.toggle('show', open);
+          this.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') {
+            closeModal();
+            closeSidebar();
+          }
+        });
+      }
+
+      function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebarOverlay').classList.remove('show');
+        document.getElementById('menuToggle')?.setAttribute('aria-expanded', 'false');
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // MODAL
+      // ════════════════════════════════════════════════════════════
+
+      function openModal(title, bodyHtml) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = bodyHtml;
+        document.getElementById('modalOverlay').classList.add('show');
+      }
+
+      function closeModal() {
+        document.getElementById('modalOverlay').classList.remove('show');
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // PAGINATION
+      // ════════════════════════════════════════════════════════════
+
+      function renderPager(id, total, cur, size, cb) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const pages = Math.ceil(total / size);
+        if (pages <= 1) { el.innerHTML = ''; return; }
+
+        const range = getRange(cur, pages);
+        let h = '';
+        h += `<button onclick="window._pagerCallback(${cur-1})" ${cur <= 1 ? 'disabled' : ''}>‹</button>`;
+        range.forEach(p => {
+          if (p === '...') {
+            h += `<span style="padding:0 .5rem;color:var(--bs-secondary-color)">…</span>`;
+          } else {
+            h += `<button class="${p === cur ? 'active' : ''}" onclick="window._pagerCallback(${p})">${p}</button>`;
+          }
+        });
+        h += `<button onclick="window._pagerCallback(${cur+1})" ${cur >= pages ? 'disabled' : ''}>›</button>`;
+        el.innerHTML = h;
+
+        // Store callback globally
+        window._pagerCallback = cb;
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // DASHBOARD
+      // ════════════════════════════════════════════════════════════
+
+      async function loadDashboard() {
+        const data = await api('/api/admin/stats');
+        if (!data) return;
+        if (!data.ok) {
+          toast(data.error || 'بارگیری داشبورد ناموفق بود.', 'error');
+          return;
+        }
+        const s = data.stats || {};
+        document.getElementById('sTotal').textContent = n(s.totalUsers);
+        document.getElementById('sToday').textContent = n(s.todayQueries);
+        document.getElementById('sActive').textContent = n(s.activeSubscriptions);
+        document.getElementById('sKb').textContent = n(s.knowledgeBase);
+        document.getElementById('sbUserBadge').textContent = s.totalUsers || 0;
+        document.getElementById('sbQueryBadge').textContent = s.todayQueries || 0;
+
+        // Chart
+        const chart = document.getElementById('actChart');
+        const daily = s.dailyActivity || [];
+        if (daily.length) {
+          const mx = Math.max(...daily.map(d => d.value || 0), 1);
+          chart.innerHTML = daily.map(d => `
+            <div class="bar-col">
+              <div class="bar" style="height:${Math.max(3, Math.round((d.value||0) / mx * 88))}px" title="${d.label}: ${d.value}"></div>
+              <div class="bar-lbl">${d.label || ''}</div>
+            </div>
+          `).join('');
+        } else {
+          chart.innerHTML = '<div style="width:100%;text-align:center;color:var(--bs-secondary-color);font-size:0.9rem">داده‌ای نیست</div>';
+        }
+
+        // Activity
+        const acts = s.recentActivity || [];
+        document.getElementById('actList').innerHTML = acts.length
+          ? acts.map(a => `
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bs-border-color);font-size:0.8rem">
+              <span>${esc(a.action)}</span>
+              <span class="text-secondary">${a.time || ''}</span>
+            </div>
+          `).join('')
+          : '<div style="color:var(--bs-secondary-color);padding:.5rem;font-size:0.9rem">هیچ فعالیتی ثبت نشده</div>';
+
+        testApiKey();
+      }
+
+      async function testApiKey() {
+        const data = await api('/api/admin/test-key');
+        const kp = document.getElementById('keyPreview');
+        const ks = document.getElementById('keyStatus');
+        const sp = document.getElementById('settingsKeyPreview');
+        const ss = document.getElementById('settingsKeyStatus');
+
+        if (data?.ok) {
+          [kp, sp].forEach(el => el && (el.textContent = data.key || '✅ معتبر', el.className = 'badge-success badge-custom'));
+          [ks, ss].forEach(el => el && (el.textContent = '✅ معتبر'));
+        } else {
+          [kp, sp].forEach(el => el && (el.textContent = data?.key || 'نامشخص', el.className = 'badge-danger badge-custom'));
+          [ks, ss].forEach(el => el && (el.textContent = `❌ ${data?.error || 'نامعتبر'}`));
+        }
+
+        const mimoData = await api('/api/admin/test-key-mimo');
+        const mkp = document.getElementById('mimoKeyPreview');
+        const mks = document.getElementById('mimoKeyStatus');
+        const msp = document.getElementById('settingsMimoKeyPreview');
+        const mss = document.getElementById('settingsMimoKeyStatus');
+
+        if (mimoData?.ok) {
+          [mkp, msp].forEach(el => el && (el.textContent = mimoData.key || '✅ معتبر', el.className = 'badge-success badge-custom'));
+          [mks, mss].forEach(el => el && (el.textContent = '✅ معتبر'));
+        } else {
+          [mkp, msp].forEach(el => el && (el.textContent = mimoData?.key || 'نامشخص', el.className = 'badge-danger badge-custom'));
+          [mks, mss].forEach(el => el && (el.textContent = `❌ ${mimoData?.error || 'نامعتبر'}`));
+        }
+
+        await testQwenKey();
+        await testCohereKey();
+        await testKimiKey();
+        await testGeminiKey();
+        await testTelegramBot();
+        await testBaleBot();
+      }
+
+      async function testTelegramBot() {
+        const data = await api('/api/admin/test-telegram-bot');
+        const tp = document.getElementById('settingsTgPreview');
+        const ts = document.getElementById('settingsTgStatus');
+        if (data?.ok) {
+          if (tp) { tp.textContent = '✅ @' + data.username; tp.className = 'badge-success badge-custom'; }
+          if (ts) ts.textContent = 'آماده';
+        } else {
+          if (tp) { tp.textContent = 'نامشخص'; tp.className = 'badge-danger badge-custom'; }
+          if (ts) ts.textContent = `❌ ${data?.error || 'نامعتبر'}`;
+        }
+      }
+
+      async function saveTelegramBot() {
+        const body = {};
+        const tokenEl = document.getElementById('provTgToken');
+        const proxyEl = document.getElementById('provTgProxyUrl');
+        const enabledEl = document.getElementById('provTgEnabled');
+        if (tokenEl && tokenEl.value.trim()) body.token = tokenEl.value.trim();
+        if (proxyEl) body.proxyUrl = proxyEl.value.trim();
+        if (enabledEl) body.enabled = enabledEl.value === 'true';
+        if (!body.token && body.proxyUrl === '' && body.enabled === undefined) {
+          toast('چیزی برای ذخیره وارد نکردی', 'info');
+          return;
+        }
+        const data = await api('/api/admin/telegram-bot', 'PUT', body);
+        if (data?.ok) {
+          toast(data.message || 'ذخیره شد — سرور را ری‌استارت کن', 'success');
+          if (tokenEl) tokenEl.value = '';
+        } else {
+          toast(data?.error || 'خطا در ذخیره', 'error');
+        }
+      }
+
+      async function testBaleBot() {
+        const data = await api('/api/admin/test-bale-bot');
+        const bp = document.getElementById('settingsBaleKeyPreview');
+        const bs = document.getElementById('settingsBaleKeyStatus');
+        if (data?.ok) {
+          if (bp) { bp.textContent = '✅ @' + data.username; bp.className = 'badge-success badge-custom'; }
+          if (bs) bs.textContent = 'آماده';
+        } else {
+          if (bp) { bp.textContent = 'نامشخص'; bp.className = 'badge-danger badge-custom'; }
+          if (bs) bs.textContent = `❌ ${data?.error || 'نامعتبر'}`;
+        }
+      }
+
+      async function saveBaleBot() {
+        const body = {};
+        const tokenEl = document.getElementById('provBaleToken');
+        const enabledEl = document.getElementById('provBaleEnabled');
+        if (tokenEl && tokenEl.value.trim()) body.token = tokenEl.value.trim();
+        if (enabledEl) body.enabled = enabledEl.value === 'true';
+        if (!body.token && body.enabled === undefined) {
+          toast('چیزی برای ذخیره وارد نکردی', 'info');
+          return;
+        }
+        const data = await api('/api/admin/bale-bot', 'PUT', body);
+        if (data?.ok) {
+          toast(data.message || 'ذخیره شد — سرور را ری‌استارت کن', 'success');
+          if (tokenEl) tokenEl.value = '';
+        } else {
+          toast(data?.error || 'خطا در ذخیره', 'error');
+        }
+      }
+
+      async function testQwenKey() {
+        const data = await api('/api/admin/test-key-qwen');
+        const qp = document.getElementById('settingsQwenKeyPreview');
+        const qs = document.getElementById('settingsQwenKeyStatus');
+        if (data?.ok) {
+          if (qp) { qp.textContent = data.key || '✅ معتبر'; qp.className = 'badge-success badge-custom'; }
+          if (qs) qs.textContent = '✅ معتبر' + (data.model ? ` — ${data.model}` : '');
+        } else {
+          if (qp) { qp.textContent = data?.key || 'نامشخص'; qp.className = 'badge-danger badge-custom'; }
+          if (qs) qs.textContent = `❌ ${data?.error || 'نامعتبر'}`;
+        }
+      }
+
+      async function testCohereKey() {
+        const data = await api('/api/admin/test-key-cohere');
+        const cp = document.getElementById('settingsCohereKeyPreview');
+        const cs = document.getElementById('settingsCohereKeyStatus');
+        if (data?.ok) {
+          if (cp) { cp.textContent = data.key || '✅ معتبر'; cp.className = 'badge-success badge-custom'; }
+          if (cs) cs.textContent = '✅ معتبر' + (data.model ? ` — ${data.model}` : '');
+        } else {
+          if (cp) { cp.textContent = data?.key || 'نامشخص'; cp.className = 'badge-danger badge-custom'; }
+          if (cs) cs.textContent = `❌ ${data?.error || 'نامعتبر'}`;
+        }
+      }
+
+      async function testKimiKey() {
+        const data = await api('/api/admin/test-key-kimi');
+        const kp = document.getElementById('settingsKimiKeyPreview');
+        const ks = document.getElementById('settingsKimiKeyStatus');
+        if (data?.ok) {
+          if (kp) { kp.textContent = data.key || '✅ معتبر'; kp.className = 'badge-success badge-custom'; }
+          if (ks) ks.textContent = '✅ معتبر' + (data.model ? ` — ${data.model}` : '');
+        } else {
+          if (kp) { kp.textContent = data?.key || 'نامشخص'; kp.className = 'badge-danger badge-custom'; }
+          if (ks) ks.textContent = `❌ ${data?.error || 'نامعتبر'}`;
+        }
+      }
+
+      async function testGeminiKey() {
+        const data = await api('/api/admin/test-key-gemini');
+        const gp = document.getElementById('settingsGeminiKeyPreview');
+        const gs = document.getElementById('settingsGeminiKeyStatus');
+        if (data?.ok) {
+          if (gp) { gp.textContent = data.key || '✅ معتبر'; gp.className = 'badge-success badge-custom'; }
+          if (gs) gs.textContent = '✅ معتبر' + (data.model ? ` — ${data.model}` : '');
+        } else {
+          if (gp) { gp.textContent = data?.key || 'نامشخص'; gp.className = 'badge-danger badge-custom'; }
+          if (gs) gs.textContent = `❌ ${data?.error || 'نامعتبر'}`;
+        }
+      }
+
+      // ذخیره‌ی کلید/آدرس/مدلِ یکی از شش اسلاتِ AI — فیلدهای خالی یعنی «بدون
+      // تغییر» (کلیدِ فعلی افشا نمی‌شود، پس نمی‌شود «خالی=پاک‌کن» فرض کرد)
+      async function saveAiProvider(slot) {
+        const fields = {
+          mistral: { apiKey: 'provMistralKey', model: 'provMistralModel' },
+          mimo:    { apiKey: 'provMimoKey', baseUrl: 'provMimoBaseUrl', model: 'provMimoModel' },
+          qwen:    { apiKey: 'provQwenKey', baseUrl: 'provQwenBaseUrl', model: 'provQwenModel' },
+          cohere:  { apiKey: 'provCohereKey', baseUrl: 'provCohereBaseUrl', model: 'provCohereModel' },
+          kimi:    { apiKey: 'provKimiKey', baseUrl: 'provKimiBaseUrl', model: 'provKimiModel' },
+          gemini:  { apiKey: 'provGeminiKey', baseUrl: 'provGeminiBaseUrl', model: 'provGeminiModel' },
+        }[slot];
+        if (!fields) return;
+        const body = { slot };
+        for (const [k, elId] of Object.entries(fields)) {
+          const el = document.getElementById(elId);
+          const val = el ? el.value.trim() : '';
+          if (val) body[k] = val;
+        }
+        if (!body.apiKey && !body.baseUrl && !body.model) {
+          toast('چیزی برای ذخیره وارد نکردی', 'info');
+          return;
+        }
+        const data = await api('/api/admin/ai-provider', 'PUT', body);
+        if (data?.ok) {
+          toast(data.message || 'ذخیره شد — سرور را ری‌استارت کن', 'success');
+          for (const elId of Object.values(fields)) {
+            const el = document.getElementById(elId);
+            if (el && el.type === 'password') el.value = '';
+          }
+        } else {
+          toast(data?.error || 'خطا در ذخیره', 'error');
+        }
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // USERS
+      // ════════════════════════════════════════════════════════════
+
+      async function loadUsers(page) {
+        page = page || 1;
+        usersPage = page;
+        const data = await api(`/api/admin/users?page=${page}&limit=${PS}`);
+        const tbody = document.getElementById('usersTbody');
+        if (showTableLoadError(data, tbody, 7, 'usersPager')) return;
+
+        if (!data?.users?.length) {
+          tbody.innerHTML = emptyRow(7, '👤', 'کاربری ثبت نشده');
+          document.getElementById('usersPager').innerHTML = '';
+          return;
+        }
+
+        tbody.innerHTML = data.users.map(u => `
+          <tr>
+            <td><strong>${sourceBadge(u.email)} ${esc(u.name || '—')}</strong></td>
+            <td class="text-secondary">${esc(u.email)}</td>
+            <td><span class="badge-custom ${u.subscription?.plan === 'pro' ? 'badge-warning' : u.subscription?.plan === 'basic' ? 'badge-info' : 'badge-secondary'}">${u.subscription?.plan === 'pro' ? 'حرفه‌ای' : u.subscription?.plan === 'basic' ? 'پایه' : 'رایگان'}</span></td>
+            <td><span class="badge-custom ${u.status === 'active' ? 'badge-success' : 'badge-danger'}">${u.status === 'active' ? 'فعال' : 'غیرفعال'}</span></td>
+            <td>${u.isAdmin ? '<span class="badge-success badge-custom">ادمین</span>' : '<span class="badge-secondary badge-custom">کاربر</span>'}</td>
+            <td class="text-secondary">${fmtDate(u.createdAt)}</td>
+            <td style="display:flex;gap:4px">
+              <button class="btn-sm-custom info" onclick="editUser('${u.id}')">✏️</button>
+              <button class="btn-sm-custom ${u.isAdmin ? 'secondary' : 'danger'}" onclick="deleteUser('${u.id}')" ${u.isAdmin ? 'disabled title="ادمین قابل حذف نیست"' : ''}>🗑️</button>
+            </td>
+          </tr>
+        `).join('');
+
+        renderPager('usersPager', data.total, page, PS, loadUsers);
+      }
+
+      function openAddUser() {
+        openModal('افزودن کاربر جدید', `
+          <div class="fg"><label>نام کامل *</label><input id="uName" placeholder="نام و نام خانوادگی"></div>
+          <div class="fg"><label>ایمیل *</label><input type="email" id="uEmail" placeholder="example@domain.com"></div>
+          <div class="fg"><label>رمز عبور *</label><input type="password" id="uPass" placeholder="حداقل ۶ کاراکتر" minlength="6"></div>
+          <div class="fg"><label>نقش</label><select id="uRole"><option value="user">کاربر عادی</option><option value="admin">ادمین</option></select></div>
+          <div style="display:flex;gap:0.75rem">
+            <button class="btn-primary-custom" onclick="submitAddUser()">✅ ایجاد کاربر</button>
+            <button class="btn-secondary-custom" onclick="closeModal()">لغو</button>
+          </div>
+        `);
+      }
+
+      async function submitAddUser() {
+        const name = vl('uName');
+        const email = vl('uEmail');
+        const password = vl('uPass');
+        const role = vl('uRole');
+
+        if (!name || name.length < 2) return toast('نام حداقل ۲ کاراکتر', 'error');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast('ایمیل معتبر وارد کنید', 'error');
+        if (!password || password.length < 6) return toast('رمز حداقل ۶ کاراکتر', 'error');
+
+        const data = await api('/api/admin/users', 'POST', { name, email, password, role });
+        if (data?.ok) {
+          toast('✅ کاربر ایجاد شد', 'success');
+          closeModal();
+          loadUsers(usersPage);
+        } else {
+          toast(data?.error || 'خطا', 'error');
+        }
+      }
+
+      function editUser(id) {
+        openModal('ویرایش کاربر', `
+          <div class="fg"><label>نام</label><input id="euName" placeholder="نام"></div>
+          <div class="fg"><label>ایمیل</label><input type="email" id="euEmail" placeholder="ایمیل"></div>
+          <div class="fg"><label>رمز جدید (اختیاری)</label><input type="password" id="euPass" placeholder="برای تغییر وارد کنید"></div>
+          <div class="fg"><label>وضعیت</label><select id="euStatus"><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></div>
+          <div style="display:flex;gap:0.75rem">
+            <button class="btn-primary-custom" onclick="submitEditUser('${id}')">💾 ذخیره</button>
+            <button class="btn-secondary-custom" onclick="closeModal()">لغو</button>
+          </div>
+        `);
+
+        api(`/api/admin/users/${id}`).then(data => {
+          if (data?.ok && data.user) {
+            document.getElementById('euName').value = data.user.name || '';
+            document.getElementById('euEmail').value = data.user.email || '';
+            document.getElementById('euStatus').value = data.user.status || 'active';
+          }
+        });
+      }
+
+      async function submitEditUser(id) {
+        const body = {
+          name: vl('euName'),
+          email: vl('euEmail'),
+          status: vl('euStatus')
+        };
+        const pass = vl('euPass');
+        if (pass && pass.length >= 6) body.password = pass;
+
+        const data = await api(`/api/admin/users/${id}`, 'PUT', body);
+        if (data?.ok) {
+          toast('✅ بروزرسانی شد', 'success');
+          closeModal();
+          loadUsers(usersPage);
+        } else {
+          toast(data?.error || 'خطا', 'error');
+        }
+      }
+
+      async function deleteUser(id) {
+        if (!confirm('از حذف این کاربر اطمینان دارید؟')) return;
+        const data = await api(`/api/admin/users/${id}`, 'DELETE');
+        if (data?.ok) {
+          toast('✅ حذف شد', 'success');
+          loadUsers(usersPage);
+        } else {
+          toast(data?.error || 'خطا', 'error');
+        }
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // SUBSCRIPTIONS
+      // ════════════════════════════════════════════════════════════
+
+      async function loadSubs(page) {
+        page = page || 1;
+        subsPage = page;
+        const data = await api(`/api/admin/subscriptions?page=${page}&limit=${PS}`);
+        const tbody = document.getElementById('subsTbody');
+        if (showTableLoadError(data, tbody, 8, 'subsPager')) return;
+
+        if (!data?.subscriptions?.length) {
+          tbody.innerHTML = emptyRow(8, '💳', 'اشتراکی ثبت نشده');
+          document.getElementById('subsPager').innerHTML = '';
+          return;
+        }
+
+        tbody.innerHTML = data.subscriptions.map(s => `
+          <tr>
+            <td><strong>${esc(s.userName || s.userId)}</strong></td>
+            <td class="text-secondary">${esc(s.userEmail || '')}</td>
+            <td><span class="badge-custom ${s.plan === 'pro' ? 'badge-warning' : s.plan === 'basic' ? 'badge-info' : 'badge-secondary'}">${s.plan || 'free'}</span></td>
+            <td><span class="badge-custom ${s.isActive ? 'badge-success' : 'badge-danger'}">${s.isActive ? 'فعال' : 'منقضی'}</span></td>
+            <td><span class="badge-custom ${s.pdfEnabled ? 'badge-success' : 'badge-secondary'}">${s.pdfEnabled ? '✓' : '✕'}</span></td>
+            <td class="text-secondary">${fmtDate(s.startDate || s.createdAt)}</td>
+            <td class="text-secondary">${s.expiresAt ? fmtDate(s.expiresAt) : 'نامحدود'}</td>
+            <td><button class="btn-sm-custom danger" onclick="cancelSub('${s.id}')" ${!s.isActive ? 'disabled' : ''}>لغو</button></td>
+          </tr>
+        `).join('');
+
+        renderPager('subsPager', data.total, page, PS, loadSubs);
+      }
+
+      async function openAddSub() {
+        // Load users list for easy selection
+        let usersOpts = '<option value="">انتخاب کاربر...</option>';
+        try {
+          const ud = await api('/api/admin/users?page=1&limit=100');
+          if (ud?.users) {
+            usersOpts += ud.users.map(u =>
+              `<option value="${u.id}">${esc(u.name||u.email)} (${esc(u.email)})</option>`
+            ).join('');
+          }
+        } catch {}
+        openModal('افزودن / تغییر اشتراک', `
+          <div class="fg"><label>کاربر *</label>
+            <select id="sUserId" style="width:100%;padding:.5rem;border:1px solid var(--bs-border-color);border-radius:0.5rem">
+              ${usersOpts}
+            </select>
+          </div>
+          <div class="fg"><label>طرح</label>
+            <select id="sPlan">
+              <option value="free">رایگان</option>
+              <option value="basic" selected>پایه</option>
+              <option value="pro">حرفه‌ای</option>
+            </select>
+          </div>
+          <div class="fg"><label>مدت (روز) — ۰ = نامحدود</label>
+            <input type="number" id="sDur" value="30" min="0" max="365">
+          </div>
+          <div style="display:flex;gap:0.75rem">
+            <button class="btn-primary-custom" onclick="submitAddSub()">✅ اعمال اشتراک</button>
+            <button class="btn-secondary-custom" onclick="closeModal()">لغو</button>
+          </div>
+        `);
+      }
+
+      async function submitAddSub() {
+        const userId = vl('sUserId');
+        const plan = vl('sPlan');
+        const duration = parseInt(vl('sDur'));
+
+        if (!userId) return toast('آیدی کاربر را وارد کنید', 'error');
+
+        const data = await api('/api/admin/subscriptions', 'POST', { userId, plan, duration });
+        if (data?.ok) {
+          toast('✅ اشتراک ایجاد شد', 'success');
+          closeModal();
+          loadSubs(subsPage);
+        } else {
+          toast(data?.error || 'خطا', 'error');
+        }
+      }
+
+      async function cancelSub(id) {
+        if (!confirm('از لغو اشتراک اطمینان دارید؟')) return;
+        const data = await api(`/api/admin/subscriptions/${id}`, 'DELETE');
+        if (data?.ok) {
+          toast('✅ لغو شد', 'success');
+          loadSubs(subsPage);
+        } else {
+          toast(data?.error || 'خطا', 'error');
+        }
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // QUERIES
+      // ════════════════════════════════════════════════════════════
+
+      async function loadQueries(page) {
+        page = page || 1;
+        queriesPage = page;
+        const filter = document.getElementById('queryFilter').value;
+        const data = await api(`/api/admin/queries?filter=${filter}&page=${page}&limit=${PS}`);
+        const tbody = document.getElementById('queriesTbody');
+        if (showTableLoadError(data, tbody, 8, 'queriesPager')) return;
+
+        if (!data?.queries?.length) {
+          tbody.innerHTML = emptyRow(8, '📝', 'سوالی ثبت نشده');
+          document.getElementById('queriesPager').innerHTML = '';
+          return;
+        }
+
+        tbody.innerHTML = data.queries.map(q => `
+          <tr>
+            <td class="text-secondary">${sourceBadge(q.userEmail)} ${esc(q.userName || q.userId || '—')}</td>
+            <td style="max-width:220px"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(q.rawQuery || q.query)}">${esc(q.rawQuery || q.query || '—')}</span></td>
+            <td><span class="badge-info badge-custom">${q.mathType || q.type || '—'}</span></td>
+            <td><span class="badge-custom ${q.difficulty === 'advanced' ? 'badge-danger' : q.difficulty === 'intermediate' ? 'badge-warning' : 'badge-success'}">${q.difficulty || '—'}</span></td>
+            <td class="text-secondary">${q.solverSource || q.solutionMethod || '—'}</td>
+            <td class="text-secondary">${fmtDate(q.timestamp || q.createdAt, true)}</td>
+            <td><span class="badge-custom ${q.status === 'error' ? 'badge-danger' : 'badge-success'}">${q.status === 'error' ? 'خطا' : 'حل شده'}</span></td>
+            <td><button class="btn-sm-custom info" onclick="toggleTrace('${q.id}')" title="جزئیات مسیر تصمیم">🧭</button></td>
+          </tr>
+          <tr id="trace-row-${q.id}" style="display:none"><td colspan="8" style="background:var(--bs-body-bg)">${renderAnswerBlock(q.answer, q.id)}${renderTraceStepper(q.decisionTrace)}</td></tr>
+        `).join('');
+
+        renderPager('queriesPager', data.total, page, PS, loadQueries);
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // ACTIVITY — پرسش‌وپاسخِ عمومی + پشتیبانی (از وب و ربات‌هایِ تلگرام/بله،
+      // که به همین جدول‌ها وصل شدن — sourceBadge نشون می‌ده هرکدوم از کجا اومده)
+      // ════════════════════════════════════════════════════════════
+      const COMMUNITY_STATUS_FA = { open: 'بی‌پاسخ', answered: 'پاسخ‌داده‌شده' };
+      const SUPPORT_STATUS_FA = { open: 'باز', answered: 'پاسخ‌داده‌شده', closed: 'بسته' };
+
+      async function loadCommunityActivity(page) {
+        page = page || 1;
+        const status = document.getElementById('communityFilter').value;
+        const data = await api(`/api/admin/community?page=${page}&limit=${PS}${status ? '&status=' + status : ''}`);
+        const tbody = document.getElementById('communityTbody');
+        if (showTableLoadError(data, tbody, 5, 'communityPager')) return;
+        if (!data?.items?.length) { tbody.innerHTML = emptyRow(5, '💬', 'سوالی ثبت نشده'); document.getElementById('communityPager').innerHTML = ''; return; }
+        tbody.innerHTML = data.items.map(q => `
+          <tr>
+            <td class="text-secondary">${sourceBadge(q.userEmail)} ${esc(q.userName || '—')}</td>
+            <td style="max-width:260px"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(q.body || '')}">${esc(q.title || '—')}</span></td>
+            <td><span class="badge-custom ${q.status === 'answered' ? 'badge-success' : 'badge-warning'}">${COMMUNITY_STATUS_FA[q.status] || q.status}</span></td>
+            <td class="text-secondary">${q.answerCount ?? 0}</td>
+            <td class="text-secondary">${fmtDate(q.createdAt, true)}</td>
+          </tr>
+        `).join('');
+        renderPager('communityPager', data.total, page, PS, loadCommunityActivity);
+      }
+
+      async function loadSupportActivity(page) {
+        page = page || 1;
+        const status = document.getElementById('supportFilter').value;
+        const data = await api(`/api/admin/support?page=${page}&limit=${PS}${status ? '&status=' + status : ''}`);
+        const tbody = document.getElementById('supportTbody');
+        if (showTableLoadError(data, tbody, 5, 'supportPager')) return;
+        if (!data?.items?.length) { tbody.innerHTML = emptyRow(5, '🛟', 'تیکتی ثبت نشده'); document.getElementById('supportPager').innerHTML = ''; return; }
+        tbody.innerHTML = data.items.map(q => `
+          <tr>
+            <td class="text-secondary">${sourceBadge(q.userEmail)} ${esc(q.userName || '—')}</td>
+            <td style="max-width:260px"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(q.body || '')}">${esc(q.title || '—')}</span></td>
+            <td><span class="badge-custom ${q.status === 'open' ? 'badge-danger' : q.status === 'answered' ? 'badge-success' : 'badge-info'}">${SUPPORT_STATUS_FA[q.status] || q.status}</span></td>
+            <td class="text-secondary">${q.messageCount ?? 0}</td>
+            <td class="text-secondary">${fmtDate(q.updatedAt || q.createdAt, true)}</td>
+          </tr>
+        `).join('');
+        renderPager('supportPager', data.total, page, PS, loadSupportActivity);
+      }
+
+      // ── مسیرِ تصمیم هر سوال: نمایشِ گام‌به‌گامِ اینکه کدام لایه (کش/پایگاه‌دانش/
+      // موتور نمادین/AI) با چه اطمینانی تصمیم گرفت. قبلاً هیچ‌جا این اطلاعات
+      // ثبت/نمایش داده نمی‌شد — فقط ستون‌های ساده‌ی «روش»/«وضعیت» بودند
+      function toggleTrace(id) {
+        const row = document.getElementById('trace-row-' + id);
+        if (!row) return;
+        const opening = row.style.display === 'none';
+        row.style.display = opening ? '' : 'none';
+        // دکمه‌ی «مسیر» ستونِ آخرِ جدول است (باید افقی اسکرول کرد تا دیده شود)،
+        // اما ردیفِ جزئیاتِ باز‌شده colspan کامل دارد و از ابتدایِ جدول شروع
+        // می‌شود؛ روی موبایل (که جدول همیشه افقی اسکرول‌پذیر است) بدونِ این خط
+        // محتوایِ باز‌شده کاملاً بیرون از دیدِ اسکرولِ فعلی می‌ماند و فقط یک
+        // تکه‌ی نامفهوم از وسطِ متن دیده می‌شود — بازکردن، اسکرول جدول را به
+        // ابتدای طبیعی (راست/RTL) برمی‌گرداند تا محتوا کامل دیده شود
+        if (opening) {
+          const wrap = row.closest('.tbl-wrap');
+          if (wrap) wrap.scrollLeft = 0;
+        }
+      }
+
+      const TRACE_STEP_FA = {
+        cache: 'کش', knowledge_base: 'پایگاه دانش',
+        symbolic_early: 'موتور نمادین (سوال خام)', symbolic_clarified: 'موتور نمادین (شفاف‌شده)',
+        ai_pipeline: 'هوش مصنوعی', user_script: 'اسکریپت سفارشی', verification: 'تأیید راه‌حل',
+        question_check: 'بررسیِ سازگاریِ سوال', community: 'انجمن (Math StackExchange)',
+      };
+      const TRACE_DECISION_FA = {
+        used_cache: 'استفاده شد', used_kb: 'استفاده شد', used_community: 'پاسخِ انجمن استفاده شد',
+        trusted_local: 'اعتماد به تصمیم محلی', low_confidence_continue: 'اطمینان کم — ادامه به AI',
+        not_applicable: 'قابل‌اجرا نبود', escalated_to_ai: 'انتقال به هوش مصنوعی',
+        script_applied: 'به پرامپت اضافه شد', no_script_matched: 'اسکریپتی یافت نشد',
+        verified: 'تأیید شد', low_confidence: 'زیر آستانه‌ی تأیید',
+        verify_unavailable: 'زیرساخت تأیید در دسترس نبود',
+        contradiction_detected: 'تناقض یافت شد', passed: 'سازگار بود',
+      };
+      function traceConfColor(conf) {
+        if (conf == null) return 'var(--bs-secondary-color)';
+        if (conf >= 60) return '#22c55e';
+        if (conf >= 30) return '#eab308';
+        return '#ef4444';
+      }
+      // پاسخِ واقعیِ ربات/AI به این سوال — ستونِ answer که تازه به queries اضافه
+      // شد (قبلاً فقط سوال ذخیره می‌شد، نه اینکه ربات چی جواب داده)
+      function renderAnswerBlock(answer, queryId) {
+        if (!answer) return '<div class="text-secondary" style="padding:0.4rem 0;font-size:0.85rem">پاسخی برای این سوال ثبت نشده</div>';
+        return `<div style="padding:0.5rem 0;margin-bottom:0.5rem;border-bottom:1px solid var(--bs-border-color)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem">
+            <div class="text-secondary" style="font-size:0.8rem">💬 پاسخِ ربات:</div>
+            <button class="btn-sm-custom info" onclick="downloadQueryPdf('${queryId}')">📥 دانلودِ PDF</button>
+          </div>
+          <div style="white-space:pre-wrap;font-size:0.85rem;max-height:220px;overflow-y:auto">${esc(answer)}</div>
+        </div>`;
+      }
+      function renderTraceStepper(traceArr) {
+        if (!traceArr || !traceArr.length) return '<div class="text-secondary" style="padding:0.4rem 0;font-size:0.85rem">مسیر تصمیمی برای این سوال ثبت نشده</div>';
+        return `<div class="trace-stepper">` + traceArr.map(step => {
+          const color = traceConfColor(step.confidence);
+          const confBadge = step.confidence != null ? `<span class="badge-custom" style="background:${color};color:#fff;margin-inline-start:6px">${step.confidence}٪</span>` : '';
+          return `
+            <div class="trace-step">
+              <div class="trace-dot" style="background:${color}"></div>
+              <div class="trace-body">
+                <div class="trace-head"><strong>${esc(TRACE_STEP_FA[step.step] || step.step)}</strong>
+                  <span class="text-secondary">— ${esc(TRACE_DECISION_FA[step.decision] || step.decision || '')}</span>${confBadge}</div>
+                <div class="trace-reason text-secondary">${esc(step.reason || '')}</div>
+              </div>
+            </div>`;
+        }).join('') + `</div>`;
+      }
+
+      // ── Flowchart پایپ‌لاینِ تصمیم — طراحیِ اورجینال (نه کپیِ Orchestra):
+      // ساختارِ ثابتِ ۴ گام (کش/پایگاه‌دانش/موتور نمادین/AI) که هر کدام یا
+      // مستقیم به «پاسخ نهایی» می‌رسند یا به گامِ بعدی رد می‌شوند. عددِ روی
+      // هر گره از همان ۸ سوالِ اخیر شمرده می‌شود؛ مسیرِ سبزِ پررنگ دقیقاً
+      // گام‌هایی‌ست که آخرین سوال از آن‌ها رد شده (از decisionTrace).
+      function stepToFlowNode(stepName) {
+        if (stepName === 'cache') return 'cache';
+        if (stepName === 'knowledge_base') return 'kb';
+        if (stepName === 'symbolic_early' || stepName === 'symbolic_clarified') return 'symbolic';
+        if (stepName === 'user_script') return 'script';
+        if (stepName === 'ai_pipeline') return 'ai';
+        if (stepName === 'web') return 'web';
+        if (stepName === 'community') return 'kb';
+        return null;
+      }
+
+      function computeFlowStats(queries) {
+        // «اسکریپت» و «دانشِ وب» هیچ‌وقت خودشان تصمیمِ نهایی نیستند (فقط
+        // پرامپتِ AI را غنی می‌کنند)، پس شمارنده‌شان را جدا از بقیه به‌عنوانِ
+        // «چند بار واقعاً اعمال شد» حساب می‌کنیم، نه «چند بار جواب نهایی از
+        // آن بود»
+        const counts = { cache: 0, kb: 0, symbolic: 0, script: 0, web: 0, ai: 0 };
+        let latestPath = [];
+        queries.forEach((q, i) => {
+          const tr = q.decisionTrace || [];
+          let finalNode = null;
+          tr.forEach(step => {
+            if (step.decision === 'used_cache' || step.decision === 'used_kb' || step.decision === 'trusted_local' || step.decision === 'used_community') {
+              finalNode = stepToFlowNode(step.step);
+            } else if (step.step === 'ai_pipeline') {
+              finalNode = 'ai';
+            } else if (step.step === 'user_script' && step.decision === 'script_applied') {
+              counts.script++;
+            } else if (step.step === 'web' && step.decision === 'web_context_used') {
+              counts.web++;
+            }
+          });
+          if (!finalNode) {
+            const bySource = { cache: 'cache', knowledge_base: 'kb', symbolic: 'symbolic', ai: 'ai', community: 'kb' };
+            finalNode = bySource[q.solverSource] || null;
+          }
+          if (finalNode) counts[finalNode]++;
+          if (i === 0) latestPath = tr.map(step => stepToFlowNode(step.step)).filter(Boolean);
+        });
+        return { counts, latestPath };
+      }
+
+      // یک بلوکِ ایزومتریکِ ۲:۱ می‌سازد — (fx,fy) گوشه‌ی جلو-پایینِ بلوک است،
+      // w به‌سمتِ راست-بالا امتداد می‌یابد، d به‌سمتِ چپ-بالا، h عمودی به‌بالا.
+      // سه وجهِ قابل‌دید (بالا/راست/چپ) با سایه‌رنگ‌هایِ متفاوت — قراردادِ
+      // استانداردِ تصویرسازیِ ایزومتریک (نور از بالا-راست فرض شده)
+      function isoBox(fx, fy, w, d, h, colors) {
+        const rx = w * 0.866, ry = w * 0.5, lx = d * 0.866, ly = d * 0.5;
+        const front = [fx, fy], right = [fx + rx, fy - ry], left = [fx - lx, fy - ly];
+        const back = [fx + rx - lx, fy - ry - ly];
+        const up = p => [p[0], p[1] - h];
+        const [frontT, rightT, leftT, backT] = [up(front), up(right), up(left), up(back)];
+        const poly = pts => pts.map(p => p.join(',')).join(' ');
+        return `<polygon class="iso-face" points="${poly([front, left, leftT, frontT])}" fill="${colors.left}"/>
+                <polygon class="iso-face" points="${poly([front, right, rightT, frontT])}" fill="${colors.right}"/>
+                <polygon class="iso-face" points="${poly([frontT, rightT, backT, leftT])}" fill="${colors.top}"/>`;
+      }
+
+      // پالتِ رنگِ هر «محله» — بالا/راست/چپ برایِ isoBox
+      const ISO_PALETTE = {
+        cache:    { top: '#bae6fd', right: '#7dd3fc', left: '#38bdf8' }, // آسمانی — سریع/زودگذر
+        kb:       { top: '#fde68a', right: '#fbbf24', left: '#d97706' }, // کهربایی — دانش/کتاب
+        symbolic: { top: '#86efac', right: '#4ade80', left: '#16a34a' }, // سبزِ برندِ اپ — کارگاهِ نمادین
+        script:   { top: '#ddd6fe', right: '#a78bfa', left: '#7c3aed' }, // بنفش — ویژه/فقط‌ادمین
+        web:      { top: '#a5f3fc', right: '#22d3ee', left: '#0e7490' }, // فیروزه‌ای — دیش/شبکه‌ی وب
+        ai:       { top: '#cbd5e1', right: '#94a3b8', left: '#475569' }, // سلیت — برجِ هوش‌مصنوعی
+      };
+
+      // هر «محله» را از یک یا چند isoBox + تزئینِ کوچک می‌سازد — شکلِ متفاوت
+      // برایِ هر نوع (کیوسک/کتابخانه/کارگاه/برج) تا از دور هم قابل‌تشخیص باشند
+      // ماشینِ ریاضی — نشانگرِ متحرکِ سوال روی جاده‌ها؛ به‌جایِ یک دایره‌ی ساده
+      // (پیدا شد ۲۰۲۶-۰۹-۰۵، به‌درخواستِ کاربر). مبدأ (۰,۰) وسطِ ماشین است و رو
+      // به +x (راست) طراحی شده — animateMotion با rotate="auto" خودش در جهتِ
+      // واقعیِ حرکت (روی جاده‌هایِ RTL این نمودار، عمدتاً به چپ) می‌چرخاندش
+      function mathCarSVG() {
+        return `
+          <circle cx="-6.5" cy="4.5" r="2.6" fill="#1f2937"/>
+          <circle cx="6.5" cy="4.5" r="2.6" fill="#1f2937"/>
+          <rect x="-11" y="-2.5" width="22" height="6.5" rx="2" fill="#22c55e" stroke="#166534" stroke-width="0.6"/>
+          <path d="M-5,-2.5 L-2,-8 L6,-8 L8,-2.5 Z" fill="#4ade80" stroke="#166534" stroke-width="0.6"/>
+          <path d="M-1.5,-7 L5,-7 L6.6,-2.9 L-3,-2.9 Z" fill="#bbf7d0" opacity="0.85"/>
+          <text x="0" y="2" text-anchor="middle" font-size="4.6" font-weight="700" fill="#052e16">π</text>`;
+      }
+
+      function districtSVG(id, fx, fy) {
+        const c = ISO_PALETTE[id];
+        if (id === 'cache') {
+          // کیوسکِ کوچک + یک آنتن (نمادِ سرعت/بدونِ پردازش)
+          return isoBox(fx, fy, 26, 26, 20, c)
+            + `<line x1="${fx - 4}" y1="${fy - 20}" x2="${fx - 8}" y2="${fy - 32}" stroke="${c.left}" stroke-width="2"/>`
+            + `<circle cx="${fx - 8}" cy="${fy - 34}" r="2.5" fill="${c.right}"/>`;
+        }
+        if (id === 'kb') {
+          // کتابخانه — بدنه‌ی عریض + سه‌گوشِ سردر (پدیمان) روی وجهِ راست
+          const rx = 48 * 0.866, ry = 48 * 0.5;
+          return isoBox(fx, fy, 48, 34, 28, c)
+            + `<polygon class="iso-face" points="${fx},${fy - 28} ${fx + rx},${fy - ry - 28} ${fx + rx / 2},${fy - ry - 40}" fill="${c.right}"/>`;
+        }
+        if (id === 'symbolic') {
+          // کارگاه — بدنه + دودکشِ کوچک روی گوشه‌ی پشت
+          return isoBox(fx, fy, 44, 34, 24, c)
+            + isoBox(fx + 30, fy - 22, 8, 8, 14, { top: c.top, right: c.right, left: c.left });
+        }
+        if (id === 'script') {
+          return isoBox(fx, fy, 26, 22, 18, c);
+        }
+        if (id === 'web') {
+          // برجکِ کوچک + یک دیشِ ماهواره (نمادِ جستجوی وب) روی نوک
+          return isoBox(fx, fy, 24, 20, 16, c)
+            + `<circle cx="${fx}" cy="${fy - 22}" r="7" fill="none" stroke="${c.left}" stroke-width="1.6"/>`
+            + `<circle cx="${fx}" cy="${fy - 22}" r="2" fill="${c.right}"/>`
+            + `<line x1="${fx}" y1="${fy - 16}" x2="${fx}" y2="${fy - 22}" stroke="${c.left}" stroke-width="1.6"/>`;
+        }
+        if (id === 'ai') {
+          // برج — سه بلوکِ روی‌هم با کوچک‌شوندگی + یک آنتنِ بلند در نوک
+          return isoBox(fx, fy, 36, 30, 18, c)
+            + isoBox(fx, fy - 18, 26, 22, 16, c)
+            + isoBox(fx, fy - 34, 16, 14, 14, c)
+            + `<line x1="${fx}" y1="${fy - 48}" x2="${fx}" y2="${fy - 60}" stroke="${c.left}" stroke-width="1.6"/>`
+            + `<circle cx="${fx}" cy="${fy - 61}" r="2.2" fill="#f87171"/>`;
+        }
+        return '';
+      }
+
+      function renderFlowchart(queries) {
+        const container = document.getElementById('flowchartContent');
+        if (!container) return;
+        const { counts, latestPath } = computeFlowStats(queries);
+        const isActive = (id) => latestPath.includes(id);
+
+        // جریان راست‌به‌چپ (هم‌جهتِ RTL): سوال از راست وارد جاده می‌شود و از
+        // محله‌به‌محله رد می‌شود تا به میدانِ «پاسخ نهایی» برسد. «اسکریپت» جز
+        // این قاعده است — چون خودش پاسخ نمی‌دهد، فقط پرامپتِ AI را غنی
+        // می‌کند، پس کوچه‌ی جداگانه به میدان ندارد (noAnswerArrow)
+        // «دانش وب» پیدا شد ۲۰۲۶-۰۹-۰۵ (به‌درخواستِ کاربر) — درست وسطِ
+        // اسکریپت(۲۳۷) و هوش‌مصنوعی(۸۷) قرار می‌گیرد چون واقعاً همین‌جایِ
+        // خط‌لوله اتفاق می‌افتد (بلافاصله بعدِ escalated_to_ai، هم‌زمان با
+        // clarify/تحلیل، پیش از رسیدن به خودِ فراخوانیِ AI)؛ مثلِ اسکریپت
+        // noAnswerArrow دارد چون خودش هیچ‌وقت پاسخِ نهایی نیست، فقط context
+        const nodes = [
+          { id: 'cache',    cx: 642, label: 'کش',           sym: '𝒞' },
+          { id: 'kb',       cx: 507, label: 'پایگاه دانش',   sym: '𝒦' },
+          { id: 'symbolic', cx: 372, label: 'موتور نمادین',  sym: '𝒮' },
+          { id: 'script',   cx: 237, label: 'اسکریپت',       sym: '𝒫', noAnswerArrow: true },
+          { id: 'web',      cx: 162, label: 'دانش وب',       sym: '𝒲', noAnswerArrow: true },
+          { id: 'ai',       cx: 87,  label: 'هوش مصنوعی',    sym: '𝒜' },
+        ];
+        const ROAD_Y = 258, ANS_CX = 372, ANS_CY = 358, ANS_RX = 82, ANS_RY = 30;
+
+        const bgSymbols = `
+          <text class="flow-bg-symbol" x="40" y="45" font-size="46">∑</text>
+          <text class="flow-bg-symbol" x="660" y="50" font-size="40">∫</text>
+          <text class="flow-bg-symbol" x="345" y="230" font-size="34">∞</text>
+          <text class="flow-bg-symbol" x="600" y="330" font-size="38">π</text>`;
+
+        // جاده‌ی اصلی — یک نوارِ ایزومتریکِ افقی زیرِ همه‌ی محله‌ها
+        const roadTop = ROAD_Y - 10, roadBot = ROAD_Y + 16;
+        const road = `
+          <polygon class="iso-road" points="60,${roadTop} 670,${roadTop} 670,${roadBot} 60,${roadBot}"/>
+          <line class="iso-road-line" x1="65" y1="${(roadTop + roadBot) / 2}" x2="665" y2="${(roadTop + roadBot) / 2}"/>`;
+
+        const nodeEls = nodes.map(n => `
+          <g class="iso-bldg ${isActive(n.id) ? 'iso-active' : 'iso-inactive'}">
+            ${districtSVG(n.id, n.cx, ROAD_Y - 8)}
+            <text class="iso-label" x="${n.cx}" y="${ROAD_Y + 34}" text-anchor="middle">${esc(n.label)}</text>
+            <text class="iso-sub" x="${n.cx}" y="${ROAD_Y + 47}" text-anchor="middle">${n.sym}</text>
+            <circle class="iso-badge-bg ${counts[n.id] ? 'iso-active' : ''}" cx="${n.cx + 34}" cy="${ROAD_Y - 66}" r="11"/>
+            <text class="iso-badge-text" x="${n.cx + 34}" y="${ROAD_Y - 62}" text-anchor="middle">${counts[n.id]}</text>
+          </g>`).join('');
+
+        // کوچه‌هایِ منحنیِ همگرا به میدانِ «پاسخ نهایی» — هر کدام حالا یک
+        // «جاده»یِ واقعی است: نوارِ آسفالتیِ ضخیم زیرین + خطِ‌چینِ زردِ روی آن
+        // (دقیقاً هم‌خانواده‌ی جاده‌ی اصلی)، نه یک فلشِ نازکِ تنها
+        const connectors = nodes.filter(n => !n.noAnswerArrow).map((n) => {
+          const i = nodes.indexOf(n);
+          const active = isActive(n.id);
+          const tx = ANS_CX - ANS_RX + (i + 0.5) * (2 * ANS_RX / nodes.length);
+          const ty = ANS_CY - ANS_RY;
+          const ctrlX = (n.cx + tx) / 2, ctrlY = (ROAD_Y + 30 + ty) / 2;
+          const d = `M${n.cx},${ROAD_Y + 20} Q${ctrlX},${ctrlY} ${tx},${ty}`;
+          return `<path class="iso-connector-road ${active ? 'iso-active' : ''}" d="${d}"/>`
+               + `<path class="iso-connector-line ${active ? 'iso-active' : ''}" d="${d}" marker-end="url(#flowArrow${active ? 'Active' : ''})"/>`;
+        }).join('');
+
+        // مسیرِ تحویل به «کتابخانه» — همون رابطه‌ی واقعیِ saveKnowledgeEntry،
+        // فقط حالا به‌عنوانِ «مسیرِ تحویلِ کامیون» به کتابخانه
+        const topY = ROAD_Y - 62;
+        const writeback = (sourceCx, targetCx) => {
+          const dist = Math.abs(targetCx - sourceCx);
+          const lift = Math.min(20 + dist * 0.09, 55);
+          const peakY = topY - lift;
+          const d = `M${sourceCx},${topY} C${sourceCx},${peakY} ${targetCx},${peakY} ${targetCx},${topY}`;
+          return `<path class="flow-writeback-road" d="${d}"/>`
+               + `<path class="flow-writeback" d="${d}" marker-end="url(#flowWriteback)"/>`;
+        };
+        const kbNode = nodes.find(n => n.id === 'kb');
+        const writebackArrows = writeback(nodes.find(n => n.id === 'symbolic').cx, kbNode.cx)
+          + writeback(nodes.find(n => n.id === 'ai').cx, kbNode.cx)
+          + `<text class="flow-writeback-label" x="${kbNode.cx}" y="${topY - 68}" text-anchor="middle">↺ تحویل به کتابخانه برایِ پاسخ‌هایِ بعدی</text>`;
+
+        // پیدا شد ۲۰۲۶-۰۹-۰۵ (به‌درخواستِ کاربر): موتورِ نمادین و AI دیگر
+        // یک‌طرفه نیستند — همین جلسه پلِ tool-call دوطرفه ([[TOOL:op=...]])
+        // ساخته شد که در آن AI می‌تواند وسطِ حل از موتورِ نمادین یک محاسبه‌ی
+        // دقیق بخواهد و جواب را پس بگیرد؛ یک جاده‌ی جداگانه‌ی دوسر-پیکاندار
+        // بالایِ همه (بالاتر از کمانِ تحویل به کتابخانه، تا قاطی نشوند) این
+        // رفت‌وبرگشت را نشان می‌دهد — نه یک محله، فقط یک رابطه‌ی مستقیم
+        const symNode = nodes.find(n => n.id === 'symbolic'), aiNode = nodes.find(n => n.id === 'ai');
+        const bidiY = topY - 78, bidiPeak = bidiY - 26;
+        const bidiPath = `M${symNode.cx},${bidiY} Q${(symNode.cx + aiNode.cx) / 2},${bidiPeak} ${aiNode.cx},${bidiY}`;
+        const bidiRoad = `
+          <path class="iso-bidi-road" d="${bidiPath}"/>
+          <path class="iso-bidi-line" d="${bidiPath}" marker-start="url(#flowArrowBidi)" marker-end="url(#flowArrowBidi)"/>
+          <text class="iso-bidi-label" x="${(symNode.cx + aiNode.cx) / 2}" y="${bidiPeak - 6}" text-anchor="middle">⇄ تبادلِ دوطرفه: ابزار-فراخوانی</text>`;
+
+        // میدانِ «پاسخ نهایی» — بنایِ کوچکِ ایزومتریک وسطِ یک میدانِ بیضی
+        const answerEl = `
+          <ellipse id="flowAnswerBox" class="iso-plaza ${latestPath.length ? 'iso-active' : ''}" cx="${ANS_CX}" cy="${ANS_CY}" rx="${ANS_RX}" ry="${ANS_RY}"/>
+          ${isoBox(ANS_CX, ANS_CY - 6, 9, 9, 36, { top: '#fef3c7', right: '#fcd34d', left: '#d97706' })}
+          <text class="iso-label" x="${ANS_CX}" y="${ANS_CY + 4}" text-anchor="middle">پاسخ نهایی</text>
+          <text class="iso-sub" x="${ANS_CX}" y="${ANS_CY + 20}" text-anchor="middle">ℛ</text>`;
+
+        // نشانگرِ متحرکِ سوال — روی زنجیره‌ی محله‌هایِ واقعاً طی‌شده حرکت می‌کند
+        // (از decisionTrace)، فقط وقتی latestPath خالی نباشد
+        let markerEl = '';
+        if (latestPath.length) {
+          const pathNodes = latestPath.map(id => nodes.find(n => n.id === id)).filter(Boolean);
+          if (pathNodes.length) {
+            const pts = [{ x: 690, y: ROAD_Y }, ...pathNodes.map(n => ({ x: n.cx, y: ROAD_Y })), { x: ANS_CX, y: ANS_CY }];
+            const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+            markerEl = `
+              <path id="flowMarkerPath" d="${d}" fill="none" stroke="none"/>
+              <g class="flow-marker">
+                ${mathCarSVG()}
+                <animateMotion dur="4s" repeatCount="indefinite" rotate="auto">
+                  <mpath href="#flowMarkerPath"/>
+                </animateMotion>
+              </g>`;
+          }
+        }
+
+        container.innerHTML = `
+          <svg class="flow-svg" viewBox="0 0 700 400" width="100%" height="400">
+            <defs>
+              <marker id="flowArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="var(--bs-border-color)"/>
+              </marker>
+              <marker id="flowArrowActive" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#22c55e"/>
+              </marker>
+              <marker id="flowWriteback" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L5,3 L0,6 Z" fill="#d97706"/>
+              </marker>
+              <marker id="flowArrowBidi" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#7c3aed"/>
+              </marker>
+            </defs>
+            ${bgSymbols}
+            <text x="692" y="20" text-anchor="end" class="iso-label" style="font-size:11px;fill:var(--bs-secondary-color)">سوال کاربر ←</text>
+            ${bidiRoad}
+            ${writebackArrows}
+            ${road}
+            ${connectors}
+            ${nodeEls}
+            ${answerEl}
+            ${markerEl}
+          </svg>`;
+
+        // روی صفحه‌های باریک (موبایل) که نمودار افقی اسکرول می‌خورد، موقعیتِ
+        // پیش‌فرضِ اسکرول (لبه‌ی راست/RTL) کم‌اهمیت‌ترین محله‌ها را نشان می‌داد و
+        // مسیرِ هایلایت‌شده + میدانِ پاسخِ نهایی را کاملاً بیرون از دید می‌گذاشت
+        if (latestPath.length && container.scrollWidth > container.clientWidth) {
+          const answerEl = document.getElementById('flowAnswerBox');
+          if (answerEl) answerEl.scrollIntoView({ inline: 'center', block: 'nearest' });
+        }
+      }
+
+      // ── نمای زنده‌ی مسیرِ تصمیم — هر چند ثانیه آخرین سوالات را poll می‌کند و
+      // مسیرِ طی‌شده (کش/پایگاه‌دانش/نمادین/AI) را به‌صورت چیپ‌های کوچک نشان
+      // می‌دهد. عمداً با polling ساده نوشته شده نه WebSocket/SSE — برای این
+      // حجم کافی است و پیچیدگیِ کمتری دارد.
+      // فاصله: ریت‌لیمیتِ کل اپ سراسری است (همه‌ی /api/*، پیش‌فرض ۲۰۰
+      // درخواست/۱۵دقیقه، در server.js) — poll هر ۴ ثانیه (۱۵ req/min) به‌تنهایی
+      // از این سقف رد می‌شد و می‌توانست بقیه‌ی درخواست‌های همان IP (حتی حل
+      // مسئله‌ی کاربران واقعی) را قفل کند؛ کشف‌شده در تست زنده («درخواست‌های
+      // بیش از حد»). ۱۵ ثانیه ≈ ۴ req/min، حاشیه‌ی امنِ کافی برای بقیه‌ی اپ.
+      const LIVE_FEED_POLL_MS = 15000;
+      let liveFeedInterval = null;
+      let liveFeedPending = false;
+
+      function startLiveFeed() {
+        loadLiveFeed();
+        loadSymbolicGaps(); // آماریِ کندتغییر — نیازی به poll ۱۵ثانیه‌ای نداره، فقط یک‌بار موقعِ بازکردنِ تب
+        if (liveFeedInterval) clearInterval(liveFeedInterval);
+        liveFeedInterval = setInterval(loadLiveFeed, LIVE_FEED_POLL_MS);
+      }
+
+      async function loadSymbolicGaps() {
+        const container = document.getElementById('symbolicGapsContent');
+        if (!container) return;
+        try {
+          const data = await api('/api/admin/symbolic-gaps?sinceDays=30');
+          if (data?.ok === false) throw new Error(data.error);
+          if (!data?.gaps?.length) {
+            container.innerHTML = '<div class="empty-state"><div class="icon">🎯</div><div class="fw-600">گپی ثبت نشده — همه‌چیز رو موتورِ نمادین یا AI پوشش داده</div></div>';
+            return;
+          }
+          const maxCount = Math.max(...data.gaps.map(g => g.count));
+          container.innerHTML = data.gaps.map(g => `
+            <div style="display:flex;align-items:center;gap:0.75rem;padding:0.4rem 0;border-bottom:1px solid var(--border-color,rgba(0,0,0,.06))">
+              <span style="min-width:110px;font-size:0.85rem;font-weight:600">${esc(g.op)}</span>
+              <div style="flex:1;background:rgba(0,0,0,.05);border-radius:4px;height:10px;overflow:hidden">
+                <div style="width:${Math.round((g.count / maxCount) * 100)}%;background:var(--primary-color,#1a5c3a);height:100%"></div>
+              </div>
+              <span class="text-secondary" style="font-size:0.8rem;min-width:28px;text-align:left">${g.count}</span>
+            </div>
+          `).join('');
+        } catch (e) {
+          container.innerHTML = '<div class="empty-state"><div class="fw-600">خطا در بارگذاریِ گزارش</div></div>';
+        }
+      }
+
+      async function loadLiveFeed() {
+        if (liveFeedPending || curPage !== 'livepath' || document.hidden) return;
+        liveFeedPending = true;
+        try {
+          const data = await api('/api/admin/queries?filter=all&page=1&limit=8');
+          if (!data || curPage !== 'livepath') return;
+          const container = document.getElementById('liveFeedContent');
+          if (!container) return;
+          if (!data.ok) {
+            toast(data.error || 'بارگیری نمای زنده ناموفق بود.', 'error');
+            return;
+          }
+          if (!data.queries?.length) {
+            container.innerHTML = '<div class="empty-state"><div class="icon">🧭</div><div class="fw-600">هنوز سوالی ثبت نشده</div></div>';
+            renderFlowchart([]);
+            return;
+          }
+          container.innerHTML = data.queries.map(renderLiveCard).join('');
+          renderFlowchart(data.queries);
+        } finally {
+          liveFeedPending = false;
+        }
+      }
+
+      function renderLiveCard(q) {
+        return `
+          <div class="live-card">
+            <div class="live-card-top">
+              <span class="live-query" title="${esc(q.rawQuery || '')}">${esc(q.rawQuery || '—')}</span>
+              <span class="text-secondary" style="font-size:0.75rem">${fmtDate(q.timestamp || q.createdAt, true)}</span>
+            </div>
+            <div class="live-chips">${buildPathChips(q)}</div>
+          </div>`;
+      }
+
+      function buildPathChips(q) {
+        const trace = q.decisionTrace || [];
+        const chips = trace.map(step => {
+          const label = TRACE_STEP_FA[step.step] || step.step;
+          const icon = (step.decision === 'trusted_local' || step.decision === 'used_cache' || step.decision === 'used_kb') ? '✅'
+            : (step.decision === 'escalated_to_ai' || step.decision === 'low_confidence_continue') ? '→'
+            : '·';
+          const confTxt = step.confidence != null ? ` ${step.confidence}٪` : '';
+          return `<span class="live-chip">${icon} ${esc(label)}${confTxt}</span>`;
+        });
+        chips.push(`<span class="live-chip" style="background:${q.status === 'error' ? '#ef444422' : '#22c55e22'}">${q.status === 'error' ? '❌ خطا' : '✅ پاسخ آماده'}</span>`);
+        return chips.join('');
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // KNOWLEDGE
+      // ════════════════════════════════════════════════════════════
+
+      async function loadKnowledge(page) {
+        page = page || 1;
+        kbPage = page;
+        const search = document.getElementById('kbSearch').value.trim();
+        const data = await api(`/api/admin/knowledge?page=${page}&limit=${PS}&search=${encodeURIComponent(search)}`);
+
+        if (data?.ok) {
+          document.getElementById('kbTotal').textContent = n(data.total);
+          document.getElementById('kbHits').textContent = n(data.hits);
+          document.getElementById('kbRate').textContent = (data.rate || 0) + '٪';
+          document.getElementById('kbCats').textContent = n(data.categoryCount);
+        }
+
+        const tbody = document.getElementById('kbTbody');
+        if (showTableLoadError(data, tbody, 7, 'kbPager')) return;
+        const kb = data?.data || [];
+        if (!kb.length) {
+          tbody.innerHTML = emptyRow(7, '🧠', 'مدخلی یافت نشد');
+          document.getElementById('kbPager').innerHTML = '';
+          return;
+        }
+
+        tbody.innerHTML = kb.map((item, i) => `
+          <tr>
+            <td class="text-secondary">${((page - 1) * PS) + i + 1}</td>
+            <td style="max-width:220px"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(item.question)}">${esc(item.question || '—')}</span></td>
+            <td><span class="badge-info badge-custom">${esc(item.category || 'عمومی')}</span></td>
+            <td><span class="badge-custom ${item.difficulty === 'advanced' ? 'badge-danger' : item.difficulty === 'intermediate' ? 'badge-warning' : 'badge-success'}">${item.difficulty || '—'}</span></td>
+            <td>${Math.round((item.confidence || 0.5) * 100)}٪</td>
+            <td>${item.uses || item.hitCount || 0}</td>
+            <td><button class="btn-sm-custom danger" onclick="deleteKb('${item.id || item.queryKey}')">🗑️</button></td>
+          </tr>
+        `).join('');
+
+        renderPager('kbPager', data.total, page, PS, loadKnowledge);
+        loadSeImportStatus();
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // دانلودِ موضوعی/تدریجیِ Math StackExchange
+      // ════════════════════════════════════════════════════════════
+      async function loadSeImportStatus() {
+        const data = await api('/api/admin/se-import-status');
+        const tbody = document.getElementById('seImportTbody');
+        if (!tbody) return;
+        if (showTableLoadError(data, tbody, 4)) return;
+        const tags = data?.tags || [];
+        if (!tags.length) {
+          tbody.innerHTML = emptyRow(4, '🌐', 'هنوز موضوعی دانلود نشده');
+          return;
+        }
+        tbody.innerHTML = tags.map(t => `
+          <tr>
+            <td>${esc(t.tag)}</td>
+            <td>${n(t.totalImported)}</td>
+            <td class="text-secondary" style="font-size:0.8rem">${t.lastSyncAt ? new Date(t.lastSyncAt).toLocaleString('fa-IR') : '—'}</td>
+            <td class="text-secondary" style="font-size:0.8rem">${t.lastRunAt ? new Date(t.lastRunAt).toLocaleString('fa-IR') : '—'}</td>
+          </tr>
+        `).join('');
+      }
+
+      async function seImportRun(incremental) {
+        const tag = document.getElementById('seTag').value.trim();
+        if (!tag) { toast('اول یک تگ وارد کن', 'warning'); return; }
+        const max = parseInt(document.getElementById('seMax').value) || 30;
+        const minScore = parseInt(document.getElementById('seMinScore').value) || 0;
+        toast(incremental ? '🔄 در حالِ به‌روزرسانی...' : '📥 در حالِ دانلود...', 'info');
+        const data = await api(incremental ? '/api/admin/se-update' : '/api/admin/se-import', 'POST', { tag, max, minScore });
+        if (data?.ok) {
+          toast(`✅ ${data.imported} سوال دانلود شد${data.skipped ? ` (${data.skipped} رد شد)` : ''}`, 'success');
+          loadSeImportStatus();
+        } else {
+          toast(data?.error || 'خطا در دانلود', 'danger');
+        }
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // TEACHING (SELF-STUDY) — خودآموزی روزانه Mistral
+      // ════════════════════════════════════════════════════════════
+
+      async function loadTeaching() {
+        const data = await api('/api/admin/teaching/progress');
+        if (!data) return;
+        if (!data.ok || !data.report) {
+          toast(data?.error || 'سیستم خودآموزی در دسترس نیست', 'danger');
+          document.getElementById('teachCurrentLevel').textContent = 'خطا در بارگیری';
+          return;
+        }
+        const r = data.report;
+
+        // Header summary
+        document.getElementById('teachCurrentLevel').textContent = r.currentLevel.fa;
+        document.getElementById('teachLevelIndex').textContent =
+          `سطح ${toFa(r.currentLevel.index)} از ${toFa(r.currentLevel.total)}`;
+        document.getElementById('teachAvgConf').textContent =
+          Math.round((r.facts.avgConfidence || 0) * 100) + '٪';
+
+        // Stat cards
+        document.getElementById('teachTotalFacts').textContent = n(r.facts.totalFacts);
+        document.getElementById('teachTopics').textContent = n(r.facts.topicsLearned);
+        document.getElementById('teachSessions').textContent = n(r.sessions.totalSessions);
+        document.getElementById('teachTokensSaved').textContent = n(r.facts.totalReuse);
+
+        // Ladder — ۹ سطح با progress bar
+        const ladder = document.getElementById('teachLadder');
+        ladder.innerHTML = r.levelProgress.map(lvl => {
+          const pctMastered = lvl.totalTopics ? Math.round((lvl.masteredTopics / lvl.totalTopics) * 100) : 0;
+          const barColor = lvl.isCurrent ? 'var(--bs-warning)' : (lvl.isPast || pctMastered >= 80) ? 'var(--bs-success)' : 'var(--bs-secondary)';
+          const badge = lvl.isCurrent
+            ? '<span class="badge-custom badge-warning">در حال یادگیری</span>'
+            : (pctMastered >= 80 ? '<span class="badge-custom badge-success">تکمیل‌شده</span>' : '<span class="badge-custom" style="background:var(--bs-tertiary-bg);color:var(--bs-secondary-color)">در انتظار</span>');
+          const hasContent = lvl.studiedTopics > 0;
+          return `
+            <div style="padding:0.6rem 0.8rem;border-radius:0.5rem;background:${lvl.isCurrent ? 'var(--bs-warning-bg-subtle)' : 'var(--bs-tertiary-bg)'};border:1px solid var(--bs-border-color)">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;flex-wrap:wrap;gap:0.4rem">
+                <span style="font-weight:700;font-size:0.85rem">${esc(lvl.fa)}</span>
+                <div style="display:flex;align-items:center;gap:0.4rem">
+                  ${badge}
+                  ${hasContent ? `
+                    <button class="btn-sm-custom info" title="دانلود PDF" onclick="downloadLevelExport('${lvl.key}','pdf','${esc(lvl.fa)}')">📄 PDF</button>
+                    <button class="btn-sm-custom secondary" title="دانلود TeX" onclick="downloadLevelExport('${lvl.key}','tex','${esc(lvl.fa)}')">📝 TeX</button>
+                  ` : ''}
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <div style="flex:1;height:8px;background:var(--bs-border-color);border-radius:4px;overflow:hidden">
+                  <div style="height:100%;width:${pctMastered}%;background:${barColor};transition:width .4s"></div>
+                </div>
+                <span style="font-size:0.7rem;color:var(--bs-secondary-color);white-space:nowrap">${lvl.masteredTopics}/${lvl.totalTopics} موضوع · ${Math.round((lvl.avgConfidence||0)*100)}٪</span>
+              </div>
+            </div>`;
+        }).join('');
+
+        // Recent sessions table
+        const tbody = document.getElementById('teachSessionsTbody');
+        const sessions = r.recentSessions || [];
+        if (!sessions.length) {
+          tbody.innerHTML = emptyRow(6, '🎓', 'هنوز جلسه‌ای برگزار نشده');
+        } else {
+          tbody.innerHTML = sessions.map(s => {
+            const statusBadge = s.status === 'done'
+              ? '<span class="badge-custom badge-success">✅ موفق</span>'
+              : s.status === 'error'
+                ? '<span class="badge-custom badge-danger">❌ خطا</span>'
+                : '<span class="badge-custom badge-warning">⏳ در حال اجرا</span>';
+            return `<tr>
+              <td>${fmtDate(s.sessionDate)}</td>
+              <td>${statusBadge}</td>
+              <td>${n(s.lessonsCount)}</td>
+              <td>${n(s.questionsLearned)}</td>
+              <td>${n(s.tokensUsed)}</td>
+              <td>${s.durationMs ? Math.round(s.durationMs / 1000) + 's' : '—'}</td>
+            </tr>`;
+          }).join('');
+        }
+
+        loadFacts(1);
+      }
+
+      let factsPage = 1;
+      async function loadFacts(page) {
+        page = page || 1;
+        factsPage = page;
+        const search = document.getElementById('factSearch').value.trim();
+        const level = document.getElementById('factLevelFilter').value;
+        const data = await api(`/api/admin/teaching/facts?page=${page}&limit=${PS}&search=${encodeURIComponent(search)}${level ? '&level=' + encodeURIComponent(level) : ''}`);
+
+        // پرکردن فیلتر منبع فقط یک‌بار (تا انتخاب کاربر موقع رفرش پاک نشه)
+        const filterSel = document.getElementById('factLevelFilter');
+        if (data?.ok && filterSel.options.length <= 1) {
+          (data.levels || []).forEach(lv => {
+            const opt = document.createElement('option');
+            opt.value = lv; opt.textContent = lv;
+            filterSel.appendChild(opt);
+          });
+          if (level) filterSel.value = level;
+        }
+
+        const tbody = document.getElementById('factsTbody');
+        if (showTableLoadError(data, tbody, 8, 'factsPager')) return;
+        const items = data?.items || [];
+        if (!items.length) {
+          tbody.innerHTML = emptyRow(8, '📚', 'نکته‌ای یافت نشد');
+          document.getElementById('factsPager').innerHTML = '';
+          return;
+        }
+        tbody.innerHTML = items.map(f => `
+          <tr>
+            <td class="text-secondary">${esc(f.topic || '—')}</td>
+            <td style="max-width:320px"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(f.fact)}">${esc(f.fact || '—')}</span></td>
+            <td><span class="badge-info badge-custom">${esc(f.level || '—')}</span></td>
+            <td class="text-secondary">${esc(f.category || '—')}</td>
+            <td>${Math.round((f.confidence || 0) * 100)}٪</td>
+            <td>${f.hitCount || 0}</td>
+            <td class="text-secondary">${fmtDate(f.createdAt)}</td>
+            <td><button class="btn-sm-custom danger" onclick="deleteFact(${f.id})">🗑️</button></td>
+          </tr>
+        `).join('');
+        renderPager('factsPager', data.total, page, PS, loadFacts);
+      }
+
+      async function deleteFact(id) {
+        if (!confirm('این نکته حذف شود؟')) return;
+        const data = await api(`/api/admin/teaching/facts/${id}`, 'DELETE');
+        if (data?.ok) { toast('✅ حذف شد', 'success'); loadFacts(factsPage); }
+        else toast(data?.error || 'خطا در حذف', 'danger');
+      }
+
+      async function uploadBook() {
+        const input = document.getElementById('bookFileInput');
+        const file = input.files?.[0];
+        if (!file) return toast('یک فایل PDF یا LaTeX انتخاب کن', 'danger');
+        if (file.size > 30 * 1024 * 1024) return toast('حجم فایل بیش از ۳۰ مگابایت است', 'danger');
+
+        const btn = document.getElementById('bookUploadBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ در حال آپلود...';
+
+        const fd = new FormData();
+        fd.append('file', file);
+        const title = document.getElementById('bookTitleInput').value.trim();
+        if (title) fd.append('title', title);
+
+        try {
+          const r = await fetch('/api/admin/teaching/upload-book', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + token },
+            body: fd,
+          });
+          const data = await r.json();
+          if (!data.ok) { toast(data.error || 'خطا در آپلود', 'danger'); return; }
+          toast(data.message || '✅ پردازش شروع شد', 'success');
+          input.value = ''; document.getElementById('bookTitleInput').value = '';
+          // نتایج بعد از چند دقیقه آماده می‌شن — یک رفرش دیرهنگام برای راحتی
+          setTimeout(loadTeaching, 90000);
+        } catch (e) {
+          toast('خطا در ارتباط با سرور', 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '📤 آپلود و یادگیری';
+        }
+      }
+
+      async function runTeachingNow() {
+        const btn = document.getElementById('teachRunBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ در حال اجرا...';
+        try {
+          const data = await api('/api/admin/teaching/run-now', 'POST', { force: true });
+          if (data?.ok) {
+            toast(data.message || 'جلسه آموزشی شروع شد', 'success');
+            setTimeout(loadTeaching, 5000); // یک نمونه اولیه بعد از چند ثانیه
+          } else {
+            toast(data?.error || 'خطا در شروع جلسه', 'danger');
+          }
+        } catch (e) {
+          toast('خطا در اتصال به سرور', 'danger');
+        } finally {
+          setTimeout(() => { btn.disabled = false; btn.textContent = '▶️ اجرای دستی جلسه'; }, 3000);
+        }
+      }
+
+      async function runTeachingFull() {
+        if (!confirm('آموزش کامل همه ۹ سطح و ~۵۴ موضوع یک‌جا شروع می‌شود — ممکن است چند دقیقه تا چند ده دقیقه طول بکشد. ادامه می‌دهید؟')) return;
+        const btn = document.getElementById('teachRunFullBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ در حال آموزش کامل...';
+        try {
+          const data = await api('/api/admin/teaching/run-full', 'POST', {});
+          if (data?.ok) {
+            toast(data.message || 'آموزش کامل شروع شد', 'success');
+            setTimeout(loadTeaching, 5000);
+          } else {
+            toast(data?.error || 'خطا در شروع آموزش کامل', 'danger');
+          }
+        } catch (e) {
+          toast('خطا در اتصال به سرور', 'danger');
+        } finally {
+          setTimeout(() => { btn.disabled = false; btn.textContent = '🚀 آموزش کامل همه سطوح'; }, 3000);
+        }
+      }
+
+      // دانلودِ PDFِ راه‌حلِ یک سوال از پنلِ ادمین — همون الگویِ downloadLevelExport
+      // (Bearer token، نه کوکی، پس لینکِ مستقیم کار نمی‌کند)
+      async function downloadQueryPdf(queryId) {
+        try {
+          toast('در حال آماده‌سازیِ PDF...', 'info');
+          const response = await fetch(`/api/admin/queries/${queryId}/pdf`, {
+            headers: { 'Authorization': 'Bearer ' + token }
+          });
+          if (!response.ok) {
+            let msg = 'خطا در دانلودِ PDF';
+            try { const data = await response.json(); msg = data?.error || msg; } catch {}
+            toast(msg, 'danger');
+            return;
+          }
+          const blob = await response.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `solution-${queryId}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          toast('✅ PDF دانلود شد', 'success');
+        } catch (e) {
+          toast('خطا در اتصال به سرور', 'danger');
+        }
+      }
+
+      // دانلود PDF/TeX یک سطح آموزشی — چون auth با Bearer token است (نه کوکی)،
+      // لینک مستقیم کار نمی‌کند؛ باید fetch با هدر Authorization بزنیم و blob بسازیم
+      async function downloadLevelExport(levelKey, format, levelFa) {
+        try {
+          toast(`در حال آماده‌سازی ${format.toUpperCase()}...`, 'info');
+          const response = await fetch(`/api/admin/teaching/level/${levelKey}/export?format=${format}`, {
+            headers: { 'Authorization': 'Bearer ' + token }
+          });
+          if (!response.ok) {
+            let msg = `خطا در دانلود ${format.toUpperCase()}`;
+            try { const data = await response.json(); msg = data?.error || msg; } catch {}
+            toast(msg, 'danger');
+            return;
+          }
+          const blob = await response.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${levelKey}.${format}`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          toast(`✅ ${levelFa} — ${format.toUpperCase()} دانلود شد`, 'success');
+        } catch (e) {
+          toast('خطا در اتصال به سرور', 'danger');
+        }
+      }
+
+      function toFa(v) {
+        return String(v).replace(/\d/g, x => '۰۱۲۳۴۵۶۷۸۹'[x]);
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // USER LESSONS — نظارت ادمین بر درس‌های کاربران به AI
+      // ════════════════════════════════════════════════════════════
+
+      const LESSON_STATUS_BADGES = {
+        pending:  '<span class="badge-custom badge-warning">⏳ در انتظار</span>',
+        approved: '<span class="badge-custom badge-success">✅ تأیید</span>',
+        rejected: '<span class="badge-custom badge-danger">❌ رد شد</span>',
+      };
+
+      async function loadLessons(page) {
+        page = page || 1;
+        const status = document.getElementById('lessonsStatusFilter').value;
+        const url = `/api/admin/lessons?page=${page}&limit=${PS}` + (status ? `&status=${status}` : '');
+        const data = await api(url);
+
+        // Stats
+        const stats = await api('/api/admin/lessons/stats');
+        if (stats?.ok) {
+          document.getElementById('lessonsTotal').textContent = n(stats.stats.totalLessons);
+          document.getElementById('lessonsApproved').textContent = n(stats.stats.approvedCount);
+          document.getElementById('lessonsRejected').textContent = n(stats.stats.rejectedCount);
+          document.getElementById('lessonsContributors').textContent = n(stats.stats.contributorsCount);
+          document.getElementById('sbLessonsBadge').textContent = n(stats.stats.pendingCount || 0);
+        }
+
+        const tbody = document.getElementById('lessonsTbody');
+        if (showTableLoadError(data, tbody, 7, 'lessonsPager')) return;
+        const items = data?.items || [];
+        if (!items.length) {
+          tbody.innerHTML = emptyRow(7, '📝', 'درسی یافت نشد');
+          document.getElementById('lessonsPager').innerHTML = '';
+          return;
+        }
+
+        tbody.innerHTML = items.map(it => `
+          <tr>
+            <td style="max-width:220px"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(it.content || '')}">${esc(it.title || '—')}</span></td>
+            <td class="text-secondary">${esc(it.authorName || '—')}</td>
+            <td>${LESSON_STATUS_BADGES[it.status] || it.status}</td>
+            <td>${it.reviewScore != null ? Math.round(it.reviewScore * 100) + '٪' : '—'}</td>
+            <td>${n(it.useCount || 0)}</td>
+            <td class="text-secondary">${fmtDate(it.createdAt)}</td>
+            <td style="display:flex;gap:4px">
+              <button class="btn-sm-custom info" onclick="reReviewLesson('${it.id}')" title="داوری مجدد">🔄</button>
+              <button class="btn-sm-custom danger" onclick="deleteLessonAdmin('${it.id}')" title="حذف">🗑️</button>
+            </td>
+          </tr>
+        `).join('');
+
+        renderPager('lessonsPager', data.total, page, PS, loadLessons);
+      }
+
+      async function reReviewLesson(id) {
+        if (!confirm('داوری مجدد این درس توسط Mistral انجام شود؟')) return;
+        toast('در حال داوری مجدد...', 'info');
+        const data = await api(`/api/admin/lessons/${id}/re-review`, 'POST');
+        if (data?.ok) {
+          toast('✅ داوری مجدد انجام شد', 'success');
+          loadLessons(curPage === 'lessons' ? undefined : 1);
+        } else toast(data?.error || 'خطا', 'danger');
+      }
+
+      async function deleteLessonAdmin(id) {
+        if (!confirm('این درس و دانش مرتبط با آن حذف شود؟')) return;
+        const data = await api(`/api/admin/lessons/${id}`, 'DELETE');
+        if (data?.ok) { toast('✅ حذف شد', 'success'); loadLessons(1); }
+        else toast(data?.error || 'خطا', 'danger');
+      }
+
+      async function loadSharedKnowledgeAdmin(page) {
+        page = page || 1;
+        const data = await api(`/api/admin/shared-knowledge?page=${page}&limit=${PS}`);
+        const tbody = document.getElementById('sharedKnowledgeTbody');
+        if (showTableLoadError(data, tbody, 6, 'sharedKnowledgePager')) return;
+        const items = data?.items || [];
+        if (!items.length) {
+          tbody.innerHTML = emptyRow(6, '📚', 'مدخلی یافت نشد');
+          document.getElementById('sharedKnowledgePager').innerHTML = '';
+          return;
+        }
+        tbody.innerHTML = items.map(it => `
+          <tr>
+            <td style="max-width:220px"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(it.fact || '')}">${esc(it.topic || '—')}</span></td>
+            <td class="text-secondary">${esc(it.authorName || '—')}</td>
+            <td><span class="badge-info badge-custom">${esc(it.category || 'عمومی')}</span></td>
+            <td>${n(it.useCount || 0)}</td>
+            <td class="text-secondary">${fmtDate(it.createdAt)}</td>
+            <td><button class="btn-sm-custom danger" onclick="deleteSharedKnowledgeAdmin('${it.id}')" title="حذف">🗑️</button></td>
+          </tr>
+        `).join('');
+        renderPager('sharedKnowledgePager', data.total, page, PS, loadSharedKnowledgeAdmin);
+      }
+
+      async function deleteSharedKnowledgeAdmin(id) {
+        if (!confirm('این مدخل از دانش مشترک حذف شود؟')) return;
+        const data = await api(`/api/admin/shared-knowledge/${id}`, 'DELETE');
+        if (data?.ok) { toast('✅ حذف شد', 'success'); loadSharedKnowledgeAdmin(1); }
+        else toast(data?.error || 'خطا', 'danger');
+      }
+
+      async function deleteKb(id) {
+        if (!confirm('از حذف اطمینان دارید؟')) return;
+        const data = await api(`/api/admin/knowledge/${id}`, 'DELETE');
+        if (data?.ok) {
+          toast('✅ حذف شد', 'success');
+          loadKnowledge(kbPage);
+        } else {
+          toast(data?.error || 'خطا', 'error');
+        }
+      }
+
+      async function clearKnowledge() {
+        if (!confirm('از پاک کردن تمام پایگاه دانش اطمینان دارید؟')) return;
+        const data = await api('/api/admin/knowledge', 'DELETE');
+        if (data?.ok) {
+          toast('✅ پایگاه دانش پاک شد', 'success');
+          loadKnowledge(1);
+        } else {
+          toast(data?.error || 'خطا', 'error');
+        }
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // ANALYTICS
+      // ════════════════════════════════════════════════════════════
+
+      let analyticsRequest = 0;
+      async function loadAnalytics(days) {
+        const request = ++analyticsRequest;
+        days = days || 30;
+        const container = document.getElementById('analyticsContent');
+        container.innerHTML = '<div class="loading-state"><div class="spinner"></div><span>در حال بارگذاری...</span></div>';
+
+        const data = await api(`/api/admin/analytics?days=${days}`);
+        if (request !== analyticsRequest || !data) return;
+        if (!data?.ok) {
+          container.innerHTML = `<div class="empty-state"><span class="icon">⚠️</span><p>خطا: ${esc(data?.error || 'نامشخص')}</p></div>`;
+          return;
+        }
+
+        const r = data.report || {};
+        const s = r.summary || {};
+
+        container.innerHTML = `
+          <div class="stat-row">
+            <div class="stat-card"><div class="val">${n(s.total)}</div><div class="lbl">کل سوالات</div><div class="chg up">${n(s.users)} کاربر</div></div>
+            <div class="stat-card"><div class="val">${Math.round((s.avgConf || 0) * 100)}٪</div><div class="lbl">دقت متوسط کلی</div></div>
+            <div class="stat-card"><div class="val">${n((s.avgMs || 0) / 1000, 1)}s</div><div class="lbl">زمان متوسط پاسخ</div></div>
+            <div class="stat-card"><div class="val">${n(s.totalTokens)}</div><div class="lbl">توکن مصرفی</div><div class="chg ${s.totalTokens > 100000 ? 'down' : 'up'}">$${((s.totalTokens || 0) * 0.000006).toFixed(3)}</div></div>
+            <div class="stat-card"><div class="val">${pct(s.verified, s.total)}٪</div><div class="lbl">تأیید شده</div></div>
+            <div class="stat-card"><div class="val">${n(s.pdfs)}</div><div class="lbl">PDF صادر</div></div>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-box"><h3>📈 روند روزانه</h3><div class="bar-chart" id="anChart"></div></div>
+            <div class="chart-box"><h3>🎯 سطح سختی</h3>${renderDiff(r.byDifficulty || [])}</div>
+          </div>
+          <div class="card"><h3 style="margin-bottom:1rem">📚 موضوعات پرتکرار</h3>${renderTopics(r.topTopics || [])}</div>
+          <div class="card"><h3 style="margin-bottom:1rem">⚙️ روش‌های حل</h3>${renderSources(r.solverStats || [])}</div>
+        `;
+
+        // Render trend chart
+        const trend = r.dailyTrend || [];
+        const mx = Math.max(...trend.map(d => d.total || 0), 1);
+        document.getElementById('anChart').innerHTML = trend.map(d => `
+          <div class="bar-col">
+            <div class="bar" style="height:${Math.max(3, Math.round((d.total || 0) / mx * 88))}px" title="${d.label}: ${d.total}"></div>
+            <div class="bar-lbl">${d.day || ''}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderDiff(data) {
+        if (!data.length) return '<p class="text-secondary small">داده‌ای نیست</p>';
+        const total = data.reduce((s, d) => s + (d.total || 0), 0);
+        const labels = { beginner: 'مقدماتی', intermediate: 'متوسط', advanced: 'پیشرفته' };
+        return data.map(d => {
+          const p = pct(d.total, total);
+          return `
+            <div style="margin-bottom:0.75rem">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                <span class="badge-custom ${d.difficulty === 'advanced' ? 'badge-danger' : d.difficulty === 'intermediate' ? 'badge-warning' : 'badge-success'}">${labels[d.difficulty] || d.difficulty}</span>
+                <span class="small">${n(d.total)} (${p}٪)</span>
+              </div>
+              <div style="height:7px;background:var(--bs-border-color);border-radius:3px;overflow:hidden">
+                <div style="height:100%;border-radius:3px;background:var(--bs-success);width:${p}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderTopics(data) {
+        if (!data.length) return '<p class="text-secondary small">داده‌ای نیست</p>';
+        return `
+          <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
+            <thead><tr><th style="padding:6px;text-align:right">موضوع</th><th style="padding:6px;text-align:right">زیرموضوع</th><th style="padding:6px;text-align:right">تعداد</th><th style="padding:6px;text-align:right">کاربران</th></tr></thead>
+            <tbody>${data.slice(0, 10).map(d => `
+              <tr>
+                <td style="padding:6px"><strong>${d.type || '؟'}</strong></td>
+                <td style="padding:6px;color:var(--bs-secondary-color)">${d.subtype || '—'}</td>
+                <td style="padding:6px">${n(d.total)}</td>
+                <td style="padding:6px">${n(d.uniqueUsers)}</td>
+              </tr>
+            `).join('')}</tbody>
+          </table>
+        `;
+      }
+
+      function renderSources(data) {
+        if (!data.length) return '<p class="text-secondary small">داده‌ای نیست</p>';
+        const total = data.reduce((s, d) => s + (d.total || 0), 0);
+        const icons = { ai: '🤖', symbolic: '🔢', cache: '⚡', knowledge_base: '📚', error: '❌' };
+        return `
+          <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
+            <thead><tr><th style="padding:6px;text-align:right">روش</th><th style="padding:6px;text-align:right">تعداد</th><th style="padding:6px;text-align:right">درصد</th><th style="padding:6px;text-align:right">دقت</th><th style="padding:6px;text-align:right">توکن</th></tr></thead>
+            <tbody>${data.map(d => `
+              <tr>
+                <td style="padding:6px">${icons[d.source] || '•'} ${d.source || '؟'}</td>
+                <td style="padding:6px"><strong>${n(d.total)}</strong></td>
+                <td style="padding:6px">${pct(d.total, total)}٪</td>
+                <td style="padding:6px">${Math.round((d.avgConf || 0) * 100)}٪</td>
+                <td style="padding:6px;color:var(--bs-secondary-color)">${n(d.totalTokens) || '—'}</td>
+              </tr>
+            `).join('')}</tbody>
+          </table>
+        `;
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // SETTINGS
+      // ════════════════════════════════════════════════════════════
+
+      async function loadSettings() {
+        const data = await api('/api/admin/settings');
+        if (data?.ok && data.settings) {
+          document.getElementById('saveAdminSettings').disabled = false;
+          document.getElementById('setFreeLimit').value = data.settings.freeLimit ?? 5;
+          document.getElementById('setBasicLimit').value = data.settings.basicLimit ?? 50;
+          document.getElementById('setPdfFree').value = data.settings.pdfEnabled ? 'true' : 'false';
+          document.getElementById('setBasicPrice').value = data.settings.basicPrice ?? 49000;
+          document.getElementById('setProPrice').value = data.settings.proPrice ?? 99000;
+        } else if (data) {
+          document.getElementById('saveAdminSettings').disabled = true;
+          toast(data.error || 'بارگیری تنظیمات ناموفق بود.', 'error');
+        }
+        const botAdmins = await api('/api/admin/bot-admins');
+        if (botAdmins?.ok) {
+          document.getElementById('botAdminTelegramIds').value = (botAdmins.botAdminIds?.telegram || []).join(', ');
+          document.getElementById('botAdminBaleIds').value = (botAdmins.botAdminIds?.bale || []).join(', ');
+        }
+        testApiKey();
+      }
+
+      async function saveBotAdmins() {
+        const body = {
+          telegram: document.getElementById('botAdminTelegramIds').value,
+          bale: document.getElementById('botAdminBaleIds').value,
+        };
+        const data = await api('/api/admin/bot-admins', 'PUT', body);
+        if (data?.ok) toast('✅ ادمین‌هایِ ربات ذخیره شد', 'success');
+        else toast(data?.error || 'خطا', 'error');
+      }
+
+      async function saveSettings() {
+        const button = document.getElementById('saveAdminSettings');
+        if (button.disabled) return;
+        const formFields = {
+          freeLimit: 'setFreeLimit', basicLimit: 'setBasicLimit',
+          basicPrice: 'setBasicPrice', proPrice: 'setProPrice'
+        };
+        const body = { pdfEnabled: document.getElementById('setPdfFree').value === 'true' };
+        for (const [key, id] of Object.entries(formFields)) {
+          const field = document.getElementById(id);
+          const minimum = key.endsWith('Limit') ? 1 : 0;
+          if (!Number.isInteger(field.valueAsNumber) || field.valueAsNumber < minimum) {
+            toast('سقف سؤال و مبلغ اشتراک را با عدد معتبر وارد کنید.', 'error');
+            field.focus();
+            return;
+          }
+          body[key] = field.valueAsNumber;
+        }
+
+        button.disabled = true;
+        try {
+          const data = await api('/api/admin/settings', 'PUT', body);
+          if (data?.ok) toast('✅ تنظیمات ذخیره شد', 'success');
+          else if (data) toast(data.error || 'ذخیرهٔ تنظیمات ناموفق بود.', 'error');
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      async function maintenance(action) {
+        toast('🔄 در حال انجام...', 'info');
+        const data = await api('/api/admin/maintenance', 'POST', { action });
+        if (data?.ok) {
+          toast('✅ انجام شد', 'success');
+        } else {
+          toast(data?.error || 'خطا', 'error');
+        }
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // LOGS
+      // ════════════════════════════════════════════════════════════
+
+      async function loadLogs() {
+        document.getElementById('logBox').textContent = 'در حال بارگذاری...';
+        const data = await api('/api/admin/logs');
+        if (!data) return;
+        if (!data.ok) {
+          document.getElementById('logBox').textContent = data.error || 'بارگیری گزارش‌ها ناموفق بود.';
+          return;
+        }
+        // data.logs یک آرایه از ردیف‌های {type, message, data, timestamp} است، نه یک
+        // رشته — قبلاً `data?.logs || fallback` مستقیم روی textContent ست می‌شد که
+        // برای آرایه‌ی خالی (truthy در JS) هیچی نشون نمی‌داد، و برای آرایه‌ی پر هم
+        // [object Object] می‌شد
+        const logs = Array.isArray(data?.logs) ? data.logs : [];
+        document.getElementById('logBox').textContent = logs.length
+          ? logs.map(l => `[${fmtDate(l.timestamp, true)}] ${l.type ? '(' + l.type + ') ' : ''}${l.message || ''}`).join('\n')
+          : '📭 گزارشی موجود نیست';
+      }
+
+      async function clearLogs() {
+        if (!confirm('از پاک کردن گزارش‌ها اطمینان دارید؟')) return;
+        const data = await api('/api/admin/logs', 'DELETE');
+        if (data?.ok) {
+          toast('✅ پاک شد', 'success');
+          loadLogs();
+        } else {
+          toast(data?.error || 'خطا', 'error');
+        }
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // EXPORT
+      // ════════════════════════════════════════════════════════════
+
+      async function exportData(type) {
+        toast('📥 در حال آماده‌سازی...', 'info');
+        const data = await api(`/api/admin/export/${type}`);
+
+        if (data?.ok && data.data?.length) {
+          const keys = Object.keys(data.data[0]);
+          const csv = [
+            keys.join(','),
+            ...data.data.map(r => keys.map(k => JSON.stringify(r[k] ?? '')).join(','))
+          ].join('\n');
+
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
+          a.download = `${type}_${new Date().toISOString().split('T')[0]}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          toast('✅ دانلود شد', 'success');
+        } else {
+          toast(data?.error || 'داده‌ای برای صادر کردن نیست', 'error');
+        }
+      }
+
+      // Expose functions to global scope for inline onclick
+      window.loadDashboard = loadDashboard;
+      window.loadUsers = loadUsers;
+      window.loadSubs = loadSubs;
+      window.loadQueries = loadQueries;
+      window.loadKnowledge = loadKnowledge;
+      window.loadFacts = loadFacts;
+      window.deleteFact = deleteFact;
+      window.uploadBook = uploadBook;
+      window.loadAnalytics = loadAnalytics;
+      window.loadSettings = loadSettings;
+      window.loadLogs = loadLogs;
+      window.testApiKey = testApiKey;
+      window.testQwenKey = testQwenKey;
+      window.saveAiProvider = saveAiProvider;
+      window.openAddUser = openAddUser;
+      window.submitAddUser = submitAddUser;
+      window.editUser = editUser;
+      window.submitEditUser = submitEditUser;
+      window.deleteUser = deleteUser;
+      window.openAddSub = openAddSub;
+      window.submitAddSub = submitAddSub;
+      window.cancelSub = cancelSub;
+      window.deleteKb = deleteKb;
+      window.clearKnowledge = clearKnowledge;
+      window.saveSettings = saveSettings;
+      window.maintenance = maintenance;
+      window.clearLogs = clearLogs;
+      window.exportData = exportData;
+      window.logout = logout;
+      window.closeModal = closeModal;
+      window.closeSidebar = closeSidebar;
+      window.loadTeaching = loadTeaching;
+      window.runTeachingNow = runTeachingNow;
+      window.runTeachingFull = runTeachingFull;
+      window.downloadLevelExport = downloadLevelExport;
+      window.loadLessons = loadLessons;
+      window.reReviewLesson = reReviewLesson;
+      window.deleteLessonAdmin = deleteLessonAdmin;
+      window.loadSharedKnowledgeAdmin = loadSharedKnowledgeAdmin;
+      window.deleteSharedKnowledgeAdmin = deleteSharedKnowledgeAdmin;
+      window.toggleTrace = toggleTrace;
+      window.downloadQueryPdf = downloadQueryPdf;
+      window.seImportRun = seImportRun;
+      window.loadSeImportStatus = loadSeImportStatus;
+      window.testTelegramBot = testTelegramBot;
+      window.saveTelegramBot = saveTelegramBot;
+      window.testBaleBot = testBaleBot;
+      window.saveBaleBot = saveBaleBot;
+      window.saveBotAdmins = saveBotAdmins;
+      window.testCohereKey = testCohereKey;
+      window.testKimiKey = testKimiKey;
+      window.testGeminiKey = testGeminiKey;
+
+    })();
+  </script>
+<script>window.MATH_BG_CONFIG = {
+  syms: ['∑','σ','μ','∫∫','∇','α','β','ρ','Ω','ℵ','χ²','≈'],
+  density: 30,
+  speed: 0.4,
+  opacity: 0.22,
+  colorLight: "#1a5c3a",
+  colorDark: "#52b788",
+  waves: true, grid: true,
+};</script>
+<script src="/math-bg.js" defer></script>
+</body>
+</html>

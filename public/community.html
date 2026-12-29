@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>پرسش و پاسخ — ریاضی‌یار</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body::before{content:'';position:fixed;inset:0;background:url('/images/bg-profile.svg') center/cover no-repeat;opacity:.35;z-index:-1;pointer-events:none}
+.comm-wrap{max-width:900px;margin:0 auto;padding:1.5rem 1rem}
+.page-hero{padding:2rem 0 1.5rem;text-align:center}
+.page-hero h1{font-size:1.9rem;font-weight:900;color:var(--ink)}
+
+/* ── Question cards (list) ── */
+.q-card{background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:var(--r-xl);padding:1.1rem 1.25rem;margin-bottom:.75rem;cursor:pointer;transition:all .18s;display:flex;gap:1rem;align-items:flex-start}
+.q-card:hover{transform:translateY(-2px);box-shadow:var(--sh-lg)}
+.q-stats{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;padding:.4rem;border-radius:var(--r-lg);background:var(--paper-2);flex-shrink:0}
+.q-stats .num{font-weight:800;font-size:1.05rem;color:var(--ink)}
+.q-stats.answered{background:var(--moss-bg)}
+.q-stats.answered .num{color:var(--moss)}
+.q-stats .lbl{font-size:.65rem;color:var(--ink-3)}
+.q-info{flex:1;min-width:0}
+.q-title{font-weight:700;font-size:1rem;color:var(--ink);margin-bottom:.3rem}
+.q-body-preview{font-size:.82rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.4rem}
+.q-meta{font-size:.75rem;color:var(--ink-3);display:flex;align-items:center;gap:.5rem}
+.status-badge{font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:50px}
+.badge-open{background:#eff6ff;color:#1d4ed8}
+.badge-answered{background:var(--moss-bg);color:var(--moss)}
+
+/* ── Avatar ── */
+.avatar-circle{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.75rem;background:var(--moss);flex-shrink:0;overflow:hidden}
+.avatar-circle img{width:100%;height:100%;object-fit:cover}
+
+/* ── Detail view ── */
+.detail-card{background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:var(--r-xl);padding:1.5rem;margin-bottom:1rem}
+.detail-title{font-size:1.3rem;font-weight:800;color:var(--ink);margin-bottom:.75rem}
+.detail-body{font-size:.95rem;line-height:1.9;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.author-row{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--ink-3);margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--border)}
+.attach-preview img{max-width:100%;max-height:320px;border-radius:var(--r-lg);margin-top:.75rem;display:block}
+.attach-preview audio{width:100%;margin-top:.75rem}
+.attach-preview a{margin-top:.75rem;display:inline-block}
+
+/* ── Answers ── */
+.answer-card{background:rgba(255,255,255,.9);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.1rem 1.25rem;margin-bottom:.75rem}
+.answer-card.accepted{border-right:3px solid var(--moss);background:var(--moss-bg)}
+.accepted-chip{background:var(--moss);color:#fff;font-size:.65rem;font-weight:700;padding:2px 10px;border-radius:50px}
+
+/* ── New question / answer forms ── */
+.form-card{background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:var(--r-xl);padding:1.5rem}
+.attach-btn-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.attach-chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--paper-2);border-radius:50px;padding:.3rem .8rem;font-size:.8rem}
+.attach-chip .rm{cursor:pointer;color:#ef4444;font-weight:700}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--ink-3)}
+.empty-state .icon{font-size:3rem;margin-bottom:1rem}
+.filter-tabs{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.filter-tabs .btn{border-radius:50px}
+</style>
+</head>
+<body>
+<div id="navbar-root"></div>
+
+<div class="comm-wrap">
+  <div class="page-hero">
+    <div class="section-label mb-2">پرسش و پاسخ</div>
+    <h1>💬 جامعهٔ ریاضی‌یار</h1>
+    <p style="color:var(--ink-2)">مسئله‌ات رو بذار، بقیه کاربرها کمکت می‌کنن حلش کنی</p>
+  </div>
+
+  <div id="alertBox" class="alert d-none mb-3"></div>
+
+  <!-- LIST VIEW -->
+  <div id="listView">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+      <div class="filter-tabs">
+        <button class="btn btn-sm btn-moss" data-status="" onclick="setFilter('')">همه</button>
+        <button class="btn btn-sm btn-outline-secondary" data-status="open" onclick="setFilter('open')">باز</button>
+        <button class="btn btn-sm btn-outline-secondary" data-status="answered" onclick="setFilter('answered')">پاسخ‌داده‌شده</button>
+      </div>
+      <button class="btn btn-moss" onclick="showNewForm()"><i class="bi bi-plus-lg me-1"></i> سوال جدید</button>
+    </div>
+    <div id="questionsList"><div class="empty-state"><div class="icon">⏳</div>در حال بارگذاری...</div></div>
+    <div class="d-flex justify-content-center mt-3" id="listPager"></div>
+  </div>
+
+  <!-- NEW QUESTION FORM -->
+  <div id="newQForm" style="display:none">
+    <div class="form-card">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <button class="btn btn-outline-secondary btn-sm" onclick="showList()"><i class="bi bi-arrow-right"></i></button>
+        <h5 class="mb-0 fw-800">📝 سوال جدید</h5>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">عنوان *</label>
+        <input type="text" class="form-control" id="qTitle" placeholder="مثلاً: چطور این انتگرال رو حل کنم؟" maxlength="200">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">توضیحات *</label>
+        <textarea class="form-control" id="qBody" rows="6" maxlength="3000" placeholder="مسئله رو با جزئیات کامل بنویس..."></textarea>
+        <div class="form-text" id="qBodyCount">۰ / ۳۰۰۰</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">پیوست (اختیاری)</label>
+        <div class="attach-btn-row">
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="pickFile('qFile')"><i class="bi bi-paperclip me-1"></i>عکس/PDF</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="qRecBtn" onclick="toggleRecord('q')"><i class="bi bi-mic me-1"></i>ضبط صدا</button>
+          <input type="file" id="qFile" accept="image/*,application/pdf" style="display:none" onchange="handleFile(event,'q')">
+          <span id="qAttachChip"></span>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-moss" id="submitQBtn" onclick="submitQuestion()"><i class="bi bi-send-check me-1"></i> ارسال سوال</button>
+        <button class="btn btn-outline-secondary" onclick="showList()">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL VIEW -->
+  <div id="detailView" style="display:none">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <button class="btn btn-outline-secondary btn-sm" onclick="showList()"><i class="bi bi-arrow-right"></i></button>
+      <span style="font-size:.8rem;color:var(--ink-3)">بازگشت به لیست</span>
+    </div>
+    <div id="questionDetail"></div>
+    <h6 class="fw-800 mt-4 mb-3" id="answersHeading">پاسخ‌ها</h6>
+    <div id="answersList"></div>
+
+    <div class="form-card mt-3">
+      <label class="form-label fw-700">پاسخ شما</label>
+      <textarea class="form-control mb-2" id="aBody" rows="4" maxlength="4000" placeholder="راه‌حلت رو اینجا بنویس..."></textarea>
+      <div class="attach-btn-row mb-2">
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="pickFile('aFile')"><i class="bi bi-paperclip me-1"></i>عکس/PDF</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="aRecBtn" onclick="toggleRecord('a')"><i class="bi bi-mic me-1"></i>ضبط صدا</button>
+        <input type="file" id="aFile" accept="image/*,application/pdf" style="display:none" onchange="handleFile(event,'a')">
+        <span id="aAttachChip"></span>
+      </div>
+      <button class="btn btn-moss" id="submitABtn" onclick="submitAnswer()"><i class="bi bi-send-check me-1"></i> ارسال پاسخ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index:9999">
+  <div id="toast" class="toast text-bg-dark rounded-pill" data-bs-delay="3000">
+    <div class="toast-body fw-600 text-center" id="toastMsg"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/navbar.js"></script>
+<script>
+// ── State ──────────────────────────────────────────────────────
+const tk = localStorage.getItem('tk');
+let currentPage = 1;
+let questionsRequest = 0;
+let currentFilter = '';
+let currentQuestionId = null;
+let detailVersion = 0;
+let currentUserId = null;
+let answerPollTimer = null;
+const pending = { q: null, a: null }; // { dataUri, kind: 'image'|'pdf'|'audio' }
+const recState = { q: null, a: null }; // MediaRecorder instances
+
+// ── Current user (for own-content edit/delete checks) ───────────
+(async function loadMe() {
+  if (!tk) return;
+  try {
+    const r = await fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + tk } });
+    const d = await r.json();
+    if (d?.ok && d.user) currentUserId = d.user.id;
+  } catch {}
+})();
+
+// ── Toast ──────────────────────────────────────────────────────
+function toast(msg, type) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.className = 'toast rounded-pill text-bg-' + (type || 'dark');
+  if (window.bootstrap?.Toast) bootstrap.Toast.getOrCreateInstance(t).show();
+  else t.classList.add('show');
+}
+
+// ── API helper ─────────────────────────────────────────────────
+async function api(url, method, body) {
+  const opts = { headers: {} };
+  const token = localStorage.getItem('tk');
+  if (token) opts.headers.Authorization = 'Bearer ' + token;
+  if (method) opts.method = method;
+  if (body) { opts.body = JSON.stringify(body); opts.headers['Content-Type'] = 'application/json'; }
+  try {
+    const r = await fetch(url, { ...opts, signal: AbortSignal.timeout(20000) });
+    if (r.status === 401 && token && localStorage.getItem('tk') === token) localStorage.removeItem('tk');
+    if (r.status >= 500) return { ok: false, error: 'سرویس پرسش‌وپاسخ پاسخ نداد. دوباره تلاش کنید.' };
+    return await r.json();
+  } catch {
+    return { ok: false, error: 'ارتباط با سرور برقرار نشد. دوباره تلاش کنید.' };
+  }
+}
+
+function requireAuth() {
+  if (!localStorage.getItem('tk')) { location.href = '/login.html?next=/community.html'; return false; }
+  return true;
+}
+
+function stopAnswerPolling() { if (answerPollTimer) { clearInterval(answerPollTimer); answerPollTimer = null; } }
+
+// ── صدای اعلان — یک بیپ کوتاه تولیدشده با Web Audio، بدون نیاز به فایل صوتی ──
+function playNotifySound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type = 'sine';
+    o.frequency.setValueAtTime(880, ctx.currentTime);
+    g.gain.setValueAtTime(0.15, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    o.start();
+    o.stop(ctx.currentTime + 0.35);
+  } catch {}
+}
+
+// ── Views ──────────────────────────────────────────────────────
+function showList() {
+  currentQuestionId = null;
+  detailVersion++;
+  stopAnswerPolling();
+  document.getElementById('listView').style.display = '';
+  document.getElementById('newQForm').style.display = 'none';
+  document.getElementById('detailView').style.display = 'none';
+  loadQuestions(currentPage);
+}
+function showNewForm() {
+  detailVersion++;
+  currentQuestionId = null;
+  if (!requireAuth()) return;
+  stopAnswerPolling();
+  document.getElementById('listView').style.display = 'none';
+  document.getElementById('newQForm').style.display = '';
+  document.getElementById('detailView').style.display = 'none';
+}
+function showDetail(id) {
+  document.getElementById('listView').style.display = 'none';
+  document.getElementById('newQForm').style.display = 'none';
+  document.getElementById('detailView').style.display = '';
+  openQuestion(id);
+}
+
+function setFilter(status) {
+  currentFilter = status;
+  document.querySelectorAll('.filter-tabs .btn').forEach(b => {
+    b.className = 'btn btn-sm ' + (b.dataset.status === status ? 'btn-moss' : 'btn-outline-secondary');
+  });
+  loadQuestions(1);
+}
+
+// ── List questions ─────────────────────────────────────────────
+async function loadQuestions(page) {
+  const request = ++questionsRequest;
+  page = page || 1; currentPage = page;
+  const q = currentFilter ? `&status=${currentFilter}` : '';
+  const data = await api(`/api/community/questions?page=${page}&limit=15${q}`);
+  if (request !== questionsRequest) return;
+  const list = document.getElementById('questionsList');
+  const pager = document.getElementById('listPager');
+  if (!data?.ok) {
+    list.innerHTML = '<div class="empty-state" role="status"><p></p><button type="button" class="btn btn-outline-secondary btn-sm">تلاش دوباره</button></div>';
+    list.querySelector('p').textContent = data?.error || 'بارگیری سؤال‌ها ناموفق بود.';
+    list.querySelector('button').onclick = () => loadQuestions(page);
+    pager.replaceChildren();
+    return;
+  }
+  const items = data.items || [];
+
+  if (!items.length) {
+    list.innerHTML = currentFilter
+      ? '<div class="empty-state">سؤالی با این وضعیت پیدا نشد.</div>'
+      : '<div class="empty-state"><div class="icon">💬</div><div>هنوز سؤالی ثبت نشده</div></div>';
+    document.getElementById('listPager').innerHTML = '';
+    return;
+  }
+
+  list.innerHTML = items.map(qs => `
+    <div class="q-card" onclick="showDetail('${qs.id}')">
+      <div class="q-stats ${qs.status === 'answered' ? 'answered' : ''}">
+        <div class="num">${qs.answerCount || 0}</div>
+        <div class="lbl">پاسخ</div>
+      </div>
+      <div class="q-info">
+        <div class="q-title">${esc(qs.title)}</div>
+        <div class="q-body-preview">${esc(qs.body || '')}</div>
+        <div class="q-meta">
+          ${avatarHtml(qs.authorAvatar, qs.authorName, 20)}
+          <span>${esc(qs.authorName || 'ناشناس')}</span>
+          <span>·</span>
+          <span>${fmtDate(qs.createdAt)}</span>
+          <span class="status-badge badge-${qs.status}">${qs.status === 'answered' ? 'پاسخ‌داده‌شده' : 'باز'}</span>
+        </div>
+      </div>
+    </div>`).join('');
+
+  const total = data.total || 0;
+  const pages = Math.ceil(total / 15);
+  pager.innerHTML = '';
+  if (pages > 1) {
+    for (let p = 1; p <= pages; p++) {
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-sm ' + (p === page ? 'btn-moss' : 'btn-outline-secondary');
+      btn.style.margin = '0 2px';
+      btn.textContent = p;
+      btn.onclick = () => loadQuestions(p);
+      pager.appendChild(btn);
+    }
+  }
+}
+
+// ── Detail view ────────────────────────────────────────────────
+let currentQuestionData = null;
+let currentAnswersData = [];
+let editingQuestion = false;
+let editingAnswerId = null;
+
+async function openQuestion(id) {
+  stopAnswerPolling();
+  const version = ++detailVersion;
+  currentQuestionId = id;
+  editingQuestion = false;
+  editingAnswerId = null;
+  document.getElementById('questionDetail').innerHTML = '<div class="empty-state"><div class="icon">⏳</div>بارگذاری...</div>';
+  document.getElementById('answersList').innerHTML = '';
+
+  const data = await api('/api/community/questions/' + id);
+  if (version !== detailVersion) return;
+  if (!data?.ok) { toast(data?.error || 'سوال یافت نشد', 'danger'); showList(); return; }
+
+  currentQuestionData = data.question;
+  currentAnswersData = data.answers;
+  renderQuestionDetail();
+  document.getElementById('answersHeading').textContent = `پاسخ‌ها (${currentAnswersData.length})`;
+  renderAnswers();
+
+  stopAnswerPolling();
+  answerPollTimer = setInterval(refreshAnswers, 12000);
+}
+
+// نظرسنجی دوره‌ای برای پاسخ‌های جدید — اگر پاسخی که قبلاً ندیده بودیم و از
+// طرف خودمان نیست ظاهر شود، صدای اعلان پخش می‌شود
+async function refreshAnswers() {
+  const version = detailVersion;
+  if (!currentQuestionId) return;
+  const data = await api('/api/community/questions/' + currentQuestionId);
+  if (version !== detailVersion) return;
+  if (!data?.ok) return;
+
+  const prevIds = new Set(currentAnswersData.map(a => a.id));
+  const newOnes = (data.answers || []).filter(a => !prevIds.has(a.id) && !(currentUserId && a.userId === currentUserId));
+
+  currentQuestionData = data.question;
+  currentAnswersData = data.answers;
+  if (!editingQuestion) renderQuestionDetail();
+  document.getElementById('answersHeading').textContent = `پاسخ‌ها (${currentAnswersData.length})`;
+  if (!editingAnswerId) renderAnswers();
+
+  if (newOnes.length) {
+    playNotifySound();
+    const senderName = newOnes[0].authorName || 'کاربر';
+    toast(`💬 پاسخ جدید از ${senderName}`, 'info');
+    window.pushNotification?.(newOnes[0].body?.slice(0, 80) || 'پاسخ جدید', senderName);
+  }
+}
+
+function renderQuestionDetail() {
+  const qs = currentQuestionData;
+  const isOwner = currentUserId && qs.userId === currentUserId;
+
+  if (editingQuestion) {
+    document.getElementById('questionDetail').innerHTML = `
+      <div class="detail-card">
+        <div class="mb-2">
+          <label class="form-label">عنوان</label>
+          <input type="text" class="form-control" id="editQTitle" maxlength="200" value="${escAttr(qs.title)}">
+        </div>
+        <div class="mb-2">
+          <label class="form-label">توضیحات</label>
+          <textarea class="form-control" id="editQBody" rows="5" maxlength="3000">${esc(qs.body)}</textarea>
+        </div>
+        <div class="d-flex gap-2 mt-2">
+          <button class="btn btn-moss btn-sm" onclick="saveEditQuestion('${qs.id}')"><i class="bi bi-check-lg me-1"></i>ذخیره</button>
+          <button class="btn btn-outline-secondary btn-sm" onclick="cancelEditQuestion()">انصراف</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  document.getElementById('questionDetail').innerHTML = `
+    <div class="detail-card">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div class="detail-title">${esc(qs.title)}</div>
+        <span class="status-badge badge-${qs.status}">${qs.status === 'answered' ? 'پاسخ‌داده‌شده' : 'باز'}</span>
+      </div>
+      <div class="detail-body">${esc(qs.body)}</div>
+      ${attachmentHtml(qs.image, qs.attachmentType)}
+      <div class="author-row">
+        ${avatarHtml(qs.authorAvatar, qs.authorName, 28)}
+        <span class="fw-600">${esc(qs.authorName || 'ناشناس')}</span>
+        <span>· ${fmtDateTime(qs.createdAt)}</span>
+        ${isOwner ? `
+          <button class="btn btn-sm btn-outline-secondary ms-auto" onclick="startEditQuestion()"><i class="bi bi-pencil"></i></button>
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteQuestion('${qs.id}')"><i class="bi bi-trash"></i></button>
+        ` : ''}
+      </div>
+    </div>`;
+}
+
+function startEditQuestion() { editingQuestion = true; renderQuestionDetail(); }
+function cancelEditQuestion() { editingQuestion = false; renderQuestionDetail(); }
+
+async function saveEditQuestion(id) {
+  const title = document.getElementById('editQTitle').value.trim();
+  const body = document.getElementById('editQBody').value.trim();
+  if (title.length < 5) { toast('عنوان باید حداقل ۵ کاراکتر باشد', 'warning'); return; }
+  if (body.length < 10) { toast('توضیحات باید حداقل ۱۰ کاراکتر باشد', 'warning'); return; }
+  const data = await api('/api/community/questions/' + id, 'PATCH', { title, body });
+  if (data?.ok) {
+    toast('✅ ویرایش شد', 'success');
+    currentQuestionData = data.question;
+    editingQuestion = false;
+    renderQuestionDetail();
+  } else toast(data?.error || 'خطا', 'danger');
+}
+
+function renderAnswers() {
+  const answers = currentAnswersData;
+  const question = currentQuestionData;
+  const isQuestionOwner = currentUserId && question.userId === currentUserId;
+  const container = document.getElementById('answersList');
+  if (!answers.length) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">🤔</div>هنوز پاسخی ثبت نشده — اولین نفر باش</div>';
+    return;
+  }
+  container.innerHTML = answers.map(a => {
+    const isMine = currentUserId && a.userId === currentUserId;
+
+    if (editingAnswerId === a.id) {
+      return `
+      <div class="answer-card">
+        <textarea class="form-control mb-2" id="editABody" rows="4" maxlength="4000">${esc(a.body)}</textarea>
+        <div class="d-flex gap-2">
+          <button class="btn btn-moss btn-sm" onclick="saveEditAnswer('${a.id}')"><i class="bi bi-check-lg me-1"></i>ذخیره</button>
+          <button class="btn btn-outline-secondary btn-sm" onclick="cancelEditAnswer()">انصراف</button>
+        </div>
+      </div>`;
+    }
+
+    return `
+    <div class="answer-card ${a.isAccepted ? 'accepted' : ''}">
+      <div class="detail-body">${esc(a.body)}</div>
+      ${attachmentHtml(a.image, a.attachmentType)}
+      <div class="author-row">
+        ${avatarHtml(a.authorAvatar, a.authorName, 28)}
+        <span class="fw-600">${esc(a.authorName || 'ناشناس')}</span>
+        <span>· ${fmtDateTime(a.createdAt)}</span>
+        ${a.isAccepted ? '<span class="accepted-chip"><i class="bi bi-check-circle-fill me-1"></i>پاسخ پذیرفته‌شده</span>' : ''}
+        <div class="ms-auto d-flex gap-1">
+          ${isQuestionOwner && !a.isAccepted ? `<button class="btn btn-sm btn-outline-moss" onclick="acceptAnswer('${question.id}','${a.id}')"><i class="bi bi-check-lg"></i> پذیرفتن</button>` : ''}
+          ${isMine ? `
+            <button class="btn btn-sm btn-outline-secondary" onclick="startEditAnswer('${a.id}')"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteAnswer('${a.id}')"><i class="bi bi-trash"></i></button>
+          ` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function startEditAnswer(id) { editingAnswerId = id; renderAnswers(); }
+function cancelEditAnswer() { editingAnswerId = null; renderAnswers(); }
+
+async function saveEditAnswer(id) {
+  const body = document.getElementById('editABody').value.trim();
+  if (body.length < 5) { toast('پاسخ باید حداقل ۵ کاراکتر باشد', 'warning'); return; }
+  const data = await api('/api/community/answers/' + id, 'PATCH', { body });
+  if (data?.ok) {
+    toast('✅ ویرایش شد', 'success');
+    const idx = currentAnswersData.findIndex(x => x.id === id);
+    if (idx !== -1) currentAnswersData[idx] = data.answer;
+    editingAnswerId = null;
+    renderAnswers();
+  } else toast(data?.error || 'خطا', 'danger');
+}
+
+// ── Attachment / avatar rendering ─────────────────────────────
+function attachmentHtml(src, type) {
+  if (!src) return '';
+  if (type === 'image') return `<div class="attach-preview"><img src="${src}" alt="پیوست"></div>`;
+  if (type === 'audio') return `<div class="attach-preview"><audio controls src="${src}"></audio></div>`;
+  if (type === 'pdf') return `<div class="attach-preview"><a href="${src}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-earmark-pdf me-1"></i>مشاهده PDF</a></div>`;
+  return '';
+}
+function avatarHtml(avatar, name, size) {
+  size = size || 28;
+  const letter = ((name || 'ک')[0] || 'ک').toUpperCase();
+  const style = `width:${size}px;height:${size}px;font-size:${Math.round(size*0.4)}px`;
+  if (avatar) return `<span class="avatar-circle" style="${style}"><img src="${escAttr(avatar)}" alt=""></span>`;
+  return `<span class="avatar-circle" style="${style}">${esc(letter)}</span>`;
+}
+
+// ── New question ───────────────────────────────────────────────
+document.getElementById('qBody')?.addEventListener('input', function() {
+  document.getElementById('qBodyCount').textContent = this.value.length + ' / ۳۰۰۰';
+});
+
+async function submitQuestion() {
+  if (!requireAuth()) return;
+  const title = document.getElementById('qTitle').value.trim();
+  const body = document.getElementById('qBody').value.trim();
+  if (title.length < 5) { toast('عنوان باید حداقل ۵ کاراکتر باشد', 'warning'); return; }
+  if (body.length < 10) { toast('توضیحات باید حداقل ۱۰ کاراکتر باشد', 'warning'); return; }
+
+  const btn = document.getElementById('submitQBtn');
+  if (btn.disabled) return;
+  btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>در حال ارسال...';
+
+  const payload = { title, body };
+  if (pending.q) payload.image = pending.q.dataUri;
+
+  const data = await api('/api/community/questions', 'POST', payload);
+  btn.disabled = false; btn.innerHTML = '<i class="bi bi-send-check me-1"></i> ارسال سوال';
+
+  if (data?.ok) {
+    toast('✅ سوال با موفقیت ثبت شد', 'success');
+    document.getElementById('qTitle').value = '';
+    document.getElementById('qBody').value = '';
+    document.getElementById('qBodyCount').textContent = '۰ / ۳۰۰۰';
+    pending.q = null;
+    document.getElementById('qAttachChip').innerHTML = '';
+    showDetail(data.question.id);
+  } else {
+    toast(data?.error || 'خطا در ارسال', 'danger');
+  }
+}
+
+async function deleteQuestion(id) {
+  if (!confirm('این سوال حذف شود؟')) return;
+  const data = await api('/api/community/questions/' + id, 'DELETE');
+  if (data?.ok) { toast('حذف شد', 'success'); showList(); }
+  else toast(data?.error || 'خطا', 'danger');
+}
+
+// ── Answers ────────────────────────────────────────────────────
+async function submitAnswer() {
+  if (!requireAuth()) return;
+  const body = document.getElementById('aBody').value.trim();
+  if (body.length < 5) { toast('پاسخ باید حداقل ۵ کاراکتر باشد', 'warning'); return; }
+
+  const btn = document.getElementById('submitABtn');
+  if (btn.disabled || !currentQuestionId) return;
+  const questionId = currentQuestionId;
+  const version = detailVersion;
+  btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>در حال ارسال...';
+
+  const payload = { body };
+  if (pending.a) payload.image = pending.a.dataUri;
+
+  const data = await api(`/api/community/questions/${questionId}/answers`, 'POST', payload);
+  btn.disabled = false; btn.innerHTML = '<i class="bi bi-send-check me-1"></i> ارسال پاسخ';
+
+  if (data?.ok) {
+    toast('✅ پاسخ ثبت شد', 'success');
+    if (version !== detailVersion) return;
+    document.getElementById('aBody').value = '';
+    pending.a = null;
+    document.getElementById('aAttachChip').innerHTML = '';
+    openQuestion(currentQuestionId);
+  } else {
+    toast(data?.error || 'خطا در ارسال', 'danger');
+  }
+}
+
+async function deleteAnswer(id) {
+  if (!confirm('این پاسخ حذف شود؟')) return;
+  const data = await api('/api/community/answers/' + id, 'DELETE');
+  if (data?.ok) { toast('حذف شد', 'success'); openQuestion(currentQuestionId); }
+  else toast(data?.error || 'خطا', 'danger');
+}
+
+async function acceptAnswer(questionId, answerId) {
+  const data = await api(`/api/community/questions/${questionId}/accept`, 'POST', { answerId });
+  if (data?.ok) { toast('✅ پاسخ پذیرفته شد', 'success'); openQuestion(questionId); }
+  else toast(data?.error || 'خطا', 'danger');
+}
+
+// ── Attachments: file picker ──────────────────────────────────
+function pickFile(inputId) { document.getElementById(inputId).click(); }
+
+function handleFile(evt, who) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const isImage = file.type.startsWith('image/');
+  const isPdf = file.type === 'application/pdf';
+  if (!isImage && !isPdf) { toast('فقط عکس یا PDF مجاز است', 'warning'); return; }
+  const maxBytes = isImage ? 2 * 1024 * 1024 : 8 * 1024 * 1024;
+  if (file.size > maxBytes) { toast(`حجم فایل بیش از ${Math.round(maxBytes/1024/1024)}MB است`, 'warning'); return; }
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    pending[who] = { dataUri: reader.result, kind: isImage ? 'image' : 'pdf' };
+    renderAttachChip(who, file.name);
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderAttachChip(who, label) {
+  const el = document.getElementById(who + 'AttachChip');
+  el.innerHTML = `<span class="attach-chip"><i class="bi bi-paperclip"></i>${esc(label)}<span class="rm" onclick="clearAttach('${who}')">✕</span></span>`;
+}
+function clearAttach(who) {
+  pending[who] = null;
+  document.getElementById(who + 'AttachChip').innerHTML = '';
+}
+
+// ── Attachments: voice recording ──────────────────────────────
+async function toggleRecord(who) {
+  if (recState[who]) {
+    recState[who].stop();
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia) { toast('ضبط صدا در این مرورگر پشتیبانی نمی‌شود', 'warning'); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = [];
+    const mr = new MediaRecorder(stream);
+    mr.ondataavailable = e => chunks.push(e.data);
+    mr.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+      if (blob.size > 8 * 1024 * 1024) { toast('فایل صوتی خیلی بزرگ است', 'warning'); recState[who] = null; setRecBtn(who, false); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        pending[who] = { dataUri: reader.result, kind: 'audio' };
+        renderAttachChip(who, 'پیام صوتی');
+      };
+      reader.readAsDataURL(blob);
+      recState[who] = null;
+      setRecBtn(who, false);
+    };
+    mr.start();
+    recState[who] = mr;
+    setRecBtn(who, true);
+  } catch {
+    toast('اجازهٔ دسترسی به میکروفون داده نشد', 'warning');
+  }
+}
+function setRecBtn(who, recording) {
+  const btn = document.getElementById(who + 'RecBtn');
+  btn.innerHTML = recording
+    ? '<span class="rec-dot me-1"></span>در حال ضبط... (توقف)'
+    : '<i class="bi bi-mic me-1"></i>ضبط صدا';
+  btn.className = 'btn btn-sm ' + (recording ? 'btn-danger' : 'btn-outline-secondary');
+}
+
+// ── Utils ──────────────────────────────────────────────────────
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s) { return esc(s).replace(/"/g,'&quot;'); }
+function fmtDate(d) { if (!d) return '—'; return new Date(d).toLocaleDateString('fa-IR'); }
+function fmtDateTime(d) {
+  if (!d) return '—';
+  const dt = new Date(d);
+  return dt.toLocaleDateString('fa-IR') + ' ' + dt.toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'});
+}
+
+// ── Init ───────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  loadQuestions(1);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اشتراک — ریاضی‌یار</title>
+  
+  <!-- CSP -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bs-body-bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .payment-page {
+      flex: 1;
+      padding: 2rem 1.5rem;
+    }
+
+    .plan-card {
+      border-radius: 1rem !important;
+      transition: all 0.25s ease;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .plan-card.featured {
+      border-color: var(--bs-success) !important;
+      background: linear-gradient(180deg, rgba(26, 92, 58, 0.05) 0%, var(--bs-body-bg) 100%);
+    }
+
+    .plan-card .popular-badge {
+      background: var(--bs-success);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.25rem 1.25rem;
+      border-radius: 50rem;
+      position: absolute;
+      top: -10px;
+      right: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .price-big {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--bs-success);
+    }
+
+    .price-big span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--bs-secondary-color);
+    }
+
+    .feature-check {
+      color: var(--bs-success);
+    }
+
+    .feature-cross {
+      color: var(--bs-danger);
+    }
+
+    .btn-moss {
+      background-color: var(--bs-success);
+      color: white;
+      border: 2px solid var(--bs-success);
+      padding: 0.6rem 1.5rem;
+      font-weight: 700;
+      border-radius: 0.75rem;
+      transition: all 0.2s;
+    }
+
+    .btn-moss:hover:not(:disabled) {
+      background-color: var(--bs-success-border-subtle);
+      border-color: var(--bs-success-border-subtle);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(26, 92, 58, 0.3);
+    }
+
+    .btn-moss:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-outline-moss {
+      color: var(--bs-success);
+      border-color: var(--bs-success);
+    }
+
+    .btn-outline-moss:hover {
+      background: var(--bs-success);
+      color: white;
+    }
+
+    .current-plan-bar {
+      border-radius: 1rem;
+      padding: 1rem 1.5rem;
+      background: var(--bs-success-bg-subtle);
+      border: 1px solid var(--bs-success-border-subtle);
+    }
+
+    /* Accordion customization */
+    .accordion-item {
+      border: 1px solid var(--bs-border-color) !important;
+      margin-bottom: 0.5rem;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background: var(--bs-success-bg-subtle);
+      color: var(--bs-success);
+      box-shadow: none;
+    }
+
+    .accordion-button:focus {
+      box-shadow: none;
+      border-color: var(--bs-success);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .payment-page {
+        padding: 1rem;
+      }
+
+      .price-big {
+        font-size: 1.8rem;
+      }
+
+      .plan-card .popular-badge {
+        font-size: 0.6rem;
+        padding: 0.2rem 1rem;
+        top: -8px;
+        right: 0.75rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .price-big {
+        font-size: 1.5rem;
+      }
+
+      .current-plan-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem !important;
+      }
+    }
+
+
+/* ══ Math World Background ══ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('/images/bg-payment.svg') center / cover no-repeat;
+  opacity: 0.42;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Cards readable over background */
+.card, .auth-card, .solve-panel, .result-section, .input-section,
+.solve-container, .solve-sidebar, .sidebar-inner, .panel-content {
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+}
+</style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar-root" data-page="payment"></div>
+
+  <!-- Main Content -->
+  <div class="payment-page">
+    <div class="container">
+      <!-- Header -->
+      <div class="text-center mb-5">
+        <div class="display-4 mb-3">💳</div>
+        <h2 class="fw-900 mb-2">انتخاب اشتراک</h2>
+        <p class="text-secondary">برای دسترسی به امکانات بیشتر، اشتراک مورد نظر خود را انتخاب کنید</p>
+      </div>
+
+      <!-- Current Plan Alert -->
+      <div class="current-plan-bar d-flex align-items-center justify-content-between flex-wrap gap-3 mb-5" id="currentPlanBar">
+        <div class="d-flex align-items-center gap-3">
+          <i class="bi bi-clipboard-check fs-4 text-success"></i>
+          <div>
+            <div class="fw-bold">اشتراک فعلی شما</div>
+            <div class="small text-secondary" id="currentDetail" role="status">در حال بارگذاری...</div>
+          </div>
+        </div>
+        <span class="badge bg-success fs-6 px-4 py-2" id="currentBadge">—</span>
+      </div>
+
+      <!-- Plans Grid -->
+      <div class="row g-4 justify-content-center mb-5">
+        <!-- Free Plan -->
+        <div class="col-md-4">
+          <div class="card h-100 plan-card shadow-sm" id="plan-free" data-catalog-plan="free">
+            <div class="card-body p-4 d-flex flex-column">
+              <h5 class="fw-bold">رایگان</h5>
+              <div class="price-big my-3">رایگان</div>
+              <p class="text-secondary small">برای شروع و آشنایی با سرویس</p>
+              <ul class="list-unstyled small mb-4 flex-grow-1">
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-check-lg feature-check me-2"></i><span data-plan-limit>۵ سوال در روز</span>
+                </li>
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-check-lg feature-check me-2"></i>پاسخ کامل گام‌به‌گام
+                </li>
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-check-lg feature-check me-2"></i>تاریخچه سوالات
+                </li>
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-x-lg feature-cross me-2"></i><span data-plan-pdf>دانلود PDF</span>
+                </li>
+                <li class="py-2">
+                  <i class="bi bi-x-lg feature-cross me-2"></i>پشتیبانی اولویت‌دار
+                </li>
+              </ul>
+              <button class="btn btn-outline-secondary w-100" onclick="buyPlan('free')" id="btn-free">
+                شروع رایگان
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Basic Plan (Featured) -->
+        <div class="col-md-4">
+          <div class="card h-100 plan-card shadow-sm featured" id="plan-basic" data-catalog-plan="basic">
+            <span class="popular-badge">⭐ محبوب‌ترین</span>
+            <div class="card-body p-4 d-flex flex-column">
+              <h5 class="fw-bold">پایه</h5>
+              <div class="price-big my-3">
+                <strong data-plan-price>—</strong> <span data-plan-period>تومان</span>
+              </div>
+              <p class="text-secondary small">برای دانش‌آموز/دانشجویی که هر روز چند سوال دارد — با خروجیِ PDF برای هر پاسخ.</p>
+              <ul class="list-unstyled small mb-4 flex-grow-1">
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-check-lg feature-check me-2"></i><span data-plan-limit>۵۰ سوال در روز</span>
+                </li>
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-check-lg feature-check me-2"></i><span data-plan-pdf>خروجیِ PDF برای هر پاسخ</span>
+                </li>
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-check-lg feature-check me-2"></i>تاریخچه نامحدود
+                </li>
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-check-lg feature-check me-2"></i>اولویتِ بالاتر در صف
+                </li>
+                <li class="py-2">
+                  <i class="bi bi-check-lg feature-check me-2"></i>پشتیبانی از طریق تیکت
+                </li>
+              </ul>
+              <button class="btn btn-moss w-100" onclick="buyPlan('basic')" id="btn-basic" disabled>
+                💳 خرید اشتراک پایه
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="col-md-4">
+          <div class="card h-100 plan-card shadow-sm" id="plan-pro" data-catalog-plan="pro">
+            <div class="card-body p-4 d-flex flex-column">
+              <h5 class="fw-bold">حرفه‌ای</h5>
+              <div class="price-big my-3">
+                <strong data-plan-price>—</strong> <span data-plan-period>تومان</span>
+              </div>
+              <p class="text-secondary small">برای معلم/مربی یا کاربرِ حرفه‌ای با حجمِ بالایِ سوال — بیشترین سهمیه و اولویت.</p>
+              <ul class="list-unstyled small mb-4 flex-grow-1">
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-check-lg feature-check me-2"></i><span data-plan-limit>۲۰۰ سوال در روز</span>
+                </li>
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-check-lg feature-check me-2"></i>پاسخ حرفه‌ای با تأیید
+                </li>
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-check-lg feature-check me-2"></i>تاریخچه نامحدود
+                </li>
+                <li class="py-2 border-bottom border-light">
+                  <i class="bi bi-check-lg feature-check me-2"></i><span data-plan-pdf>دانلود PDF</span>
+                </li>
+                <li class="py-2">
+                  <i class="bi bi-check-lg feature-check me-2"></i>پشتیبانی اولویت‌دار
+                </li>
+              </ul>
+              <button class="btn btn-moss w-100" onclick="buyPlan('pro')" id="btn-pro" disabled>
+                💳 خرید اشتراک حرفه‌ای
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <h4 class="fw-bold text-center mb-4">❓ سوالات متداول</h4>
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  چگونه اشتراک را لغو کنم؟
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small">
+                  برای پیگیری لغو، از بخش پشتیبانی درخواست ثبت کنید.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  آیا می‌توانم ارتقا دهم؟
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small">
+                  بله، می‌توانید طرح دیگری انتخاب کنید. مبلغ طرح انتخاب‌شده پیش از پرداخت در درگاه نمایش داده می‌شود.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  پرداخت چه زمانی فعال می‌شود؟
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small">
+                  اشتراک پس از تأیید تراکنش توسط درگاه فعال می‌شود.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Back Button -->
+          <div class="text-center mt-4">
+            <a href="/" class="btn btn-outline-secondary">
+              <i class="bi bi-house me-2"></i>بازگشت به صفحه اصلی
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="mainToast" class="toast" data-bs-delay="3500">
+      <div class="toast-body fw-semibold text-center" id="toastMsg" role="status"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/navbar.js"></script>
+  
+  <script src="/plan-catalog.js"></script>
+  <script>
+    (function() {
+      'use strict';
+
+      const number = new Intl.NumberFormat('fa-IR');
+      const paidPlans = ['basic', 'pro'];
+      let catalog = null;
+      let currentPlan = null;
+      let checkoutPending = false;
+
+      function toast(message, type = 'dark') {
+        const box = document.getElementById('mainToast');
+        box.className = 'toast text-bg-' + type;
+        document.getElementById('toastMsg').textContent = message;
+        if (window.bootstrap?.Toast) bootstrap.Toast.getOrCreateInstance(box).show();
+        else box.classList.add('show');
+      }
+
+      async function request(url, options = {}) {
+        const token = localStorage.getItem('tk');
+        const headers = token ? { Authorization: 'Bearer ' + token } : {};
+        if (options.body) headers['Content-Type'] = 'application/json';
+        const response = await fetch(url, { ...options, headers, signal: AbortSignal.timeout(30000) });
+        if (response.status === 401 && token && localStorage.getItem('tk') === token) localStorage.removeItem('tk');
+        const data = await response.json().catch(() => ({}));
+        return { ...data, ok: response.ok && data.ok, status: response.status };
+      }
+
+      function updateButtons() {
+        for (const plan of paidPlans) {
+          const button = document.getElementById('btn-' + plan);
+          const active = currentPlan === plan;
+          button.disabled = active || checkoutPending || !catalog?.has(plan) || currentPlan === 'admin';
+          if (active) button.textContent = '✅ اشتراک فعلی';
+        }
+      }
+
+      async function loadPlan() {
+        const detail = document.getElementById('currentDetail');
+        const badge = document.getElementById('currentBadge');
+        const freeButton = document.getElementById('btn-free');
+        function showGuest() {
+          detail.textContent = 'برای دیدن اشتراک فعلی وارد شوید.';
+          badge.textContent = 'مهمان';
+        }
+        if (!localStorage.getItem('tk')) return showGuest();
+        try {
+          const data = await request('/api/user/stats');
+          if (data.status === 401) return showGuest();
+          if (!data.ok || !data.stats) throw new Error();
+          const { plan, dailyLimit } = data.stats;
+          currentPlan = dailyLimit === 999999 ? 'admin' : plan;
+          const name = currentPlan === 'admin' ? 'ادمین' : catalog?.get(plan)?.nameFa || ({ free: 'رایگان', basic: 'پایه', pro: 'حرفه‌ای' }[plan] ?? '—');
+          detail.textContent = name + ' · ' + (currentPlan === 'admin' ? 'بدون محدودیت' : number.format(dailyLimit) + ' سؤال در روز');
+          badge.textContent = name;
+          freeButton.textContent = plan === 'free' ? '✅ اشتراک فعلی' : 'حل مسئله';
+          freeButton.disabled = plan === 'free';
+        } catch {
+          detail.textContent = 'بارگیری اشتراک فعلی ناموفق بود.';
+        }
+      }
+
+      window.buyPlan = async function(plan) {
+        if (plan === 'free') {
+          location.assign(localStorage.getItem('tk') ? '/solve.html' : '/register.html');
+          return;
+        }
+        if (!paidPlans.includes(plan) || !catalog?.has(plan) || checkoutPending || currentPlan === plan || currentPlan === 'admin') return;
+        const login = '/login.html?next=' + encodeURIComponent('/payment.html#plan-' + plan);
+        if (!localStorage.getItem('tk')) return location.assign(login);
+        checkoutPending = true;
+        updateButtons();
+        let navigating = false;
+        try {
+          const data = await request('/api/payment/create', { method: 'POST', body: JSON.stringify({ plan }) });
+          if (data.status === 401) {
+            location.assign(login);
+            navigating = true;
+          } else if (data.sandbox || data.status === 503) {
+            showManualChargeBox(plan);
+          } else if (data.ok && data.paymentUrl) {
+            const gateway = new URL(data.paymentUrl, location.origin);
+            if (gateway.protocol !== 'https:' || !['www.zarinpal.com', 'sandbox.zarinpal.com', 'zarinpal.com'].includes(gateway.hostname)) {
+              toast('نشانی درگاه پرداخت معتبر نیست.', 'danger');
+              return;
+            }
+            location.assign(gateway.href);
+            navigating = true;
+          } else {
+            toast(data.error || 'ایجاد لینک پرداخت ناموفق بود.', 'danger');
+          }
+        } catch {
+          toast('ارتباط با سرور یا درگاه برقرار نشد.', 'danger');
+        } finally {
+          if (!navigating) {
+            checkoutPending = false;
+            updateButtons();
+          }
+        }
+      };
+
+      function showManualChargeBox(plan) {
+        if (!paidPlans.includes(plan) || !catalog?.has(plan)) return;
+        document.getElementById('manualChargeBox')?.remove();
+        const name = catalog.get(plan).nameFa;
+        const box = document.createElement('div');
+        box.id = 'manualChargeBox';
+        box.className = 'alert alert-warning mb-4';
+        const message = document.createElement('p');
+        message.textContent = 'درگاه آنلاین در دسترس نیست. می‌توانید درخواست اشتراک «' + name + '» را برای پشتیبانی بفرستید.';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-sm btn-warning';
+        button.textContent = 'ارسال درخواست به پشتیبانی';
+        button.addEventListener('click', async () => {
+          if (button.disabled) return;
+          button.disabled = true;
+          let sent = false;
+          try {
+            const result = await request('/api/support/questions', {
+              method: 'POST',
+              body: JSON.stringify({ title: 'درخواست شارژ اشتراک ' + name, body: 'درخواست فعال‌سازی اشتراک «' + name + '» به‌صورت دستی.' }),
+            });
+            sent = Boolean(result.ok);
+            if (sent) {
+              message.textContent = 'درخواست ثبت شد. وضعیت آن را در پشتیبانی دنبال کنید.';
+              const link = document.createElement('a');
+              link.href = '/support.html';
+              link.textContent = 'مشاهدهٔ تیکت‌ها';
+              button.replaceWith(link);
+            } else toast(result.error || 'ثبت درخواست ناموفق بود.', 'danger');
+          } catch {
+            toast('ارتباط با سرور برقرار نشد.', 'danger');
+          } finally {
+            if (!sent) button.disabled = false;
+          }
+        });
+        box.append(message, button);
+        document.getElementById('currentPlanBar').after(box);
+      }
+
+      async function checkPaymentStatus() {
+        const params = new URLSearchParams(location.search);
+        const status = params.get('status');
+        if (!['success', 'failed', 'cancelled', 'error', 'sandbox'].includes(status)) return;
+        if (status === 'success') {
+          let verified = false;
+          try {
+            const ref = params.get('refId');
+            if (ref && localStorage.getItem('tk')) {
+              const history = await request('/api/payment/history');
+              verified = Boolean(history.ok && Array.isArray(history.payments) && history.payments.some(payment =>
+                payment.status === 'paid' && String(payment.gatewayRef) === ref));
+            }
+          } catch {}
+          toast(verified ? '✅ پرداخت تأیید شد.' : 'تأیید پرداخت در این نشست در دسترس نیست. وضعیت اشتراک را بررسی کنید.', verified ? 'success' : 'warning');
+        } else if (status === 'sandbox') showManualChargeBox(params.get('plan'));
+        else if (status === 'cancelled') toast('پرداخت لغو شد.', 'warning');
+        else toast('پرداخت تأیید نشد. لطفاً دوباره تلاش کنید.', 'danger');
+        params.delete('status');
+        params.delete('refId');
+        params.delete('plan');
+        params.delete('error');
+        const query = params.size ? '?' + params : '';
+        history.replaceState({}, '', location.pathname + query + location.hash);
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        catalog = await window.planCatalog;
+        await loadPlan();
+        updateButtons();
+        if (!catalog) toast('بارگیری قیمت اشتراک‌ها ناموفق بود. صفحه را دوباره بارگیری کنید.', 'danger');
+        await checkPaymentStatus();
+      });
+
+    })();
+  </script>
+<script>window.MATH_BG_CONFIG = {
+  syms: ['ℕ','ℤ','ℚ','ℝ','∞','φ','√','π','∈','⊂','∑','∞'],
+  density: 25,
+  speed: 0.45,
+  opacity: 0.26,
+  colorLight: "#1a5c3a",
+  colorDark: "#52b788",
+  waves: true, grid: true,
+};</script>
+<script src="/math-bg.js" defer></script>
+</body>
+</html>

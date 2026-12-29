@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ریاضی‌یار — معلم هوشمند ریاضی شما</title>
+<meta name="description" content="حل مسائل ریاضی با هوش مصنوعی — گام‌به‌گام، با توضیح کامل">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ── Landing-only styles ── */
+.hero {
+  padding:5rem 0 3rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background: url('/images/bg-hero.svg') center/cover no-repeat;
+  opacity:1;
+  z-index:0;
+  pointer-events:none;
+}
+.hero > .container { position:relative; z-index:1; }
+
+/* Page body background — subtle math texture */
+
+.hero-badge { display:inline-flex;align-items:center;gap:.5rem;background:var(--moss-bg);color:var(--moss);padding:.35rem 1rem;border-radius:var(--r-full);font-size:.78rem;font-weight:700;border:1px solid rgba(26,92,58,.18);margin-bottom:1.75rem; }
+.hero-badge::before { content:"";width:7px;height:7px;border-radius:50%;background:var(--moss);animation:pulse-dot 2s ease-in-out infinite; }
+@keyframes pulse-dot { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.6);opacity:.5} }
+.hero-title { font-size:clamp(2.1rem,4.5vw,3.6rem);font-weight:900;line-height:1.18;letter-spacing:-.025em;margin-bottom:1.25rem; }
+.hero-title .accent { background:var(--moss-grad);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;display:inline-block; }
+.hero-lead { font-size:1.1rem;color:var(--ink-2);line-height:1.8;max-width:500px;margin-bottom:2rem; }
+.hero-cta-row { display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-bottom:2.5rem; }
+.hero-social-proof { display:flex;align-items:center;gap:.75rem;font-size:.82rem;color:var(--ink-3);font-weight:600; }
+.avatar-stack { display:flex; }
+.avatar-stack img,.avatar-item { width:32px;height:32px;border-radius:50%;border:2px solid var(--paper);margin-inline-start:-10px; }
+.avatar-item:first-child { margin-inline-start:0; }
+.avatar-item { background:var(--moss-bg);color:var(--moss);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800; }
+
+/* ── Solve Panel (signature element) ── */
+.solve-panel { background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh-xl);overflow:hidden; }
+.sp-topbar { background:var(--paper-2);border-bottom:1px solid var(--border);padding:.7rem 1rem;display:flex;align-items:center;gap:.6rem; }
+.sp-dot { width:10px;height:10px;border-radius:50%; }
+.sp-url { flex:1;background:var(--paper);border-radius:var(--r);padding:.2rem .75rem;font-size:.72rem;color:var(--ink-3);text-align:center;font-family:monospace; }
+.sp-body { padding:1.25rem; }
+.sp-input-row { display:flex;align-items:center;gap:.65rem;background:var(--paper);border:1.5px solid var(--paper-3);border-radius:var(--r-lg);padding:.75rem 1rem;margin-bottom:1rem;cursor:text; }
+.sp-input-text { flex:1;font-size:.92rem;color:var(--ink-2); }
+.sp-question-label { font-size:.7rem;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.6rem; }
+.sp-steps { display:flex;flex-direction:column;gap:.7rem; }
+.sp-step { display:flex;gap:.65rem;align-items:flex-start;opacity:0;transform:translateY(6px);animation:fadeUp .5s ease forwards; }
+@keyframes fadeUp { to { opacity:1;transform:translateY(0) } }
+.sp-step-num { width:22px;height:22px;background:var(--moss-bg);color:var(--moss);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;flex-shrink:0;margin-top:2px; }
+.sp-step-body { font-size:.88rem;color:var(--ink-2);line-height:1.6; }
+.sp-step-body .math { direction:ltr;text-align:left;display:inline-block;color:var(--ink);font-weight:700; }
+.sp-result-box { margin-top:1rem;background:var(--moss-bg);border:1px solid rgba(26,92,58,.2);border-radius:var(--r-lg);padding:.85rem 1rem;display:flex;align-items:center;justify-content:space-between;opacity:0;animation:fadeUp .5s ease .9s forwards; }
+.sp-result-box .label { font-size:.75rem;font-weight:700;color:var(--moss);text-transform:uppercase;letter-spacing:.04em; }
+.sp-result-box .formula { font-size:1.1rem;font-weight:800;color:var(--ink);direction:ltr; }
+
+/* ── Domain chips ── */
+.domains-row { display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem; }
+.domain-chip { display:inline-flex;align-items:center;gap:.4rem;background:var(--white);border:1px solid var(--border);border-radius:var(--r-full);padding:.35rem .85rem;font-size:.78rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:all .15s; }
+.domain-chip:hover { border-color:var(--moss);color:var(--moss);background:var(--moss-bg); }
+.domain-chip.active { border-color:var(--moss);background:var(--moss-bg);color:var(--moss); }
+
+/* ── Features ── */
+.features-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem; }
+.feature-card { background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:1.75rem;transition:all .22s; }
+.feature-card:hover { transform:translateY(-3px);box-shadow:var(--sh-lg); }
+.feat-icon { width:50px;height:50px;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:1rem; }
+.feat-icon.g { background:var(--moss-bg); }
+.feat-icon.b { background:var(--blue-bg); }
+.feat-icon.p { background:var(--purple-bg); }
+.feat-icon.a { background:var(--amber-bg); }
+.feat-title { font-size:1rem;font-weight:800;margin-bottom:.5rem;color:var(--ink); }
+.feat-desc  { font-size:.875rem;color:var(--ink-3);line-height:1.7; }
+
+/* ── Stats band ── */
+.stats-band { background:var(--moss-grad);padding:3.5rem 0;margin:3rem 0;position:relative;overflow:hidden; }
+.stats-band::after { content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.10),transparent 55%);pointer-events:none; }
+.stats-band .stat-n { font-size:2.6rem;font-weight:900;color:#fff;line-height:1; }
+.stats-band .stat-l { font-size:.82rem;color:rgba(255,255,255,.7);margin-top:.25rem; }
+
+/* ── How-it-works ── */
+.how-step { display:flex;gap:1.25rem;align-items:flex-start;padding:1.25rem 0; }
+.how-step:not(:last-child) { border-bottom:1px solid var(--border-2); }
+.how-num { width:42px;height:42px;border-radius:50%;background:var(--moss-bg);color:var(--moss);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0;margin-top:2px; }
+.how-title { font-size:1rem;font-weight:700;margin-bottom:.25rem; }
+.how-desc  { font-size:.875rem;color:var(--ink-3); }
+
+/* ── Pricing ── */
+.pricing-card { background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:2rem;position:relative;overflow:hidden;transition:all .2s; }
+.pricing-card.featured { border-color:var(--moss);border-width:2px; }
+.pricing-card.featured::before { content:'محبوب‌ترین';position:absolute;top:1.25rem;left:1.25rem;background:var(--moss);color:#fff;font-size:.65rem;font-weight:800;padding:3px 12px;border-radius:var(--r-full); }
+.price-num { font-size:2.25rem;font-weight:900;color:var(--ink);line-height:1; }
+.price-period { font-size:.82rem;color:var(--ink-3); }
+.feat-list { list-style:none;padding:0;margin:1.25rem 0;display:flex;flex-direction:column;gap:.6rem; }
+.feat-list li { display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:var(--ink-2); }
+.feat-list li::before { content:"✓";width:18px;height:18px;background:var(--moss-bg);color:var(--moss);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;flex-shrink:0; }
+.feat-list li.off { opacity:.45; }
+.feat-list li.off::before { content:"×";background:var(--paper-2);color:var(--ink-3); }
+
+/* ── CTA section ── */
+.cta-section { background:linear-gradient(135deg,var(--moss) 0%,#0f4329 100%);padding:4rem 0;color:#fff;text-align:center; }
+.cta-section h2 { font-size:2rem;font-weight:900;color:#fff; }
+.cta-section p  { color:rgba(255,255,255,.75);font-size:1.05rem;max-width:480px;margin:0 auto 2rem; }
+
+/* ── Footer ── */
+footer { background:var(--ink);color:rgba(255,255,255,.55);padding:3rem 0 2rem; }
+footer h5 { color:#fff;font-weight:800;margin-bottom:1rem;font-size:.95rem; }
+footer a  { color:rgba(255,255,255,.5);text-decoration:none;font-size:.875rem;display:block;margin-bottom:.5rem;transition:color .15s; }
+footer a:hover { color:#fff; }
+.footer-brand { font-weight:900;font-size:1.2rem;color:#fff;display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem; }
+.footer-sigma { width:34px;height:34px;background:var(--moss);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff; }
+
+/* Page-wide math background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('/images/bg-hero.svg') center / cover no-repeat;
+  opacity: 0.40;
+  z-index: -1;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<div id="navbar-root"></div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+<div class="container">
+<div class="row align-items-center g-5">
+
+  <div class="col-lg-6">
+    <div class="hero-badge">
+      <span>چند هوش مصنوعی · موتور نمادین · Math.js</span>
+    </div>
+    <h1 class="hero-title">
+      حل مسائل ریاضی<br>با <span class="accent">هوش مصنوعی</span><br>گام‌به‌گام
+    </h1>
+    <p class="hero-lead">
+      از مشتق و انتگرال تا جبر خطی و المپیاد — سوال می‌پرسید، AI کامل توضیح می‌دهد.
+    </p>
+
+    <div class="domains-row">
+      <button class="domain-chip active" type="button" aria-pressed="true" onclick="setDomain(this,'derivative')">📐 مشتق</button>
+      <button class="domain-chip" type="button" aria-pressed="false" onclick="setDomain(this,'integral')"><span style="font-size:1.2em;font-weight:800">∫</span> انتگرال</button>
+      <button class="domain-chip" type="button" aria-pressed="false" onclick="setDomain(this,'linear')">🔢 جبر خطی</button>
+      <button class="domain-chip" type="button" aria-pressed="false" onclick="setDomain(this,'equation')">⚡ معادلات</button>
+      <button class="domain-chip" type="button" aria-pressed="false" onclick="setDomain(this,'olympiad')">🏆 المپیاد</button>
+    </div>
+
+    <div class="hero-cta-row" id="heroCtaRow">
+      <a href="/solve.html" class="btn btn-moss btn-lg px-4 fw-bold" style="border-radius:var(--r-lg)">
+        🧮 همین الان امتحان کن
+      </a>
+      <a href="/register.html" class="btn btn-outline-moss btn-lg px-4" id="heroRegisterCta" style="border-radius:var(--r-lg)">
+        ثبت‌نام رایگان
+      </a>
+    </div>
+
+    <div class="hero-social-proof">
+      <div class="avatar-stack">
+        <div class="avatar-item">A</div>
+        <div class="avatar-item" style="background:#e0f2fe;color:#0369a1">م</div>
+        <div class="avatar-item" style="background:#fef3c7;color:#92400e">ن</div>
+        <div class="avatar-item" style="background:#fce7f3;color:#9d174d">س</div>
+        <div class="avatar-item" style="font-size:.55rem">+۲K</div>
+      </div>
+      <span>بیش از ۲٬۰۰۰ دانش‌آموز و دانشجو استفاده می‌کنند</span>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="solve-panel">
+      <div class="sp-topbar">
+        <span class="sp-dot" style="background:#ff5f57"></span>
+        <span class="sp-dot" style="background:#febc2e"></span>
+        <span class="sp-dot" style="background:#28c840"></span>
+        <div class="sp-url">riazi-yar.ir/solve</div>
+      </div>
+      <div class="sp-body">
+        <div class="sp-question-label">سوال ریاضی</div>
+        <div class="sp-input-row" id="spInputRow">
+          <i class="bi bi-calculator" style="color:var(--moss);font-size:1.1rem"></i>
+          <span class="sp-input-text" id="spInputText">مشتق x³ + 2x² − 5x + 1 را حساب کن</span>
+        </div>
+        <div class="sp-steps" id="spSteps">
+          <div class="sp-step" style="animation-delay:.05s">
+            <div class="sp-step-num">۱</div>
+            <div class="sp-step-body">شناسایی نوع تابع: <strong>چندجمله‌ای درجه ۳</strong> — قانون توان اعمال می‌شود</div>
+          </div>
+          <div class="sp-step" style="animation-delay:.28s">
+            <div class="sp-step-num">۲</div>
+            <div class="sp-step-body">اعمال قانون توان روی هر جمله: <span class="math">d/dx[xⁿ] = n·xⁿ⁻¹</span></div>
+          </div>
+          <div class="sp-step" style="animation-delay:.52s">
+            <div class="sp-step-num">۳</div>
+            <div class="sp-step-body">جمع‌آوری جملات: <span class="math">3x² + 4x − 5</span></div>
+          </div>
+          <div class="sp-step" style="animation-delay:.76s">
+            <div class="sp-step-num">۴</div>
+            <div class="sp-step-body">تأیید عددی در <span class="math">x=1</span>: مقدار = <strong style="color:var(--moss)">2 ✓</strong></div>
+          </div>
+        </div>
+        <div class="sp-result-box" id="spResult">
+          <span class="label">✅ جواب نهایی</span>
+          <span class="formula" id="spFormula" aria-live="polite">f′(x) = 3x² + 4x − 5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!-- ─── STATS ─── -->
+<div class="stats-band">
+<div class="container">
+<div class="row g-4 text-center">
+  <div class="col-6 col-md-3">
+    <div class="stat-n">۸</div>
+    <div class="stat-l">الگوریتم حل مسئله</div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-n">۵۴</div>
+    <div class="stat-l">موضوع ریاضی</div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-n">۹</div>
+    <div class="stat-l">سطح از پایه تا پژوهشی</div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-n">۲۰۰</div>
+    <div class="stat-l">سوال روزانه برای کاربران Pro</div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ─── FEATURES ─── -->
+<section class="py-5" data-reveal>
+<div class="container">
+  <div class="text-center mb-5">
+    <div class="section-label mb-3">چرا ریاضی‌یار؟</div>
+    <h2 style="font-size:1.9rem;font-weight:900">ابزارهایی که واقعاً کمک می‌کنند</h2>
+    <p class="text-muted mt-2" style="max-width:500px;margin:auto">ترکیب موتور نمادین دقیق با هوش مصنوعی Mistral — نه فقط جواب، بلکه یادگیری</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feat-icon g">🔢</div>
+      <div class="feat-title">موتور نمادین دقیق</div>
+      <div class="feat-desc">مشتق، انتگرال، مقادیر ویژه و دترمینان با Math.js — جواب دقیق، نه تقریبی</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon b">🤖</div>
+      <div class="feat-title">چند هوش مصنوعیِ موازی</div>
+      <div class="feat-desc">برای مسائل پیچیده، چند مدلِ هوش مصنوعی هم‌زمان حل می‌کنند و بهترین جواب انتخاب می‌شود</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon p">🎓</div>
+      <div class="feat-title">خودآموزی روزانه</div>
+      <div class="feat-desc">AI هر روز یک ساعت درس می‌خواند — ماه به ماه دانش‌اش افزایش می‌یابد</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon a">👥</div>
+      <div class="feat-title">دانش مشترک کاربران</div>
+      <div class="feat-desc">هر کاربر می‌تواند به AI نکته ریاضی یاد بدهد — دانش با همه به اشتراک گذاشته می‌شود</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon g">📄</div>
+      <div class="feat-title">خروجی PDF</div>
+      <div class="feat-desc">دانلود راه‌حل کامل با فرمول‌های LaTeX زیبا برای اشتراک پایه و بالاتر</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon b">⚡</div>
+      <div class="feat-title">پاسخ سریع</div>
+      <div class="feat-desc">سوالات تکراری از حافظه پاسخ می‌گیرند — کمتر از یک ثانیه</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section class="py-5" style="background:var(--paper-2)" data-reveal>
+<div class="container">
+<div class="row align-items-center g-5">
+  <div class="col-lg-5">
+    <div class="section-label mb-3">چطور کار می‌کند؟</div>
+    <h2 style="font-size:1.85rem;font-weight:900;margin-bottom:.75rem">سه قدم تا جواب کامل</h2>
+    <p style="color:var(--ink-3)">ساده، سریع، و با توضیح کامل — مثل یک معلم خصوصی</p>
+
+    <div class="mt-4">
+      <div class="how-step">
+        <div class="how-num">۱</div>
+        <div>
+          <div class="how-title">سوال بپرسید</div>
+          <div class="how-desc">به فارسی یا انگلیسی — از مشتق ساده تا معادله دیفرانسیل پیچیده</div>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">۲</div>
+        <div>
+          <div class="how-title">AI الگوریتم مناسب را انتخاب می‌کند</div>
+          <div class="how-desc">موتور نمادین برای سوالات استاندارد، Mistral AI برای موارد پیچیده</div>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">۳</div>
+        <div>
+          <div class="how-title">جواب گام‌به‌گام دریافت کنید</div>
+          <div class="how-desc">با توضیح هر مرحله، فرمول‌های LaTeX، و امکان دانلود PDF</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <a href="/solve.html" class="btn btn-moss px-4 fw-bold" style="border-radius:var(--r-lg)">
+        شروع کن — رایگان است <i class="bi bi-arrow-left ms-2"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card p-4" style="border-radius:var(--r-xl)">
+      <div class="section-label mb-3">نمونه موضوعات</div>
+      <div class="row g-2">
+        <div class="col-6">
+          <div class="p-3 rounded-3" style="background:var(--paper);cursor:pointer" onclick="location.href='/solve.html'">
+            <div style="font-weight:800;font-size:.95rem;margin-bottom:.25rem">📐 حساب دیفرانسیل</div>
+            <div style="font-size:.78rem;color:var(--ink-3)">مشتق، انتگرال، حد، سری تیلور</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="p-3 rounded-3" style="background:var(--paper);cursor:pointer" onclick="location.href='/solve.html'">
+            <div style="font-weight:800;font-size:.95rem;margin-bottom:.25rem">🔣 جبر خطی</div>
+            <div style="font-size:.78rem;color:var(--ink-3)">ماتریس، eigenvalue، فضاهای برداری</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="p-3 rounded-3" style="background:var(--paper);cursor:pointer" onclick="location.href='/solve.html'">
+            <div style="font-weight:800;font-size:.95rem;margin-bottom:.25rem">🏆 المپیاد</div>
+            <div style="font-size:.78rem;color:var(--ink-3)">نظریه اعداد، ترکیبیات، هندسه</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="p-3 rounded-3" style="background:var(--paper);cursor:pointer" onclick="location.href='/solve.html'">
+            <div style="font-weight:800;font-size:.95rem;margin-bottom:.25rem">📊 آمار</div>
+            <div style="font-size:.78rem;color:var(--ink-3)">احتمال، توزیع‌ها، آزمون فرض</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="p-3 rounded-3" style="background:var(--paper);cursor:pointer" onclick="location.href='/solve.html'">
+            <div style="font-weight:800;font-size:.95rem;margin-bottom:.25rem">🔄 معادلات دیفرانسیل</div>
+            <div style="font-size:.78rem;color:var(--ink-3)">ODE، PDE، معادله مشخصه</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="p-3 rounded-3" style="background:var(--paper);cursor:pointer" onclick="location.href='/solve.html'">
+            <div style="font-weight:800;font-size:.95rem;margin-bottom:.25rem">🔢 نظریه اعداد</div>
+            <div style="font-size:.78rem;color:var(--ink-3)">اعداد اول، همنهشتی، باقیمانده</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- ─── PRICING ─── -->
+<section class="py-5" data-reveal>
+<div class="container">
+  <div class="text-center mb-5">
+    <div class="section-label mb-3">اشتراک‌ها</div>
+    <h2 style="font-size:1.9rem;font-weight:900">با رایگان شروع کن</h2>
+    <p class="text-muted mt-2">هر وقت خواستی ارتقا بده</p>
+  </div>
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-4">
+      <div class="pricing-card" data-catalog-plan="free">
+        <h5 class="fw-800 mb-1">رایگان</h5>
+        <p class="text-muted small mb-3">برای شروع و آشنایی</p>
+        <div class="price-num mb-1">رایگان</div>
+        <ul class="feat-list mt-3">
+          <li data-plan-limit>۵ سوال در روز</li>
+          <li>پاسخ گام‌به‌گام</li>
+          <li>تاریخچه سوالات</li>
+          <li class="off"><span data-plan-pdf>دانلود PDF</span></li>
+          <li class="off">سوال نامحدود</li>
+        </ul>
+        <a href="/register.html" class="btn btn-outline-moss w-100 fw-bold" style="border-radius:var(--r-lg)">شروع رایگان</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="pricing-card featured" data-catalog-plan="basic">
+        <h5 class="fw-800 mb-1">پایه</h5>
+        <p class="text-muted small mb-3">برای دانشجو و دانش‌آموز</p>
+        <div class="d-flex align-items-end gap-1 mb-1">
+          <div class="price-num" data-plan-price>۲۵۰،۰۰۰</div>
+          <div class="price-period" data-plan-period>تومان/ماه</div>
+        </div>
+        <ul class="feat-list mt-3">
+          <li data-plan-limit>۵۰ سوال در روز</li>
+          <li>پاسخ گام‌به‌گام</li>
+          <li>تاریخچه نامحدود</li>
+          <li><span data-plan-pdf>دانلود PDF</span></li>
+          <li class="off">سوال نامحدود</li>
+        </ul>
+        <a href="/payment.html#plan-basic" class="btn btn-moss w-100 fw-bold" style="border-radius:var(--r-lg)">
+          💳 خرید اشتراک پایه
+        </a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="pricing-card" data-catalog-plan="pro">
+        <h5 class="fw-800 mb-1">حرفه‌ای</h5>
+        <p class="text-muted small mb-3">برای کاربران جدی</p>
+        <div class="d-flex align-items-end gap-1 mb-1">
+          <div class="price-num" data-plan-price>۷۰۰،۰۰۰</div>
+          <div class="price-period" data-plan-period>تومان/ماه</div>
+        </div>
+        <ul class="feat-list mt-3">
+          <li data-plan-limit>۲۰۰ سوال در روز</li>
+          <li>پاسخ پیشرفته با تأیید</li>
+          <li>تاریخچه نامحدود</li>
+          <li><span data-plan-pdf>دانلود PDF</span></li>
+          <li>پشتیبانی اولویت‌دار</li>
+        </ul>
+        <a href="/payment.html#plan-pro" class="btn btn-moss w-100 fw-bold" style="border-radius:var(--r-lg)">
+          💳 خرید اشتراک حرفه‌ای
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section">
+<div class="container">
+  <div style="font-size:2.5rem;margin-bottom:1rem">∑</div>
+  <h2 id="ctaHeading">آماده‌ای شروع کنی؟</h2>
+  <p id="ctaSub">رایگان ثبت‌نام کن، همین الان اولین مسئله را حل کن</p>
+  <div class="d-flex gap-3 justify-content-center flex-wrap">
+    <a href="/register.html" class="btn btn-light btn-lg fw-bold px-5" id="ctaRegisterBtn" style="border-radius:var(--r-lg);color:var(--moss)">
+      ✨ ثبت‌نام رایگان
+    </a>
+    <a href="/solve.html" class="btn btn-outline-light btn-lg px-4" style="border-radius:var(--r-lg)">
+      بدون ثبت‌نام امتحان کن
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+<div class="container">
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="footer-brand"><div class="footer-sigma">∑</div> ریاضی‌یار</div>
+      <p style="font-size:.875rem;max-width:260px">معلم هوشمند ریاضی — از دبیرستان تا سطح پژوهشی، با هوش مصنوعی پیشرفته</p>
+    </div>
+    <div class="col-6 col-md-2">
+      <h5>محصول</h5>
+      <a href="/solve.html">حل مسئله</a>
+      <a href="/payment.html">اشتراک‌ها</a>
+      <a href="/help.html">راهنما</a>
+    </div>
+    <div class="col-6 col-md-2">
+      <h5>حساب</h5>
+      <a href="/login.html">ورود</a>
+      <a href="/register.html">ثبت‌نام</a>
+      <a href="/profile.html">پروفایل</a>
+      <a href="/dashboard.html">داشبورد</a>
+    </div>
+    <div class="col-6 col-md-2">
+      <h5>قابلیت‌ها</h5>
+      <a href="/solve.html">مشتق و انتگرال</a>
+      <a href="/solve.html">جبر خطی</a>
+      <a href="/solve.html">معادلات دیفرانسیل</a>
+      <a href="/solve.html">المپیاد</a>
+    </div>
+  </div>
+  <div class="border-top border-secondary pt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span style="font-size:.82rem">© ۱۴۰۵ ریاضی‌یار. ساخته‌شده با ❤️ و هوش مصنوعی</span>
+    <span style="font-size:.82rem">Powered by Math.js + Bootstrap 5.3</span>
+  </div>
+</div>
+</footer>
+
+<!-- ─── Toast ─── -->
+<div class="toast-container">
+  <div id="mainToast" class="toast text-bg-dark" data-bs-delay="2500">
+    <div class="toast-body text-center fw-semibold" id="toastMsg"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/navbar.js"></script>
+<script>
+// ── Demo panel animation data ──
+const DEMOS = {
+  derivative: {
+    input: 'مشتق x³ + 2x² − 5x + 1 را حساب کن',
+    steps: [
+      {n:'۱', text:'شناسایی نوع تابع: <strong>چندجمله‌ای درجه ۳</strong> — قانون توان اعمال می‌شود'},
+      {n:'۲', text:'اعمال قانون توان روی هر جمله: <span class="math">d/dx[xⁿ] = n·xⁿ⁻¹</span>'},
+      {n:'۳', text:'جمع‌آوری جملات: <span class="math">3x² + 4x − 5</span>'},
+      {n:'۴', text:'تأیید عددی در <span class="math">x=1</span>: مقدار = <strong style="color:var(--moss)">2 ✓</strong>'},
+    ],
+    result: "f′(x) = 3x² + 4x − 5"
+  },
+  integral: {
+    input: 'انتگرال ∫ x²·sin(x) dx را محاسبه کن',
+    steps: [
+      {n:'۱', text:'تشخیص روش: <strong>انتگرال‌گیری جزء‌به‌جزء</strong> — u=x², dv=sin(x)dx'},
+      {n:'۲', text:'مشتق‌گیری و انتگرال: <span class="math">du=2x dx, v=−cos(x)</span>'},
+      {n:'۳', text:'اعمال فرمول: <span class="math">−x²cos(x) + 2∫x·cos(x)dx</span>'},
+      {n:'۴', text:'انتگرال باقیمانده را مجدداً جزء‌به‌جزء حل کن'},
+    ],
+    result: "−x²cos(x) + 2x·sin(x) + 2cos(x) + C"
+  },
+  linear: {
+    input: 'مقادیر ویژه ماتریس [[4,1],[2,3]] را بیاب',
+    steps: [
+      {n:'۱', text:'تشکیل ماتریس <span class="math">A − λI</span> برای یافتن eigenvalues'},
+      {n:'۲', text:'حل <span class="math">det(A − λI) = 0</span>: چندجمله‌ای مشخصه'},
+      {n:'۳', text:'حل <span class="math">λ² − 7λ + 10 = 0</span>'},
+      {n:'۴', text:'ریشه‌ها: <strong style="color:var(--moss)">λ₁=2, λ₂=5 ✓</strong>'},
+    ],
+    result: "λ₁ = 2, λ₂ = 5"
+  },
+  equation: {
+    input: 'حل معادله x² − 7x + 12 = 0',
+    steps: [
+      {n:'۱', text:'شناسایی ضرایب: <span class="math">a=1, b=−7, c=12</span>'},
+      {n:'۲', text:'محاسبه Δ: <span class="math">Δ = 49 − 48 = 1</span>'},
+      {n:'۳', text:'فرمول کلی: <span class="math">x = (7 ± 1) / 2</span>'},
+      {n:'۴', text:'تأیید: <strong style="color:var(--moss)">3²−21+12=0 و 4²−28+12=0 ✓</strong>'},
+    ],
+    result: "x₁ = 3,  x₂ = 4"
+  },
+  olympiad: {
+    input: 'اثبات کن برای همه n∈ℕ: n³+2n بر ۳ بخش‌پذیر است',
+    steps: [
+      {n:'۱', text:'روش: <strong>استقرای ریاضی</strong> — پایه و گام استقرا'},
+      {n:'۲', text:'پایه: n=1 → 1+2=3 ✓ بر ۳ بخش‌پذیر است'},
+      {n:'۳', text:'فرض: n=k صادق است، یعنی <span class="math">3 | k³+2k</span>'},
+      {n:'۴', text:'گام: <span class="math">(k+1)³+2(k+1)=(k³+2k)+3(k²+k+1)</span> — ثابت شد ✓'},
+    ],
+    result: "اثبات شد با استقرای ریاضی ✓"
+  },
+};
+
+let currentDemo = 'derivative';
+
+
+function setDomain(btn, domain) {
+  if (currentDemo === domain) return;
+  document.querySelectorAll('.domain-chip').forEach(chip => {
+    const selected = chip === btn;
+    chip.classList.toggle('active', selected);
+    chip.setAttribute('aria-pressed', String(selected));
+  });
+  currentDemo = domain;
+  playDemo(domain);
+}
+
+function playDemo(domain) {
+  const d = DEMOS[domain];
+  if (!d) return;
+
+  // Update input
+  document.getElementById('spInputText').textContent = d.input;
+
+  // Rebuild steps
+  const stepsEl = document.getElementById('spSteps');
+  stepsEl.innerHTML = '';
+  const resultEl = document.getElementById('spResult');
+  resultEl.style.animation = 'none';
+
+  d.steps.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'sp-step';
+    div.style.animationDelay = (i * 0.24) + 's';
+    div.innerHTML = `<div class="sp-step-num">${s.n}</div><div class="sp-step-body">${s.text}</div>`;
+    stepsEl.appendChild(div);
+  });
+
+  document.getElementById('spFormula').textContent = d.result;
+  void resultEl.offsetWidth;
+  resultEl.style.animation = '';
+  resultEl.style.animationDelay = (d.steps.length * 240 + 300) + 'ms';
+}
+
+// Toast
+function toast(msg, bg='dark') {
+  const t = document.getElementById('mainToast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.className = `toast text-bg-${bg}`;
+  bootstrap.Toast.getOrCreateInstance(t).show();
+}
+
+// If user is already logged in, redirect dashboard
+const tk = localStorage.getItem('tk');
+if (tk) {
+  fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + tk } })
+    .then(r => r.json())
+    .then(d => {
+      if (d.ok) {
+        // Show personalized greeting
+        const name = d.user?.name?.split(' ')[0] || '';
+        if (name) {
+          document.querySelector('.hero-badge').textContent = `👋 خوش برگشتی، ${name}!`;
+        }
+        // پیدا شد ۲۰۲۶-۰۹-۰۶: قبلاً فقط متنِ hero-badge شخصی‌سازی می‌شد، ولی
+        // دکمه‌ی «ثبت‌نام رایگان» دستِ‌نخورده می‌موند — یعنی کاربرِ لاگین‌شده
+        // همچنان یک CTAِ ثبت‌نام برایِ حسابی که از قبل داره می‌دید
+        const registerCta = document.getElementById('heroRegisterCta');
+        if (registerCta) {
+          registerCta.href = '/profile.html';
+          registerCta.textContent = 'پروفایلِ من';
+        }
+        const ctaHeading = document.getElementById('ctaHeading');
+        const ctaSub = document.getElementById('ctaSub');
+        const ctaRegisterBtn = document.getElementById('ctaRegisterBtn');
+        if (ctaHeading) ctaHeading.textContent = 'آماده‌ای یک مسئله‌ی دیگه حل کنی؟';
+        if (ctaSub) ctaSub.textContent = 'برو سراغِ حل مسئله یا اسکریپت‌هایِ خودت رو مدیریت کن';
+        if (ctaRegisterBtn) { ctaRegisterBtn.href = '/profile.html'; ctaRegisterBtn.textContent = '👤 پروفایلِ من'; }
+      }
+    }).catch(() => {});
+}
+
+</script>
+<script>window.MATH_BG_CONFIG = {
+  syms: ['∫','∑','π','∇','∂','λ','∞','Σ','Δ','√','ℝ','ℂ','∀','∃','φ','θ','⊗','≡'],
+  density: 42,
+  speed: 0.7,
+  opacity: 0.32,
+  colorLight: "#1a5c3a",
+  colorDark: "#52b788",
+  waves: true, grid: true,
+};</script>
+<script src="/math-bg.js" defer></script>
+<script src="/reveal.js" defer></script>
+<script src="/plan-catalog.js"></script>
+</body>
+</html>

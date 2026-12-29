@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحلیل سوالات — ریاضی‌یار</title>
+  
+  <!-- CSP -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bs-body-bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .analytics-page {
+      flex: 1;
+      padding: 2rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .analytics-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .analytics-header h1 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .period-tabs {
+      display: flex;
+      background: var(--bs-tertiary-bg);
+      border-radius: 0.75rem;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .period-btn {
+      padding: 0.4rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: calc(0.75rem - 3px);
+      border: none;
+      background: none;
+      color: var(--bs-secondary-color);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    .period-btn.active {
+      background: var(--bs-body-bg);
+      color: var(--bs-body-color);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .period-btn:hover:not(.active) {
+      background: var(--bs-body-bg);
+      color: var(--bs-body-color);
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi {
+      background: var(--bs-body-bg);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 1.6rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--bs-body-color);
+    }
+
+    .kpi-lbl {
+      font-size: 0.7rem;
+      color: var(--bs-secondary-color);
+      margin-top: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--bs-success);
+      margin-top: 0.25rem;
+      font-weight: 600;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-card {
+      background: var(--bs-body-bg);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 1rem;
+      padding: 1.5rem;
+    }
+
+    .chart-card-full {
+      grid-column: 1 / -1;
+    }
+
+    .chart-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Bar Chart */
+    .bar-chart-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 100px;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 32px;
+      background: var(--bs-success);
+      border-radius: 3px 3px 0 0;
+      min-height: 3px;
+      transition: height 0.5s ease;
+      cursor: pointer;
+    }
+
+    .bar:hover {
+      opacity: 0.8;
+    }
+
+    .bar-lbl {
+      font-size: 0.55rem;
+      color: var(--bs-secondary-color);
+      text-align: center;
+      white-space: nowrap;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Donut */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    .analysis-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .analysis-table th {
+      padding: 0.6rem 0.75rem;
+      text-align: right;
+      font-size: 0.7rem;
+      color: var(--bs-secondary-color);
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--bs-border-color);
+      background: var(--bs-tertiary-bg);
+    }
+
+    .analysis-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    .analysis-table tr:hover td {
+      background: var(--bs-tertiary-bg);
+    }
+
+    /* Badges */
+    .diff-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 50rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .diff-beginner {
+      background: var(--bs-success-bg-subtle);
+      color: var(--bs-success);
+    }
+
+    .diff-intermediate {
+      background: var(--bs-warning-bg-subtle);
+      color: var(--bs-warning);
+    }
+
+    .diff-advanced {
+      background: var(--bs-danger-bg-subtle);
+      color: var(--bs-danger);
+    }
+
+    /* Confidence Bar */
+    .conf-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .conf-track {
+      flex: 1;
+      height: 5px;
+      background: var(--bs-border-color);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .conf-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--bs-success);
+    }
+
+    .conf-fill.low {
+      background: var(--bs-danger);
+    }
+
+    .conf-fill.mid {
+      background: var(--bs-warning);
+    }
+
+    /* Loading State */
+    .loading-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      gap: 1rem;
+      color: var(--bs-secondary-color);
+    }
+
+    .spinner-lg {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 3px solid var(--bs-border-color);
+      border-top-color: var(--bs-success);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Learning Grid */
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .topic-card {
+      background: var(--bs-body-bg);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+
+    .topic-count {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--bs-success);
+    }
+
+    .topic-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Toast */
+    .toast-custom {
+      background: var(--bs-dark);
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.75rem;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      transition: all 0.3s ease;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .toast-custom.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast-custom.success {
+      background: var(--bs-success);
+    }
+
+    .toast-custom.error {
+      background: var(--bs-danger);
+    }
+
+    .toast-custom.info {
+      background: var(--bs-dark);
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+      .analytics-page {
+        padding: 1rem;
+      }
+
+      .analytics-header h1 {
+        font-size: 1.3rem;
+      }
+
+      .kpi-val {
+        font-size: 1.3rem;
+      }
+
+      .chart-card {
+        padding: 1rem;
+      }
+
+      .donut-wrap {
+        justify-content: center;
+      }
+    }
+
+
+/* ══ Math World Background ══ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('/images/bg-dashboard.svg') center / cover no-repeat;
+  opacity: 0.35;
+  z-index: -1;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar-root" data-page="analytics"></div>
+
+  <!-- Analytics Page -->
+  <div class="analytics-page">
+    <div class="analytics-header">
+      <div>
+        <h1>📊 تحلیل سوالات</h1>
+        <p class="text-secondary small">آمار کامل دامین، سختی، روش حل و یادگیری</p>
+      </div>
+      <div class="period-tabs">
+        <button class="period-btn" onclick="loadAll(7, this)">۷ روز</button>
+        <button class="period-btn active" onclick="loadAll(30, this)">۳۰ روز</button>
+        <button class="period-btn" onclick="loadAll(90, this)">۹۰ روز</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent">
+      <div class="loading-state">
+        <div class="spinner-lg"></div>
+        <p>در حال بارگذاری...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container">
+    <div class="toast-custom" id="toast"></div>
+  </div>
+
+  <script src="/navbar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    (function() {
+      'use strict';
+
+      let toastTimer = null;
+
+      // ── Toast ──
+      function toast(msg, type) {
+        type = type || 'info';
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = `toast-custom show ${type}`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 2500);
+      }
+
+      // ── API Request ──
+      async function api(url) {
+        const token = localStorage.getItem('tk');
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) {
+          headers['Authorization'] = 'Bearer ' + token;
+        }
+
+        try {
+          const response = await fetch(url, { headers });
+          if (response.status === 401) {
+            localStorage.removeItem('tk');
+            window.location.href = '/login.html?next=/analytics.html';
+            return null;
+          }
+          if (response.status === 403) {
+            return { ok: false, forbidden: true };
+          }
+          return await response.json();
+        } catch (error) {
+          return { ok: false, error: error.message };
+        }
+      }
+
+      // ── Number Formatting ──
+      function n(v, d) {
+        d = d || 0;
+        if (v == null) return '—';
+        const num = parseFloat(v);
+        if (isNaN(num)) return '—';
+        return num.toFixed(d).replace(/\d/g, x => '۰۱۲۳۴۵۶۷۸۹'[x]);
+      }
+
+      // ── Percentage ──
+      function pct(a, b) {
+        return b > 0 ? Math.round(a / b * 100) : 0;
+      }
+
+      // ── Helpers ──
+      const diffLabel = (d) => {
+        const map = { beginner: 'مقدماتی', intermediate: 'متوسط', advanced: 'پیشرفته' };
+        return map[d] || d || '؟';
+      };
+
+      const domainEmoji = (d) => {
+        const map = {
+          pure: '🔬',
+          applied: '⚙️',
+          general: '📐',
+          school: '🏫',
+          olympiad: '🏆',
+          financial: '💹'
+        };
+        return map[d] || '📊';
+      };
+
+      const confClass = (c) => {
+        const v = parseFloat(c) || 0;
+        return v < 0.5 ? ' low' : v < 0.75 ? ' mid' : '';
+      };
+
+      // ── Render Functions ──
+      function renderTrend(data) {
+        if (!data || !data.length) return '<p class="text-secondary small">داده‌ای نیست</p>';
+        const mx = Math.max(...data.map(d => d.total || 0), 1);
+        return `<div class="bar-chart-wrap">${data.map(d => `
+          <div class="bar-col">
+            <div class="bar" style="height:${Math.max(3, Math.round((d.total || 0) / mx * 90))}px;opacity:${d.isToday ? 1 : .7}" title="${d.label}: ${d.total}"></div>
+            <div class="bar-lbl">${d.day || ''}</div>
+          </div>
+        `).join('')}</div>`;
+      }
+
+      function renderDomains(data) {
+        if (!data || !data.length) return '<p class="text-secondary small">داده‌ای نیست</p>';
+        const total = data.reduce((s, d) => s + (d.total || 0), 0);
+        const COLORS = ['#1a5c3a', '#3b82f6', '#f59e0b', '#8b5cf6', '#ef4444', '#06b6d4'];
+        const SIZE = 100, CX = 50, CY = 50, R = 38;
+        let cum = -Math.PI / 2;
+        const segs = data.map((d, i) => {
+          const p = d.total / total;
+          const a = p * 2 * Math.PI;
+          const x1 = CX + R * Math.cos(cum), y1 = CY + R * Math.sin(cum);
+          cum += a;
+          const x2 = CX + R * Math.cos(cum), y2 = CY + R * Math.sin(cum);
+          const lg = a > Math.PI ? 1 : 0;
+          const path = p > 0.98 ? 
+            `M${CX} ${CY-R} A${R} ${R} 0 1 1 ${CX-.01} ${CY-R}Z` :
+            `M${x1} ${y1} A${R} ${R} 0 ${lg} 1 ${x2} ${y2} L${CX} ${CY}Z`;
+          return { ...d, path, color: COLORS[i % COLORS.length], pct: Math.round(p * 100) };
+        });
+
+        return `<div class="donut-wrap">
+          <svg viewBox="0 0 ${SIZE} ${SIZE}" width="110" height="110">
+            <circle cx="${CX}" cy="${CY}" r="22" fill="var(--bs-tertiary-bg)"/>
+            ${segs.map(s => `<path d="${s.path}" fill="${s.color}" stroke="var(--bs-body-bg)" stroke-width="1.5"/>`).join('')}
+            <text x="${CX}" y="${CY}" text-anchor="middle" dominant-baseline="middle" font-size="9" font-weight="bold" fill="var(--bs-body-color)">${total}</text>
+          </svg>
+          <div class="donut-legend">
+            ${segs.map(s => `
+              <div class="legend-item">
+                <div class="legend-dot" style="background:${s.color}"></div>
+                <span>${domainEmoji(s.domain)} ${s.domain || '؟'}: <strong>${s.pct}٪</strong></span>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+      }
+
+      function renderDifficulty(data) {
+        if (!data || !data.length) return '<p class="text-secondary small">داده‌ای نیست</p>';
+        const total = data.reduce((s, d) => s + (d.total || 0), 0);
+        return `<div style="display:flex;flex-direction:column;gap:.75rem">${data.map(d => {
+          const p = pct(d.total, total);
+          return `<div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span class="diff-badge diff-${d.difficulty || 'intermediate'}">${diffLabel(d.difficulty)}</span>
+              <span class="small">${n(d.total)} (${p}٪)</span>
+            </div>
+            <div class="conf-track" style="height:8px">
+              <div class="conf-fill${confClass(d.avgConf)}" style="width:${p}%"></div>
+            </div>
+          </div>`;
+        }).join('')}</div>`;
+      }
+
+      function renderSources(data) {
+        if (!data || !data.length) return '<p class="text-secondary small">داده‌ای نیست</p>';
+        const total = data.reduce((s, d) => s + (d.total || 0), 0);
+        const icons = { ai: '🤖', symbolic: '🔢', cache: '⚡', knowledge_base: '📚', error: '❌' };
+        return `<table class="analysis-table">
+          <tr><th>روش</th><th>تعداد</th><th>دقت</th></tr>
+          ${data.map(d => `
+            <tr>
+              <td>${icons[d.source] || '•'} ${d.source || '؟'}</td>
+              <td>${n(d.total)} (${pct(d.total, total)}٪)</td>
+              <td>
+                <div class="conf-bar">
+                  <div class="conf-track">
+                    <div class="conf-fill" style="width:${Math.round((d.avgConf || 0) * 100)}%"></div>
+                  </div>
+                  ${Math.round((d.avgConf || 0) * 100)}٪
+                </div>
+              </td>
+            </tr>
+          `).join('')}
+        </table>`;
+      }
+
+      function renderTopics(data) {
+        if (!data || !data.length) return '<p class="text-secondary small">داده‌ای نیست</p>';
+        return `<table class="analysis-table">
+          <tr><th>موضوع</th><th>تعداد</th><th>کاربران</th></tr>
+          ${data.slice(0, 10).map(d => `
+            <tr>
+              <td><strong>${d.type || '؟'}</strong></td>
+              <td>${n(d.total)}</td>
+              <td>${n(d.uniqueUsers)}</td>
+            </tr>
+          `).join('')}
+        </table>`;
+      }
+
+      function renderHardest(data) {
+        if (!data || !data.length) return '<p class="text-secondary small">داده‌ای نیست</p>';
+        return `<div style="display:flex;flex-direction:column;gap:.75rem">${data.map(q => `
+          <div style="padding:.75rem 1rem;border-right:3px solid var(--bs-danger-bg-subtle);background:var(--bs-tertiary-bg);border-radius:0 0.75rem 0.75rem 0">
+            <div style="display:flex;justify-content:space-between;gap:.5rem">
+              <p class="small" style="flex:1">${(q.rawQuery || '—').substring(0, 80)}</p>
+              <span class="diff-badge diff-${q.difficulty || 'advanced'}">${diffLabel(q.difficulty)}</span>
+            </div>
+            <p class="text-secondary small" style="margin-top:4px">${domainEmoji(q.mathDomain)} ${q.mathDomain || ''} | ${n((q.processingTimeMs || 0) / 1000, 1)}s</p>
+          </div>
+        `).join('')}</div>`;
+      }
+
+      // ── Load Data ──
+      async function loadAll(days, btn) {
+        document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+
+        const container = document.getElementById('mainContent');
+        container.innerHTML = `
+          <div class="loading-state">
+            <div class="spinner-lg"></div>
+            <p>در حال بارگذاری...</p>
+          </div>
+        `;
+
+        const me = await api('/api/auth/me');
+        if (!me || !me.ok) {
+          window.location.href = '/login.html?next=/analytics.html';
+          return;
+        }
+
+        if (me.user?.isAdmin) {
+          await loadAdminAnalytics(days);
+        } else {
+          await loadUserAnalytics();
+        }
+      }
+
+      async function loadAdminAnalytics(days) {
+        const data = await api(`/api/admin/analytics?days=${days}`);
+        if (!data || !data.ok) {
+          document.getElementById('mainContent').innerHTML = `
+            <div class="loading-state">
+              <p style="color:var(--bs-danger)">خطا: ${data?.error || 'نامشخص'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        const report = data.report || {};
+        const s = report.summary || {};
+
+        document.getElementById('mainContent').innerHTML = `
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="kpi-val">${n(s.total)}</div>
+              <div class="kpi-lbl">کل سوالات</div>
+              <div class="kpi-sub">${n(s.users)} کاربر</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-val">${Math.round((s.avgConf || 0) * 100)}٪</div>
+              <div class="kpi-lbl">دقت متوسط</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-val">${n((s.avgMs || 0) / 1000, 1)}s</div>
+              <div class="kpi-lbl">زمان پاسخ</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-val">${n(s.totalTokens)}</div>
+              <div class="kpi-lbl">کل توکن</div>
+              <div class="kpi-sub">$${((s.totalTokens || 0) * 0.000006).toFixed(3)}</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-val">${pct(s.verified, s.total)}٪</div>
+              <div class="kpi-lbl">تأیید شده</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-val">${n(s.pdfs)}</div>
+              <div class="kpi-lbl">PDF صادر</div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-card chart-card-full">
+              <div class="chart-title">📈 روند روزانه</div>
+              ${renderTrend(report.dailyTrend || [])}
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">🌐 دامین ریاضی</div>
+              ${renderDomains(report.byDomain || [])}
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">🎯 سطح سختی</div>
+              ${renderDifficulty(report.byDifficulty || [])}
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">⚙️ روش حل</div>
+              ${renderSources(report.solverStats || [])}
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">📚 موضوعات پرتکرار</div>
+              ${renderTopics(report.topTopics || [])}
+            </div>
+          </div>
+
+          <div class="chart-card" style="margin-bottom:1.5rem">
+            <div class="chart-title">🔥 پیچیده‌ترین سوالات</div>
+            ${renderHardest(report.hardestQueries || [])}
+          </div>
+        `;
+      }
+
+      async function loadUserAnalytics() {
+        const data = await api('/api/user/analytics');
+        if (!data || !data.ok) {
+          document.getElementById('mainContent').innerHTML = `
+            <div style="text-align:center;padding:3rem;color:var(--bs-secondary-color)">
+              <p>هنوز سوالی نپرسیدی!</p>
+              <a href="/solve.html" class="btn btn-success mt-3">حل مسئله ↗</a>
+            </div>
+          `;
+          return;
+        }
+
+        const d = data.data || {};
+        const topics = d.topics || [];
+        const totalQ = topics.reduce((s, t) => s + t.cnt, 0);
+
+        document.getElementById('mainContent').innerHTML = `
+          <div class="chart-card">
+            <div class="chart-title">📚 موضوعاتی که یاد گرفتی</div>
+            <p class="text-secondary small mb-2">کل: ${totalQ} سوال | توکن: ${(d.totalTokens || 0).toLocaleString()}</p>
+            ${topics.length ? `
+              <div class="learning-grid">
+                ${topics.map(t => `
+                  <div class="topic-card">
+                    <div class="topic-count">${t.cnt}</div>
+                    <div class="topic-name">${t.type || '—'}</div>
+                    <span class="diff-badge diff-${t.difficulty || 'intermediate'}">${diffLabel(t.difficulty)}</span>
+                    <div class="conf-bar" style="margin-top:.5rem">
+                      <div class="conf-track">
+                        <div class="conf-fill${confClass(t.avgConf)}" style="width:${Math.round((t.avgConf || .5) * 100)}%"></div>
+                      </div>
+                      <span class="text-secondary small">${Math.round((t.avgConf || .5) * 100)}٪</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : '<p class="text-secondary small">هنوز داده‌ای نیست</p>'}
+          </div>
+        `;
+      }
+
+      // ── Init ──
+      document.addEventListener('DOMContentLoaded', function() {
+        const activeBtn = document.querySelector('.period-btn.active');
+        loadAll(30, activeBtn);
+      });
+
+      // Expose for inline onclick
+      window.loadAll = loadAll;
+
+    })();
+  </script>
+<script>window.MATH_BG_CONFIG = {
+  syms: ['σ','μ','∑','χ²','ρ','P(x)','∈','ℝ','n!','∫'],
+  density: 28,
+  speed: 0.45,
+  opacity: 0.22,
+  colorLight: "#1a5c3a",
+  colorDark: "#52b788",
+  waves: true, grid: true,
+};</script>
+<script src="/math-bg.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ثبت‌نام — ریاضی‌یار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body { min-height:100dvh;display:flex;flex-direction:column;padding-bottom:1rem; }
+.auth-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh-xl);flex:none;margin:auto;padding:clamp(1.25rem,5vw,2.5rem);max-width:440px;width:calc(100% - 2rem);animation:slideUp .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes slideUp{from{transform:translateY(18px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.auth-logo{display:flex;align-items:center;justify-content:center;gap:.65rem;margin-bottom:1.75rem}
+.auth-logo .sigma{width:50px;height:50px;background:var(--moss);color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.4rem;box-shadow:0 4px 14px rgba(26,92,58,.3)}
+.auth-logo .brand{font-weight:900;font-size:1.3rem;color:var(--ink)}
+.form-label{font-size:.75rem;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.form-control{border-color:var(--border);background:var(--paper);color:var(--ink);border-radius:var(--r-lg)!important;padding:.7rem 1rem;font-size:.95rem;transition:all .2s}
+.form-control:focus{border-color:var(--moss);box-shadow:0 0 0 3px var(--moss-glow);background:var(--white)}
+.input-icon{position:relative}
+.input-icon i.ico{position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
+.input-icon .form-control{padding-right:2.75rem}
+.btn-pw{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--ink-3);cursor:pointer;padding:0;width:1.5rem;height:1.5rem;display:flex;align-items:center;justify-content:center;font-size:1.05rem;border-radius:.35rem;transition:color .15s,background .15s}
+.btn-pw:hover{color:var(--moss);background:var(--moss-bg)}
+.oauth-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.65rem;border:1px solid var(--border);border-radius:var(--r-lg)!important;background:var(--white);color:var(--ink);font-weight:600;font-size:.875rem;text-decoration:none;transition:all .15s}
+.oauth-btn:hover{border-color:var(--moss);color:var(--moss);background:var(--moss-bg)}
+.divider{display:flex;align-items:center;gap:.75rem;margin:1.25rem 0;color:var(--ink-3);font-size:.78rem}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
+.strength-bar{height:4px;background:var(--paper-3);border-radius:2px;overflow:hidden;margin-top:6px}
+.strength-fill{height:100%;border-radius:2px;transition:width .3s,background .3s}
+.benefit-row{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--ink-3)}
+.benefit-row i{color:var(--moss);font-size:.9rem}
+
+
+/* ══ Math World Background ══ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('/images/bg-auth.svg') center / cover no-repeat;
+  opacity: 0.52;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Cards readable over background */
+.card, .auth-card, .solve-panel, .result-section, .input-section,
+.solve-container, .solve-sidebar, .sidebar-inner, .panel-content {
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+}
+#siteNavbar { flex:none; }
+#siteNavbar { margin-bottom:1rem; }
+</style>
+</head>
+<body>
+<div id="navbar-root" data-page="register"></div>
+<div class="auth-card">
+  <div class="auth-logo">
+    <div class="sigma">∑</div>
+    <div class="brand">ریاضی‌یار</div>
+  </div>
+  <h5 class="text-center fw-800 mb-1">✨ ثبت‌نام رایگان</h5>
+  <p class="text-center text-muted small mb-3">۵ سوال رایگان در روز — بدون نیاز به کارت</p>
+
+  <div class="d-flex gap-2 justify-content-center mb-3" style="flex-wrap:wrap">
+    <div class="benefit-row"><i class="bi bi-check-circle-fill"></i> رایگان برای همیشه</div>
+    <div class="benefit-row"><i class="bi bi-check-circle-fill"></i> بدون تبلیغات</div>
+    <div class="benefit-row"><i class="bi bi-check-circle-fill"></i> فوری فعال می‌شود</div>
+  </div>
+
+  <div class="d-grid gap-2 mb-3">
+    <a href="/api/auth/google?from=register&amp;next=/login.html" class="oauth-btn">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      ثبت‌نام با گوگل
+    </a>
+    <a href="/api/auth/github?from=register&amp;next=/login.html" class="oauth-btn">
+      <i class="bi bi-github" style="font-size:1.1rem"></i> ثبت‌نام با گیت‌هاب
+    </a>
+  </div>
+  <div class="divider">یا با ایمیل</div>
+
+  <div class="alert alert-danger py-2 small d-none" id="errBox"></div>
+
+  <form id="regForm" novalidate>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">نام</label>
+        <input type="text" class="form-control" id="firstName" placeholder="نام" autocomplete="given-name" required minlength="2">
+      </div>
+      <div class="col-6">
+        <label class="form-label">نام خانوادگی</label>
+        <input type="text" class="form-control" id="lastName" placeholder="اختیاری" autocomplete="family-name">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">ایمیل</label>
+      <div class="input-icon">
+        <i class="bi bi-envelope ico"></i>
+        <input type="email" class="form-control" id="email" placeholder="example@email.com" autocomplete="email" required>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">رمز عبور</label>
+      <div class="input-icon" style="position:relative">
+        <i class="bi bi-lock ico"></i>
+        <input type="password" class="form-control" id="password" placeholder="حداقل ۸ کاراکتر" autocomplete="new-password" required minlength="8" oninput="updateStrength(this.value)" style="padding-left:2.75rem">
+        <button type="button" class="btn-pw" onclick="togglePw()" title="نمایش/مخفی کردن رمز عبور" aria-label="نمایش/مخفی کردن رمز عبور"><i class="bi bi-eye" id="eyeIco"></i></button>
+      </div>
+      <div class="strength-bar"><div class="strength-fill" id="strengthBar" style="width:0"></div></div>
+      <div id="strengthLabel" style="font-size:.68rem;color:var(--ink-3);margin-top:3px"></div>
+    </div>
+    <button type="submit" class="btn btn-moss w-100 py-2 fw-bold" id="regBtn" style="border-radius:var(--r-lg)">
+      <span class="spinner-border spinner-border-sm d-none me-2" id="regSp"></span>
+      ✨ ایجاد حساب رایگان
+    </button>
+  </form>
+
+  <p class="text-center small mt-3 text-muted">
+    حساب دارید؟ <a href="/login.html" class="fw-700 text-decoration-none" style="color:var(--moss)">ورود کنید</a>
+  </p>
+  <p class="text-center" style="font-size:.72rem;color:var(--ink-3)">
+    با ثبت‌نام، <a href="/help.html" style="color:var(--moss)">قوانین استفاده</a> را می‌پذیرید.
+  </p>
+</div>
+
+<!-- ═══ Verify Email Step ═══ (فقط وقتی SMTP سمتِ سرور تنظیم شده باشد نشون داده می‌شه) -->
+<div class="auth-card d-none" id="verifyCard">
+  <div class="auth-logo">
+    <div class="sigma">✉️</div>
+    <div class="brand">ریاضی‌یار</div>
+  </div>
+  <h5 class="text-center fw-800 mb-1">تأییدِ ایمیل</h5>
+  <p class="text-center text-muted small mb-3">یک کدِ ۶رقمی به <b id="verifyEmailLabel"></b> فرستادیم — تا ۱۰ دقیقه معتبره.</p>
+  <div class="alert alert-danger py-2 small d-none" id="verifyErrBox"></div>
+  <form id="verifyForm" novalidate>
+    <div class="mb-3">
+      <label class="form-label">کدِ تأیید</label>
+      <input type="text" class="form-control text-center" id="verifyCode" placeholder="------" maxlength="6" inputmode="numeric" style="letter-spacing:.5rem;font-size:1.3rem" required>
+    </div>
+    <button type="submit" class="btn btn-moss w-100 py-2 fw-bold" id="verifyBtn" style="border-radius:var(--r-lg)">
+      <span class="spinner-border spinner-border-sm d-none me-2" id="verifySp"></span>
+      تأیید و ورود
+    </button>
+  </form>
+  <p class="text-center small mt-3 text-muted">
+    کد نیومد؟ <a href="#" id="resendLink" class="fw-700 text-decoration-none" style="color:var(--moss)">دوباره بفرست</a>
+  </p>
+</div>
+
+<div class="toast-container">
+  <div id="mainToast" class="toast" data-bs-delay="3000">
+    <div class="toast-body text-center fw-semibold" id="toastMsg"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function toast(msg,bg){const t=document.getElementById('mainToast');document.getElementById('toastMsg').textContent=msg;t.className='toast text-bg-'+(bg||'dark');if(window.bootstrap?.Toast) window.bootstrap.Toast.getOrCreateInstance(t).show(); else t.classList.add('show');}
+function togglePw(){const i=document.getElementById('password');i.type=i.type==='password'?'text':'password';document.getElementById('eyeIco').className=i.type==='password'?'bi bi-eye':'bi bi-eye-slash';}
+function showErr(msg){const b=document.getElementById('errBox');b.textContent=msg;b.classList.remove('d-none');setTimeout(()=>b.classList.add('d-none'),6000);}
+function updateStrength(pw){
+  const bar=document.getElementById('strengthBar');const lbl=document.getElementById('strengthLabel');
+  let s=0;if(pw.length>=8)s++;if(pw.length>=12)s++;if(/[A-Z]/.test(pw))s++;if(/[0-9]/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;
+  const levels=[{w:'0%',c:'',t:''},{w:'25%',c:'#ef4444',t:'ضعیف'},{w:'50%',c:'#f59e0b',t:'متوسط'},{w:'75%',c:'#3b82f6',t:'خوب'},{w:'100%',c:'var(--moss)',t:'قوی'}];
+  const lv=levels[Math.min(s,4)];bar.style.width=lv.w;bar.style.background=lv.c;lbl.textContent=lv.t;lbl.style.color=lv.c;
+}
+const p=new URLSearchParams(location.search);
+// از login.html وقتی ایمیل هنوز تأیید نشده باشد اینجا ریدایرکت می‌شود
+if(p.get('verify')==='1'&&p.get('email'))showVerifyStep(p.get('email'));
+if(p.get('error')){
+  const oauthErrMsgs={
+    google_not_configured:'ثبت‌نام با گوگل روی این سایت هنوز فعال نشده (تنظیمات ادمین ناقص است).',
+    github_not_configured:'ثبت‌نام با گیت‌هاب روی این سایت هنوز فعال نشده (تنظیمات ادمین ناقص است).',
+    google_cancelled:'ثبت‌نام با گوگل لغو شد.',
+    github_cancelled:'ثبت‌نام با گیت‌هاب لغو شد.',
+    google_failed:'ثبت‌نام با گوگل ناموفق بود. دوباره تلاش کنید.',
+    github_failed:'ثبت‌نام با گیت‌هاب ناموفق بود. دوباره تلاش کنید.',
+  };
+  showErr(oauthErrMsgs[p.get('error')]||'خطا در ثبت‌نام. دوباره تلاش کنید.');
+}
+const tk=localStorage.getItem('tk');
+if(tk)fetch('/api/auth/me',{headers:{'Authorization':'Bearer '+tk}}).then(r=>r.json()).then(d=>{if(d.ok)location.href='/';}).catch(()=>{});
+const dark=localStorage.getItem('theme')==='dark';
+document.documentElement.setAttribute('data-bs-theme',dark?'dark':'light');
+document.getElementById('regForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const firstName=document.getElementById('firstName').value.trim();
+  const lastName=document.getElementById('lastName').value.trim();
+  const name=lastName?`${firstName} ${lastName}`:firstName;
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+  if(!firstName||firstName.length<2)return showErr('نام باید حداقل ۲ کاراکتر باشد.');
+  if(password.length<8)return showErr('رمز عبور باید حداقل ۸ کاراکتر باشد.');
+  if(!email || !document.getElementById('email').validity.valid)return showErr('ایمیل معتبر وارد کنید.');
+  const btn=document.getElementById('regBtn');if(btn.disabled)return;const sp=document.getElementById('regSp');
+  btn.disabled=true;sp.classList.remove('d-none');
+  document.getElementById('errBox').classList.add('d-none');
+  try{
+    const r=await fetch('/api/auth/register',{method:'POST',signal:AbortSignal.timeout(20000),headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password})});
+    const d=await r.json();
+    if(d.ok&&d.needsVerification){showVerifyStep(d.email);}
+    else if(d.ok&&d.token){localStorage.setItem('tk',d.token);toast('✅ خوش آمدید!','success');setTimeout(()=>location.href='/',500);}
+    else{showErr(d.error||'خطا در ثبت‌نام.');btn.disabled=false;sp.classList.add('d-none');}
+  }catch{showErr('خطا در اتصال.');btn.disabled=false;sp.classList.add('d-none');}
+});
+
+// ── مرحله‌ی تأییدِ ایمیل — فقط وقتی سرور SMTP تنظیم کرده باشد فعال می‌شود
+function showVerifyStep(email){
+  document.querySelector('.auth-card:not(#verifyCard)').classList.add('d-none');
+  const card=document.getElementById('verifyCard');
+  card.classList.remove('d-none');
+  document.getElementById('verifyEmailLabel').textContent=email;
+  card.dataset.email=email;
+  document.getElementById('verifyCode').focus();
+}
+document.getElementById('verifyForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const email=document.getElementById('verifyCard').dataset.email;
+  const code=document.getElementById('verifyCode').value.trim();
+  const box=document.getElementById('verifyErrBox');box.classList.add('d-none');
+  if(!/^\d{6}$/.test(code)){box.textContent='کد باید ۶ رقم باشد.';box.classList.remove('d-none');return;}
+  const btn=document.getElementById('verifyBtn');if(btn.disabled)return;const sp=document.getElementById('verifySp');
+  btn.disabled=true;sp.classList.remove('d-none');
+  try{
+    const r=await fetch('/api/auth/verify-email',{method:'POST',signal:AbortSignal.timeout(20000),headers:{'Content-Type':'application/json'},body:JSON.stringify({email,code})});
+    const d=await r.json();
+    if(d.ok&&d.token){localStorage.setItem('tk',d.token);toast('✅ حساب تأیید شد!','success');setTimeout(()=>location.href='/',500);}
+    else{box.textContent=d.error||'کد نامعتبر است.';box.classList.remove('d-none');btn.disabled=false;sp.classList.add('d-none');}
+  }catch{box.textContent='خطا در اتصال.';box.classList.remove('d-none');btn.disabled=false;sp.classList.add('d-none');}
+});
+document.getElementById('resendLink').addEventListener('click', async e=>{
+  e.preventDefault();
+  const email=document.getElementById('verifyCard').dataset.email;
+  const link=e.currentTarget;if(link.getAttribute('aria-disabled')==='true')return;link.setAttribute('aria-disabled','true');const orig=link.textContent;link.textContent='در حال ارسال...';
+  try{
+    const r=await fetch('/api/auth/resend-verification',{method:'POST',signal:AbortSignal.timeout(20000),headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+    const d=await r.json();
+    toast(d.ok?'✅ کدِ جدید ارسال شد':(d.error||'خطا در ارسال'), d.ok?'success':'danger');
+  }catch{toast('خطا در اتصال','danger');}
+  finally{link.textContent=orig;link.removeAttribute('aria-disabled');}
+});
+</script>
+<script>window.MATH_BG_CONFIG = {
+  syms: ['∑','π','√','θ','φ','ℝ','∞','e','Δ','α','β'],
+  density: 28,
+  speed: 0.5,
+  opacity: 0.3,
+  colorLight: "#1a5c3a",
+  colorDark: "#52b788",
+  waves: true, grid: true,
+};</script>
+<script src="/math-bg.js" defer></script>
+<script src="/navbar.js"></script>
+</body>
+</html>

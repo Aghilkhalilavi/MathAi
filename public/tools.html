@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ابزارهای حرفه‌ای ریاضی‌یار — ویرایشگر فرمول Mathcha، ویژوالیزر JSON، ابزارهای PDF">
+<meta property="og:title" content="ابزارها — ریاضی‌یار">
+<meta name="theme-color" content="#1a5c3a">
+<title>ابزارهای حرفه‌ای — ریاضی‌یار</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/shared.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+body::before { background-image:url('/images/bg-solve.svg'); opacity:.30; }
+
+.tools-wrap { max-width:1100px; margin:0 auto; padding:2rem 1rem 3rem; }
+.tool-section { margin-bottom:2.5rem; }
+.tool-header {
+  display:flex; align-items:center; gap:.75rem;
+  padding:1rem 1.25rem;
+  background:rgba(255,255,255,.92);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  border-bottom:2px solid var(--moss);
+}
+.tool-icon { width:44px;height:44px;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0; }
+.tool-body {
+  background:rgba(255,255,255,.88);
+  border:1px solid var(--border);
+  border-top:none;
+  border-radius:0 0 var(--r-xl) var(--r-xl);
+  overflow:hidden;
+}
+.tool-tabs { display:flex; gap:0; border-bottom:1px solid var(--border); background:var(--paper-2); }
+.tool-tab {
+  padding:.6rem 1.25rem; font-size:.85rem; font-weight:700;
+  border:none; background:none; cursor:pointer; color:var(--ink-3);
+  border-bottom:2px solid transparent; margin-bottom:-1px;
+  transition:all .15s; font-family:var(--font-sans);
+}
+.tool-tab.active { color:var(--moss); border-bottom-color:var(--moss); background:rgba(255,255,255,.7); }
+.tool-tab:hover:not(.active) { color:var(--ink); background:rgba(255,255,255,.4); }
+.tool-panel { display:none; padding:1.25rem; }
+.tool-panel.active { display:block; }
+.embed-frame { width:100%; border:none; border-radius:var(--r-lg); display:block; }
+.link-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:.75rem; }
+.link-card {
+  display:flex; flex-direction:column; align-items:center; gap:.5rem;
+  padding:1.1rem; border-radius:var(--r-lg);
+  border:1px solid var(--border); background:rgba(255,255,255,.9);
+  text-decoration:none; color:var(--ink);
+  transition:all .18s; text-align:center;
+}
+.link-card:hover { transform:translateY(-2px); box-shadow:var(--sh-lg); color:var(--moss); border-color:var(--moss); }
+.link-card .icon { font-size:1.8rem; }
+.link-card .name { font-weight:700; font-size:.88rem; }
+.link-card .desc { font-size:.72rem; color:var(--ink-3); line-height:1.4; }
+
+/* JSON Visio iframe area */
+.json-area { display:grid; grid-template-columns:280px 1fr; gap:0; min-height:480px; }
+.json-input-pane { padding:1rem; border-left:1px solid var(--border); display:flex; flex-direction:column; gap:.75rem; }
+.json-input-pane textarea { flex:1; min-height:360px; font-family:var(--font-mono,monospace); font-size:.82rem; resize:none; padding:.75rem; border:1.5px solid var(--border); border-radius:var(--r-lg); background:var(--paper); color:var(--ink); outline:none; transition:border-color .15s; }
+.json-input-pane textarea:focus { border-color:var(--moss); }
+.json-viz-pane { background:var(--paper); position:relative; display:flex; flex-direction:column; }
+
+/* Mathcha area */
+.mathcha-wrap { position:relative; }
+.mathcha-notice { background:var(--moss-bg); border-right:3px solid var(--moss); padding:.75rem 1rem; margin-bottom:1rem; border-radius:var(--r-lg); font-size:.85rem; color:var(--moss-h); }
+
+/* 123apps PDF area */
+.apps-category { margin-bottom:1.25rem; }
+.apps-category h4 { font-size:.8rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3); margin-bottom:.6rem; padding-bottom:.4rem; border-bottom:1px solid var(--border); }
+
+@media(max-width:640px) {
+  .json-area { grid-template-columns:1fr; }
+  .json-input-pane { border-left:none; border-bottom:1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+<div id="navbar-root" data-page="tools"></div>
+
+<div class="tools-wrap">
+  <div class="page-header" style="padding:1.75rem 0 1.5rem">
+    <div class="section-label mb-2">ابزارهای حرفه‌ای</div>
+    <h1 style="font-size:clamp(1.6rem,3.5vw,2.3rem)">🔧 ابزارهای یکپارچه ریاضی‌یار</h1>
+    <p style="color:var(--ink-3)">ویرایشگر فرمول · ویژوالیزر JSON · ابزارهای PDF و تبدیل فایل</p>
+  </div>
+
+  <!-- ═══ 1. MATHCHA — Math Formula Editor ═══ -->
+  <div class="tool-section">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:var(--moss-bg)">📐</div>
+      <div>
+        <div style="font-weight:800;font-size:1rem">ویرایشگر فرمول ریاضی <span style="font-size:.72rem;background:var(--moss-bg);color:var(--moss);padding:2px 8px;border-radius:50px;font-weight:700;margin-right:.4rem">Mathcha.io</span></div>
+        <div style="font-size:.78rem;color:var(--ink-3)">WYSIWYG — فرمول رسم کن، LaTeX بگیر، مستقیم به ریاضی‌یار بفرست</div>
+      </div>
+      <div class="ms-auto d-flex gap-2">
+        <a href="https://www.mathcha.io/editor" target="_blank" rel="noopener" class="btn btn-outline-moss btn-sm">
+          <i class="bi bi-box-arrow-up-left me-1"></i>باز در تب جدید
+        </a>
+      </div>
+    </div>
+    <div class="tool-body">
+      <div class="tool-tabs">
+        <button class="tool-tab active" onclick="switchTab('mathcha','embed')">✏️ ویرایشگر</button>
+        <button class="tool-tab" onclick="switchTab('mathcha','latex')">📋 وارد کردن LaTeX</button>
+        <button class="tool-tab" onclick="switchTab('mathcha','guide')">📖 راهنما</button>
+      </div>
+
+      <div id="mathcha-embed" class="tool-panel active">
+        <div class="mathcha-notice">
+          <i class="bi bi-info-circle me-2"></i>
+          <strong>Mathcha.io</strong> — فرمول را رسم کنید، سپس دکمه «ارسال به ریاضی‌یار» را بزنید تا مستقیم حل شود.
+        </div>
+        <div style="text-align:center;padding:2rem;background:var(--paper);border-radius:var(--r-lg);border:2px dashed var(--border)">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">📐</div>
+          <div style="font-weight:700;margin-bottom:.5rem">ویرایشگر فرمول Mathcha</div>
+          <div style="font-size:.85rem;color:var(--ink-3);margin-bottom:1.25rem;max-width:420px;margin-left:auto;margin-right:auto">
+            Mathcha یک ویرایشگر WYSIWYG است — فرمول‌ها را با ماوس رسم کنید و LaTeX خودکار تولید می‌شود.<br>
+            در تب جدید باز می‌شود تا تجربه کاملی داشته باشید.
+          </div>
+          <div class="d-flex gap-2 justify-content-center flex-wrap">
+            <a href="https://www.mathcha.io/editor" target="_blank" rel="noopener" class="btn btn-moss">
+              <i class="bi bi-pencil-square me-2"></i>باز کردن ویرایشگر Mathcha
+            </a>
+            <button class="btn btn-outline-secondary" onclick="switchTab('mathcha','latex')">
+              <i class="bi bi-code me-2"></i>وارد کردن LaTeX دستی
+            </button>
+          </div>
+        </div>
+        <div style="margin-top:1rem;padding:1rem;background:var(--paper-2);border-radius:var(--r-lg)">
+          <div style="font-weight:700;font-size:.85rem;margin-bottom:.75rem">⌨️ میانبرهای Mathcha</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.4rem;font-size:.78rem">
+            <div><kbd style="background:var(--paper-3);padding:1px 6px;border-radius:4px">\</kbd> منوی پیشنهادات</div>
+            <div><kbd style="background:var(--paper-3);padding:1px 6px;border-radius:4px">Ctrl+M</kbd> حالت ریاضی</div>
+            <div><kbd style="background:var(--paper-3);padding:1px 6px;border-radius:4px">Ctrl+E</kbd> export LaTeX</div>
+            <div><kbd style="background:var(--paper-3);padding:1px 6px;border-radius:4px">Alt+Enter</kbd> symbol search</div>
+            <div><kbd style="background:var(--paper-3);padding:1px 6px;border-radius:4px">Ctrl+/</kbd> comment</div>
+            <div><kbd style="background:var(--paper-3);padding:1px 6px;border-radius:4px">Tab</kbd> next field</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="mathcha-latex" class="tool-panel">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-height:320px">
+          <div>
+            <label style="font-weight:700;font-size:.85rem;display:block;margin-bottom:.5rem">کد LaTeX را اینجا وارد کنید:</label>
+            <textarea id="latexInput" style="width:100%;height:260px;font-family:monospace;font-size:.85rem;padding:.75rem;border:1.5px solid var(--border);border-radius:var(--r-lg);background:var(--paper);color:var(--ink);resize:none;outline:none;direction:ltr"
+              placeholder="مثال: \frac{d}{dx}[x^2 + 3x] = 2x + 3" oninput="renderLatexPreview(this.value)"></textarea>
+            <div class="d-flex gap-2 mt-2">
+              <button class="btn btn-moss btn-sm" onclick="sendLatexToSolver()">
+                <i class="bi bi-send me-1"></i>ارسال به ریاضی‌یار
+              </button>
+              <button class="btn btn-outline-secondary btn-sm" onclick="copyLatex()">
+                <i class="bi bi-clipboard me-1"></i>کپی
+              </button>
+              <button class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('latexInput').value='';renderLatexPreview('')">
+                <i class="bi bi-trash me-1"></i>پاک
+              </button>
+            </div>
+          </div>
+          <div>
+            <label style="font-weight:700;font-size:.85rem;display:block;margin-bottom:.5rem">پیش‌نمایش:</label>
+            <div id="latexPreview" style="min-height:200px;padding:1.5rem;background:var(--paper);border:1.5px solid var(--border);border-radius:var(--r-lg);text-align:center;direction:ltr;overflow:auto;font-size:1.1rem"></div>
+            <div style="font-size:.75rem;color:var(--ink-3);margin-top:.5rem">رندر شده با KaTeX</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="mathcha-guide" class="tool-panel">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem">
+          <div style="padding:1rem;background:var(--paper);border-radius:var(--r-lg);border:1px solid var(--border)">
+            <div style="font-weight:700;margin-bottom:.5rem">📐 مشتق</div>
+            <code style="font-size:.78rem;direction:ltr;display:block">\frac{d}{dx}[f(x)]</code>
+            <div style="font-size:.78rem;color:var(--ink-3);margin-top:.3rem">→ مشتق تابع</div>
+          </div>
+          <div style="padding:1rem;background:var(--paper);border-radius:var(--r-lg);border:1px solid var(--border)">
+            <div style="font-weight:700;margin-bottom:.5rem">∫ انتگرال</div>
+            <code style="font-size:.78rem;direction:ltr;display:block">\int_{a}^{b} f(x) dx</code>
+            <div style="font-size:.78rem;color:var(--ink-3);margin-top:.3rem">→ انتگرال معین</div>
+          </div>
+          <div style="padding:1rem;background:var(--paper);border-radius:var(--r-lg);border:1px solid var(--border)">
+            <div style="font-weight:700;margin-bottom:.5rem">∑ سری</div>
+            <code style="font-size:.78rem;direction:ltr;display:block">\sum_{n=1}^{\infty} a_n</code>
+            <div style="font-size:.78rem;color:var(--ink-3);margin-top:.3rem">→ سری بی‌نهایت</div>
+          </div>
+          <div style="padding:1rem;background:var(--paper);border-radius:var(--r-lg);border:1px solid var(--border)">
+            <div style="font-weight:700;margin-bottom:.5rem">🔢 ماتریس</div>
+            <code style="font-size:.78rem;direction:ltr;display:block">\begin{pmatrix} a & b \\ c & d \end{pmatrix}</code>
+            <div style="font-size:.78rem;color:var(--ink-3);margin-top:.3rem">→ ماتریس ۲×۲</div>
+          </div>
+          <div style="padding:1rem;background:var(--paper);border-radius:var(--r-lg);border:1px solid var(--border)">
+            <div style="font-weight:700;margin-bottom:.5rem">√ رادیکال</div>
+            <code style="font-size:.78rem;direction:ltr;display:block">\sqrt{x^2 + y^2}</code>
+            <div style="font-size:.78rem;color:var(--ink-3);margin-top:.3rem">→ ریشه دوم</div>
+          </div>
+          <div style="padding:1rem;background:var(--paper);border-radius:var(--r-lg);border:1px solid var(--border)">
+            <div style="font-weight:700;margin-bottom:.5rem">lim حد</div>
+            <code style="font-size:.78rem;direction:ltr;display:block">\lim_{x \to \infty} f(x)</code>
+            <div style="font-size:.78rem;color:var(--ink-3);margin-top:.3rem">→ حد تابع</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 2. JSON VISIO — Visualizer ═══ -->
+  <div class="tool-section">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:var(--blue-bg)">🔮</div>
+      <div>
+        <div style="font-weight:800;font-size:1rem">ویژوالیزر JSON <span style="font-size:.72rem;background:var(--blue-bg);color:var(--blue);padding:2px 8px;border-radius:50px;font-weight:700;margin-right:.4rem">JSON Visio</span></div>
+        <div style="font-size:.78rem;color:var(--ink-3)">پاسخ AI را به گراف تعاملی تبدیل کن — ساختار راه‌حل را ببین</div>
+      </div>
+      <div class="ms-auto d-flex gap-2">
+        <a href="https://jsonvisio.com/editor" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-box-arrow-up-left me-1"></i>JSON Visio
+        </a>
+      </div>
+    </div>
+    <div class="tool-body">
+      <div class="tool-tabs">
+        <button class="tool-tab active" onclick="switchTab('json','viz')">🔮 ویژوالیزر</button>
+        <button class="tool-tab" onclick="switchTab('json','history')">📋 تاریخچه</button>
+        <button class="tool-tab" onclick="switchTab('json','schema')">🗄️ DB Schema</button>
+      </div>
+
+      <div id="json-viz" class="tool-panel active" style="padding:0">
+        <div class="json-area">
+          <div class="json-input-pane">
+            <div style="font-weight:700;font-size:.82rem">JSON ورودی</div>
+            <textarea id="jsonInput" dir="ltr" placeholder='{"solution": {"method": "قانون توان", "steps": ["گام ۱", "گام ۲"], "answer": "2x+3"}}'
+              oninput="updateJsonViz()"></textarea>
+            <div class="d-flex flex-column gap-2">
+              <button class="btn btn-moss btn-sm" onclick="loadLastSolution()">
+                <i class="bi bi-arrow-clockwise me-1"></i>آخرین پاسخ AI
+              </button>
+              <button class="btn btn-outline-secondary btn-sm" onclick="openJsonVisio()">
+                <i class="bi bi-box-arrow-up-left me-1"></i>باز در JSON Visio
+              </button>
+              <button class="btn btn-outline-secondary btn-sm" onclick="loadSampleJson()">
+                <i class="bi bi-file-code me-1"></i>نمونه JSON
+              </button>
+            </div>
+          </div>
+          <div class="json-viz-pane" id="jsonVizPane">
+            <div id="jsonTree" style="flex:1;padding:1rem;overflow:auto;font-family:monospace;font-size:.8rem;direction:ltr"></div>
+            <div id="jsonEmpty" style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.75rem;color:var(--ink-3);padding:2rem;text-align:center">
+              <div style="font-size:2.5rem">🔮</div>
+              <div style="font-weight:700">JSON ویژوالیزر</div>
+              <div style="font-size:.82rem">JSON را در سمت چپ وارد کنید یا «آخرین پاسخ AI» را بزنید</div>
+              <a href="https://jsonvisio.com/editor" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm mt-1">
+                <i class="bi bi-box-arrow-up-left me-1"></i>ویژوالیزر کامل JSON Visio
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="json-history" class="tool-panel">
+        <div style="font-size:.85rem;color:var(--ink-3);margin-bottom:1rem">
+          <i class="bi bi-info-circle me-1"></i>پاسخ‌های اخیر AI را به فرمت JSON ببینید و ویژوالیزه کنید
+        </div>
+        <div id="historyJsonList">
+          <div style="text-align:center;padding:2rem;color:var(--ink-3)">
+            <div style="font-size:2rem;margin-bottom:.5rem">📋</div>
+            <div>در حال بارگذاری تاریخچه...</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="json-schema" class="tool-panel">
+        <div style="font-size:.85rem;color:var(--ink-3);margin-bottom:.75rem">ساختار دیتابیس ریاضی‌یار به فرمت JSON</div>
+        <div class="d-flex gap-2 mb-2 flex-wrap">
+          <button class="btn btn-sm btn-outline-secondary" onclick="loadSchema('users')">👥 Users</button>
+          <button class="btn btn-sm btn-outline-secondary" onclick="loadSchema('queries')">❓ Queries</button>
+          <button class="btn btn-sm btn-outline-secondary" onclick="loadSchema('support')">💬 Support</button>
+          <button class="btn btn-sm btn-outline-secondary" onclick="loadSchema('kb')">📚 Knowledge Base</button>
+          <button class="btn btn-sm btn-outline-secondary" onclick="loadSchema('all')">🗄️ همه جداول</button>
+        </div>
+        <textarea id="schemaOutput" dir="ltr" style="width:100%;height:280px;font-family:monospace;font-size:.78rem;padding:.75rem;border:1.5px solid var(--border);border-radius:var(--r-lg);background:var(--paper);color:var(--ink);resize:none;outline:none" readonly></textarea>
+        <button class="btn btn-moss btn-sm mt-2" onclick="vizSchema()">
+          <i class="bi bi-diagram-3 me-1"></i>ویژوالیزه در JSON Visio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 3. 123apps — PDF & File Tools ═══ -->
+  <div class="tool-section">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:var(--amber-bg)">🛠️</div>
+      <div>
+        <div style="font-weight:800;font-size:1rem">ابزارهای PDF و فایل <span style="font-size:.72rem;background:var(--amber-bg);color:var(--amber);padding:2px 8px;border-radius:50px;font-weight:700;margin-right:.4rem">123apps.com</span></div>
+        <div style="font-size:.78rem;color:var(--ink-3)">PDF راه‌حل را تبدیل، ویرایش، فشرده یا به Word تبدیل کنید</div>
+      </div>
+    </div>
+    <div class="tool-body" style="padding:1.25rem">
+      <div class="apps-category">
+        <h4>📄 ابزارهای PDF</h4>
+        <div class="link-grid">
+          <a href="https://pdf.io/pdf2doc/" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">📝</span>
+            <span class="name">PDF به Word</span>
+            <span class="desc">راه‌حل PDF را به فایل Word قابل ویرایش تبدیل کنید</span>
+          </a>
+          <a href="https://pdf.io/compress/" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">🗜️</span>
+            <span class="name">فشرده‌سازی PDF</span>
+            <span class="desc">حجم فایل PDF راه‌حل را کاهش دهید</span>
+          </a>
+          <a href="https://pdf.io/merge/" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">🔗</span>
+            <span class="name">ادغام PDF</span>
+            <span class="desc">چند PDF راه‌حل را در یک فایل ترکیب کنید</span>
+          </a>
+          <a href="https://pdf.io/split/" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">✂️</span>
+            <span class="name">برش PDF</span>
+            <span class="desc">صفحات خاصی از PDF را جدا کنید</span>
+          </a>
+          <a href="https://pdf.io/pdf2jpg/" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">🖼️</span>
+            <span class="name">PDF به تصویر</span>
+            <span class="desc">صفحات راه‌حل را به JPG تبدیل کنید</span>
+          </a>
+          <a href="https://pdf.io/protect/" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">🔒</span>
+            <span class="name">رمزگذاری PDF</span>
+            <span class="desc">PDF راه‌حل را با رمز محافظت کنید</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="apps-category">
+        <h4>🎵 ابزارهای صوتی</h4>
+        <div class="link-grid">
+          <a href="https://online-voice-recorder.com/" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">🎤</span>
+            <span class="name">ضبط صدا</span>
+            <span class="desc">سوال ریاضی را با صدا ضبط کنید</span>
+          </a>
+          <a href="https://mp3cut.net/" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">✂️</span>
+            <span class="name">برش MP3</span>
+            <span class="desc">فایل صوتی ضبط‌شده را ویرایش کنید</span>
+          </a>
+          <a href="https://online-audio-converter.com/" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">🔄</span>
+            <span class="name">تبدیل صدا</span>
+            <span class="desc">فرمت فایل صوتی را تغییر دهید</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="apps-category">
+        <h4>🎬 ابزارهای تصویری</h4>
+        <div class="link-grid">
+          <a href="https://online-video-cutter.com/screen-recorder" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">📹</span>
+            <span class="name">ضبط صفحه</span>
+            <span class="desc">حل مسئله AI را ضبط کنید و به اشتراک بگذارید</span>
+          </a>
+          <a href="https://online-video-cutter.com/text-to-speech" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">🔊</span>
+            <span class="name">متن به گفتار</span>
+            <span class="desc">راه‌حل ریاضی را به صدا تبدیل کنید</span>
+          </a>
+          <a href="https://video-converter.com/" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">🔄</span>
+            <span class="name">تبدیل ویدیو</span>
+            <span class="desc">تبدیل فرمت فایل‌های آموزشی</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="apps-category">
+        <h4>🔄 تبدیل‌گرها</h4>
+        <div class="link-grid">
+          <a href="https://convert.io/image-converter" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">🖼️</span>
+            <span class="name">تبدیل تصویر</span>
+            <span class="desc">تصاویر اسکن مسائل ریاضی را تبدیل کنید</span>
+          </a>
+          <a href="https://convert.io/document-converter" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">📄</span>
+            <span class="name">تبدیل سند</span>
+            <span class="desc">فرمت فایل‌های درسی را تغییر دهید</span>
+          </a>
+          <a href="https://extract.me/" target="_blank" rel="noopener" class="link-card">
+            <span class="icon">📦</span>
+            <span class="name">استخراج آرشیو</span>
+            <span class="desc">فایل‌های ZIP/RAR را استخراج کنید</span>
+          </a>
+        </div>
+      </div>
+
+      <div style="background:var(--moss-bg);border-radius:var(--r-lg);padding:1rem;margin-top:.5rem;display:flex;align-items:center;gap:.75rem">
+        <i class="bi bi-lightning-charge-fill" style="font-size:1.3rem;color:var(--moss)"></i>
+        <div>
+          <div style="font-weight:700;font-size:.88rem">دسترسی سریع به همه ابزارها</div>
+          <div style="font-size:.78rem;color:var(--ink-3)">بیش از ۵۱ ابزار آنلاین رایگان در یک پلتفرم</div>
+        </div>
+        <a href="https://123apps.com" target="_blank" rel="noopener" class="btn btn-moss btn-sm ms-auto">
+          <i class="bi bi-box-arrow-up-left me-1"></i>همه ابزارها
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container">
+  <div id="toast" class="toast text-bg-dark" data-bs-delay="2800">
+    <div class="toast-body text-center fw-600" id="toastMsg"></div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script src="/navbar.js" defer></script>
+<script>
+const tk = localStorage.getItem('tk');
+
+// ── Tab switching ──────────────────────────────────────────────
+function switchTab(group, tab) {
+  document.querySelectorAll(`[id^="${group}-"]`).forEach(el => el.classList.remove('active'));
+  document.querySelectorAll(`.tool-tab`).forEach(btn => {
+    if (btn.getAttribute('onclick')?.includes(`'${group}'`)) btn.classList.remove('active');
+  });
+  const panel = document.getElementById(`${group}-${tab}`);
+  if (panel) panel.classList.add('active');
+  event?.target?.classList.add('active');
+  if (group === 'json' && tab === 'history') loadHistoryJson();
+}
+
+// ── Toast ──────────────────────────────────────────────────────
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  el.className = 'toast rounded-pill text-bg-' + (type || 'dark');
+  new bootstrap.Toast(el).show();
+}
+
+// ══ MATHCHA integration ════════════════════════════════════════
+
+function renderLatexPreview(latex) {
+  const el = document.getElementById('latexPreview');
+  if (!latex.trim()) { el.innerHTML = '<span style="color:var(--ink-3)">پیش‌نمایش اینجا نمایش می‌یابد</span>'; return; }
+  try {
+    el.innerHTML = '';
+    const math = '\\[' + latex + '\\]';
+    katex.render(math, el, { throwOnError: false, displayMode: true });
+  } catch(e) {
+    el.innerHTML = '<span style="color:var(--red)">خطا در LaTeX: ' + e.message + '</span>';
+  }
+}
+
+function sendLatexToSolver() {
+  const latex = document.getElementById('latexInput').value.trim();
+  if (!latex) { toast('لطفاً کد LaTeX وارد کنید', 'warning'); return; }
+  const query = 'سوال ریاضی با LaTeX: ' + latex;
+  localStorage.setItem('rz-pending-query', query);
+  toast('✅ در حال انتقال به صفحه حل مسئله...', 'success');
+  setTimeout(() => window.location.href = '/solve.html?q=' + encodeURIComponent(query), 800);
+}
+
+function copyLatex() {
+  const latex = document.getElementById('latexInput').value;
+  navigator.clipboard.writeText(latex).then(() => toast('✅ LaTeX کپی شد', 'success')).catch(() => toast('خطا در کپی', 'danger'));
+}
+
+// ══ JSON VISIO integration ═════════════════════════════════════
+
+function updateJsonViz() {
+  const raw = document.getElementById('jsonInput').value.trim();
+  const treeEl = document.getElementById('jsonTree');
+  const emptyEl = document.getElementById('jsonEmpty');
+  if (!raw) { treeEl.innerHTML = ''; treeEl.style.display='none'; emptyEl.style.display='flex'; return; }
+  try {
+    const obj = JSON.parse(raw);
+    treeEl.style.display = '';
+    emptyEl.style.display = 'none';
+    treeEl.innerHTML = renderJsonTree(obj);
+  } catch(e) {
+    treeEl.style.display = '';
+    emptyEl.style.display = 'none';
+    treeEl.innerHTML = '<div style="color:var(--red);padding:.5rem">❌ JSON نامعتبر: ' + e.message + '</div>';
+  }
+}
+
+function renderJsonTree(obj, depth) {
+  depth = depth || 0;
+  const indent = '  '.repeat(depth);
+  if (obj === null) return '<span style="color:#e05c4b">null</span>';
+  if (typeof obj === 'boolean') return '<span style="color:#b5890e">' + obj + '</span>';
+  if (typeof obj === 'number') return '<span style="color:#3a85f5">' + obj + '</span>';
+  if (typeof obj === 'string') return '<span style="color:#2e8b57">"' + obj.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '"</span>';
+  if (Array.isArray(obj)) {
+    if (!obj.length) return '<span style="color:var(--ink-3)">[]</span>';
+    const items = obj.map((v,i) => indent + '  ' + renderJsonTree(v, depth+1)).join(',\n');
+    return '[\n' + items + '\n' + indent + ']';
+  }
+  if (typeof obj === 'object') {
+    const keys = Object.keys(obj);
+    if (!keys.length) return '<span style="color:var(--ink-3)">{}</span>';
+    const lines = keys.map(k =>
+      indent + '  <span style="color:var(--moss);font-weight:700">"' + k + '"</span>: ' + renderJsonTree(obj[k], depth+1)
+    ).join(',\n');
+    return '{\n' + lines + '\n' + indent + '}';
+  }
+  return String(obj);
+}
+
+function loadLastSolution() {
+  if (!tk) { toast('ابتدا وارد شوید', 'warning'); return; }
+  fetch('/api/user/queries?limit=1', { headers: { 'Authorization': 'Bearer ' + tk } })
+    .then(r => r.json())
+    .then(d => {
+      const item = d.history?.[0] || d.items?.[0];
+      if (!item) { toast('هنوز سوالی حل نکرده‌اید', 'info'); return; }
+      const obj = {
+        query:       item.query || item.rawQuery || '',
+        method:      item.method || item.solutionMethod || '',
+        type:        item.category || item.type || '',
+        difficulty:  item.difficulty || '',
+        fromCache:   item.fromCache ?? false,
+        fromSymbolic:item.fromSymbolic ?? false,
+        solvedAt:    item.createdAt || item.solvedAt || '',
+      };
+      document.getElementById('jsonInput').value = JSON.stringify(obj, null, 2);
+      updateJsonViz();
+      toast('✅ آخرین راه‌حل بارگذاری شد', 'success');
+    }).catch(() => toast('خطا در دریافت تاریخچه', 'danger'));
+}
+
+function loadSampleJson() {
+  const sample = {
+    "problem": { "query": "مشتق f(x) = x³ + 2x² - 5x + 1", "type": "calculus", "subtype": "derivative", "difficulty": "intermediate" },
+    "solution": { "method": "قانون توان", "steps": [ "شناسایی چندجمله‌ای درجه ۳", "اعمال قانون توان روی هر جمله", "جمع‌آوری جملات" ], "answer": "f'(x) = 3x² + 4x - 5", "verified": true, "confidence": 0.95 },
+    "metadata": { "source": "mathjs-symbolic", "timeMs": 12, "tokensUsed": 0 }
+  };
+  document.getElementById('jsonInput').value = JSON.stringify(sample, null, 2);
+  updateJsonViz();
+}
+
+function openJsonVisio() {
+  const json = document.getElementById('jsonInput').value.trim();
+  if (!json) { toast('ابتدا JSON وارد کنید', 'warning'); return; }
+  const encoded = encodeURIComponent(json);
+  window.open('https://jsonvisio.com/editor?json=' + encoded, '_blank');
+}
+
+function loadHistoryJson() {
+  if (!tk) {
+    document.getElementById('historyJsonList').innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--ink-3)">برای دیدن تاریخچه وارد شوید</div>';
+    return;
+  }
+  fetch('/api/user/queries?limit=10', { headers: { 'Authorization': 'Bearer ' + tk } })
+    .then(r => r.json())
+    .then(d => {
+      const items = d.history || d.items || [];
+      if (!items.length) { document.getElementById('historyJsonList').innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--ink-3)">تاریخچه‌ای وجود ندارد</div>'; return; }
+      document.getElementById('historyJsonList').innerHTML = items.map((item, i) => `
+        <div style="padding:.75rem;border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:.5rem;cursor:pointer;transition:.15s" onmouseover="this.style.background='var(--paper-2)'" onmouseout="this.style.background=''" onclick="loadHistoryItem(${i})">
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <span style="font-size:.75rem;font-weight:700;padding:1px 7px;border-radius:50px;background:var(--moss-bg);color:var(--moss)">${item.category || 'math'}</span>
+            <span style="font-size:.85rem;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${(item.query||item.rawQuery||'—').slice(0,60)}</span>
+            <span style="font-size:.7rem;color:var(--ink-3)">${new Date(item.createdAt||item.solvedAt||0).toLocaleDateString('fa-IR')}</span>
+          </div>
+        </div>`).join('');
+      window.__historyItems = items;
+    }).catch(() => {});
+}
+
+function loadHistoryItem(i) {
+  const item = window.__historyItems?.[i];
+  if (!item) return;
+  const obj = { query: item.query || item.rawQuery, type: item.category, method: item.method || item.solutionMethod, difficulty: item.difficulty, solvedAt: item.createdAt };
+  document.getElementById('jsonInput').value = JSON.stringify(obj, null, 2);
+  switchTab('json','viz');
+  updateJsonViz();
+}
+
+// DB Schemas
+const SCHEMAS = {
+  users: { table: 'users', columns: { id:'TEXT PK', email:'TEXT UNIQUE', name:'TEXT', passwordHash:'TEXT', isAdmin:'BOOLEAN', avatarUrl:'TEXT', createdAt:'TEXT', updatedAt:'TEXT' } },
+  queries: { table: 'queries', columns: { id:'TEXT PK', userId:'TEXT FK→users', query:'TEXT', clarifiedQuery:'TEXT', solution:'TEXT', method:'TEXT', category:'TEXT', difficulty:'TEXT', fromCache:'BOOLEAN', fromSymbolic:'BOOLEAN', tokensUsed:'INTEGER', timeMs:'INTEGER', createdAt:'TEXT' } },
+  support: { tables: {
+    support_tickets: { id:'TEXT PK', userId:'TEXT FK', subject:'TEXT', status:'open|in_progress|resolved|closed', priority:'low|normal|high|urgent', category:'TEXT', createdAt:'TEXT' },
+    support_messages: { id:'TEXT PK', ticketId:'TEXT FK', senderId:'TEXT FK', senderRole:'user|admin', body:'TEXT', isRead:'BOOLEAN', createdAt:'TEXT' }
+  }},
+  kb: { table: 'knowledge_base', columns: { id:'TEXT PK', queryKey:'TEXT UNIQUE', clarifiedQuery:'TEXT', latexSolution:'TEXT', category:'TEXT', difficulty:'TEXT', confidence:'REAL', verified:'BOOLEAN', hitCount:'INTEGER', createdAt:'TEXT' } },
+  all: { tables: ['users','queries','knowledge_base','subscriptions','support_tickets','support_messages','curriculum','teacher_sessions','learned_facts','user_lessons','shared_knowledge'], count: 16 }
+};
+function loadSchema(key) {
+  const schema = SCHEMAS[key];
+  document.getElementById('schemaOutput').value = JSON.stringify(schema, null, 2);
+}
+function vizSchema() {
+  const v = document.getElementById('schemaOutput').value;
+  if (!v) { toast('ابتدا یک schema انتخاب کنید', 'warning'); return; }
+  window.open('https://jsonvisio.com/editor?json=' + encodeURIComponent(v), '_blank');
+}
+
+// ── Init: handle query param from mathcha ──────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const p = new URLSearchParams(location.search);
+  if (p.get('tool') === 'mathcha') switchTab('mathcha', 'latex');
+  if (p.get('tool') === 'json')    switchTab('json', 'viz');
+  if (p.get('tool') === '123apps') document.querySelector('[data-tool="apps"]')?.scrollIntoView();
+
+  // Auto-load pending query if came from Mathcha
+  const pending = localStorage.getItem('rz-from-mathcha');
+  if (pending) { localStorage.removeItem('rz-from-mathcha'); }
+});
+</script>
+</body>
+</html>

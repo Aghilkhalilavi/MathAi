@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>راهنما — ریاضی‌یار</title>
+  
+  <!-- CSP -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bs-body-bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .help-page {
+      flex: 1;
+      padding: 2rem 1.5rem;
+    }
+
+    .help-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .btn-moss {
+      background-color: var(--bs-success);
+      color: white;
+      border: 2px solid var(--bs-success);
+      padding: 0.65rem 2rem;
+      font-weight: 700;
+      border-radius: 0.75rem;
+      transition: all 0.2s;
+    }
+
+    .btn-moss:hover {
+      background-color: var(--bs-success-border-subtle);
+      border-color: var(--bs-success-border-subtle);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(26, 92, 58, 0.3);
+    }
+
+    .btn-moss-lg {
+      padding: 0.8rem 3rem;
+      font-size: 1.1rem;
+    }
+
+    .quick-start-card {
+      border: 2px solid var(--bs-success) !important;
+      background: var(--bs-success-bg-subtle);
+      border-radius: 1rem !important;
+    }
+
+    .quick-start-card .card-body {
+      padding: 1.5rem 2rem;
+    }
+
+    .accordion-item {
+      border: 1px solid var(--bs-border-color);
+      margin-bottom: 0.25rem;
+    }
+
+    #helpPlanList[hidden], #helpPlanStatus[hidden] { display: none !important; }
+
+    .help-question {
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      color: var(--ink);
+    }
+
+    .accordion-item[open] > .help-question {
+      background: var(--moss-bg);
+      color: var(--moss);
+    }
+
+    .help-question:focus-visible, .sample-btn:focus-visible {
+      outline: 2px solid var(--moss);
+      outline-offset: -2px;
+    }
+
+    .badge-plan {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50rem;
+      font-weight: 700;
+    }
+
+    .badge-free {
+      background: var(--bs-secondary);
+      color: white;
+    }
+
+    .badge-basic {
+      background: var(--bs-primary);
+      color: white;
+    }
+
+    .badge-pro {
+      background: var(--bs-success);
+      color: white;
+    }
+
+    .sample-btn {
+      display: flex;
+      align-items: center;
+      text-align: right;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--bs-border-color);
+      background: var(--bs-body-bg);
+      color: var(--bs-body-color);
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .sample-btn:hover {
+      background: var(--bs-tertiary-bg);
+      border-color: var(--bs-success);
+      color: var(--bs-success);
+      transform: translateX(-4px);
+    }
+
+    .sample-btn .badge {
+      margin-left: 0.75rem;
+      font-size: 0.65rem;
+    }
+
+    .badge-calc {
+      background: var(--bs-primary);
+      color: white;
+    }
+
+    .badge-algebra {
+      background: var(--bs-success);
+      color: white;
+    }
+
+    .badge-matrix {
+      background: var(--bs-warning);
+      color: white;
+    }
+
+    .badge-proof {
+      background: var(--bs-danger);
+      color: white;
+    }
+
+    .badge-stat {
+      background: var(--bs-info);
+      color: white;
+    }
+
+    kbd {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.25rem;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+      .help-page {
+        padding: 1rem;
+      }
+
+      .quick-start-card .card-body {
+        padding: 1.25rem;
+      }
+
+      .btn-moss-lg {
+        padding: 0.7rem 2rem;
+        font-size: 1rem;
+      }
+    }
+
+
+/* ══ Math World Background ══ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('/images/bg-hero.svg') center / cover no-repeat;
+  opacity: 0.4;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Cards readable over background */
+.card, .auth-card, .solve-panel, .result-section, .input-section,
+.solve-container, .solve-sidebar, .sidebar-inner, .panel-content {
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+}
+</style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar-root" data-page="help"></div>
+
+  <!-- Help Page -->
+  <div class="help-page">
+    <div class="help-container">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="section-label mb-3">مستندات</div>
+        <h1>📚 راهنمای استفاده</h1>
+        <p>همه چیز درباره ریاضی‌یار — از شروع سریع تا ویژگی‌های پیشرفته</p>
+      </div>
+
+      <!-- Quick Start -->
+      <div class="card quick-start-card shadow-sm mb-4">
+        <div class="card-body">
+          <h5 class="fw-bold text-success mb-3">🚀 شروع سریع</h5>
+          <ol class="mb-0">
+            <li class="mb-2">سوال ریاضی خود را به فارسی یا انگلیسی بنویسید</li>
+            <li class="mb-2">دکمه <strong class="text-success">«حل کن»</strong> را بزنید. میان‌بر: <kbd>Ctrl+Enter</kbd> یا <kbd>⌘+Enter</kbd></li>
+            <li class="mb-2">پاسخ کامل گام‌به‌گام دریافت کنید</li>
+            <li>دسترسی به PDF را در <a href="/payment.html">صفحهٔ اشتراک</a> بررسی کنید</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <h4 class="fw-bold mb-3">❓ سوالات متداول</h4>
+      <div class="accordion shadow-sm mb-4" id="faqMain">
+        <!-- Q1 -->
+        <details class="accordion-item" id="q1" open>
+          <summary class="help-question fw-semibold">چگونه از این سرویس استفاده کنم؟</summary>
+          <div class="accordion-body text-secondary">
+            سوال ریاضی را وارد کنید و «حل کن» را بزنید. می‌توانید از <kbd>Ctrl+Enter</kbd> یا <kbd>⌘+Enter</kbd> هم استفاده کنید.
+            پاسخ کامل با راه‌حل گام‌به‌گام دریافت می‌کنید.
+          </div>
+        </details>
+
+        <!-- Q2 -->
+        <details class="accordion-item" id="q2">
+          <summary class="help-question fw-semibold">چه نوع سوالاتی را می‌توانم بپرسم؟</summary>
+          <div class="accordion-body text-secondary">
+            <ul class="mb-0">
+              <li class="mb-1">📐 معادلات و دستگاه معادلات</li>
+              <li class="mb-1">📈 مشتق، انتگرال و معادلات دیفرانسیل</li>
+              <li class="mb-1">🧮 ماتریس، دترمینان و جبر خطی</li>
+              <li class="mb-1">🔢 نظریه اعداد و اثبات‌ها</li>
+              <li>📊 آمار و احتمال | 🏆 المپیاد ریاضی</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Q3 -->
+        <details class="accordion-item" id="q3">
+          <summary class="help-question fw-semibold">سقف سوالات روزانه چقدر است؟</summary>
+          <div class="accordion-body text-secondary">
+            <p id="helpPlanStatus" class="mb-2" role="status">برای مشاهدهٔ سهمیه‌ها می‌توانید صفحهٔ اشتراک را باز کنید.</p>
+            <ul id="helpPlanList" class="list-unstyled mb-2 d-flex flex-column gap-2" hidden>
+              <li data-catalog-plan="free"><span class="badge-plan badge-free">رایگان</span> <span data-plan-limit></span> <span data-plan-pdf></span></li>
+              <li data-catalog-plan="basic"><span class="badge-plan badge-basic">پایه</span> <span data-plan-limit></span> <span data-plan-pdf></span></li>
+              <li data-catalog-plan="pro"><span class="badge-plan badge-pro">حرفه‌ای</span> <span data-plan-limit></span> <span data-plan-pdf></span></li>
+            </ul>
+            قیمت و امکانات هر طرح در <a href="/payment.html">صفحهٔ اشتراک</a> نمایش داده می‌شود.
+          </div>
+        </details>
+
+        <!-- Q4 -->
+        <details class="accordion-item" id="q4">
+          <summary class="help-question fw-semibold">آیا پاسخ‌ها دقیق هستند؟</summary>
+          <div class="accordion-body text-secondary">
+            ریاضی‌یار بسته به مسئله از موتور محاسباتی یا هوش مصنوعی استفاده می‌کند. روش و مراحل پاسخ را بررسی کنید، به‌ویژه برای سؤال‌های دست‌نویس یا پیچیده.
+          </div>
+        </details>
+
+        <!-- Q5 -->
+        <details class="accordion-item" id="q5">
+          <summary class="help-question fw-semibold">چگونه اشتراک تهیه کنم؟</summary>
+          <div class="accordion-body text-secondary">
+            طرح دلخواه را در <a href="/payment.html">صفحهٔ اشتراک</a> انتخاب کنید. اشتراک پس از تأیید پرداخت فعال می‌شود. اگر درگاه در دسترس نباشد، می‌توانید از همان صفحه برای پشتیبانی درخواست بفرستید.
+          </div>
+        </details>
+        <details class="accordion-item">
+          <summary class="help-question fw-semibold">چطور از روی عکس سؤال بپرسم؟</summary>
+          <div class="accordion-body text-secondary">
+            در <a href="/solve.html">صفحهٔ حل مسئله</a> عکس را انتخاب کنید یا داخل کادر سؤال بچسبانید. فایل PNG، JPEG، WebP یا GIF تا ۶ مگابایت پذیرفته می‌شود. متن استخراج‌شده را پیش از زدن «حل کن» بررسی کنید.
+          </div>
+        </details>
+        <details class="accordion-item">
+          <summary class="help-question fw-semibold">قوانین حل و بستهٔ مطالعه کجاست؟</summary>
+          <div class="accordion-body text-secondary">
+            پس از ورود، در <a href="/solve.html?tab=rules">تب قوانین حل</a> قانون آماده را فعال کنید یا اسکریپت خودتان را بسازید. برای ساخت فلش‌کارت یا پادکست به <a href="/study.html">بستهٔ مطالعه</a> بروید.
+          </div>
+        </details>
+      </div>
+
+      <!-- Sample Questions -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h5 class="fw-bold mb-1">📝 نمونه سوالات</h5>
+          <p class="text-secondary small mb-3">روی هر سوال کلیک کنید تا در صفحه حل قرار گیرد</p>
+          <div class="row g-2">
+            <div class="col-md-6">
+              <a class="sample-btn w-100" href="/solve.html?q=%D9%85%D8%B4%D8%AA%D9%82%20x%C2%B3%20%2B%202x%C2%B2%20-%205x%20%2B%201">
+                <span class="badge badge-calc">حساب</span>
+                مشتق چندجمله‌ای
+              </a>
+            </div>
+            <div class="col-md-6">
+              <a class="sample-btn w-100" href="/solve.html?q=%D9%85%D8%B4%D8%AA%D9%82%20sin(x)%C2%B7cos(x)">
+                <span class="badge badge-calc">حساب</span>
+                مشتق مثلثاتی
+              </a>
+            </div>
+            <div class="col-md-6">
+              <a class="sample-btn w-100" href="/solve.html?q=%D8%AD%D9%84%20x%C2%B2-7x%2B12%3D0">
+                <span class="badge badge-algebra">جبر</span>
+                معادله درجه ۲
+              </a>
+            </div>
+            <div class="col-md-6">
+              <a class="sample-btn w-100" href="/solve.html?q=%D8%AF%D8%AA%D8%B1%D9%85%DB%8C%D9%86%D8%A7%D9%86%20%5B%5B2%2C1%5D%2C%5B-1%2C3%5D%5D">
+                <span class="badge badge-matrix">ماتریس</span>
+                دترمینان
+              </a>
+            </div>
+            <div class="col-md-6">
+              <a class="sample-btn w-100" href="/solve.html?q=%D9%85%D9%82%D8%A7%D8%AF%DB%8C%D8%B1%20%D9%88%DB%8C%DA%98%D9%87%20%5B%5B4%2C1%5D%2C%5B2%2C3%5D%5D">
+                <span class="badge badge-matrix">ماتریس</span>
+                مقادیر ویژه
+              </a>
+            </div>
+            <div class="col-md-6">
+              <a class="sample-btn w-100" href="/solve.html?q=%D8%A7%D8%AB%D8%A8%D8%A7%D8%AA%20%DA%A9%D9%86%20%E2%88%9A2%20%DA%AF%D9%86%DA%AF%20%D8%A7%D8%B3%D8%AA">
+                <span class="badge badge-proof">اثبات</span>
+                برهان خلف
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center">
+        <a href="/solve.html" class="btn btn-moss btn-moss-lg px-5">
+          <i class="bi bi-calculator me-2"></i>شروع حل مسئله
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/navbar.js"></script>
+  <script src="/plan-catalog.js"></script>
+  <script>
+    (async () => {
+      const status = document.getElementById('helpPlanStatus');
+      const list = document.getElementById('helpPlanList');
+      status.textContent = 'در حال بارگیری سهمیه‌ها…';
+      try {
+        const plans = await window.planCatalog;
+        const complete = ['free', 'basic', 'pro'].every(id => {
+          const plan = plans?.get(id);
+          return Number.isSafeInteger(plan?.dailyLimit) && typeof plan?.pdfEnabled === 'boolean';
+        });
+        if (complete) {
+          list.hidden = false;
+          status.hidden = true;
+          return;
+        }
+      } catch {}
+      status.textContent = 'سهمیه‌ها بارگیری نشدند. صفحهٔ اشتراک را باز کنید یا دوباره تلاش کنید.';
+    })();
+  </script>
+<script>window.MATH_BG_CONFIG = {
+  syms: ['∑','π','√','∂','∫','∇','Δ','∞','≡','⊂'],
+  density: 22,
+  speed: 0.4,
+  opacity: 0.22,
+  colorLight: "#1a5c3a",
+  colorDark: "#52b788",
+  waves: true, grid: true,
+};</script>
+<script src="/math-bg.js" defer></script>
+</body>
+</html>

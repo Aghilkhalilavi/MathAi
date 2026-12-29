@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پروفایل — ریاضی‌یار</title>
+  
+  <!-- CSP -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bs-body-bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-page {
+      flex: 1;
+      padding: 2rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Avatar Styles */
+    .avatar-wrapper {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto;
+    }
+
+    .avatar-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid var(--bs-success);
+      overflow: hidden;
+      background: var(--bs-success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+      font-weight: 900;
+      margin: 0 auto;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-upload-btn {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      width: 36px;
+      height: 36px;
+      background: var(--bs-success);
+      color: white;
+      border: 3px solid white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .avatar-upload-btn:hover {
+      transform: scale(1.1);
+      background: var(--bs-success-bg-subtle);
+    }
+
+    .avatar-drop-zone {
+      border: 2px dashed var(--bs-border-color);
+      border-radius: 1rem;
+      padding: 3rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--bs-tertiary-bg);
+    }
+
+    .avatar-drop-zone:hover,
+    .avatar-drop-zone.dragover {
+      border-color: var(--bs-success);
+      background: var(--bs-success-bg-subtle);
+    }
+
+    /* Sidebar */
+    .profile-sidebar {
+      background: var(--bs-body-bg);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 1rem;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .nav-pills .nav-link {
+      color: var(--bs-body-color);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      transition: all 0.15s;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-pills .nav-link:hover {
+      background: var(--bs-tertiary-bg);
+      color: var(--bs-body-color);
+    }
+
+    .nav-pills .nav-link.active {
+      background: var(--bs-success-bg-subtle);
+      color: var(--bs-success);
+    }
+
+    .nav-pills .nav-link.danger {
+      color: var(--bs-danger);
+    }
+
+    .nav-pills .nav-link.danger:hover {
+      background: var(--bs-danger-bg-subtle);
+    }
+
+    .nav-pills .nav-link i {
+      margin-left: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    /* Cards */
+    .card {
+      border: 1px solid var(--bs-border-color);
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      background: transparent;
+      border-bottom: 1px solid var(--bs-border-color);
+      padding: 1.25rem 1.5rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .card-header i {
+      margin-left: 0.5rem;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    /* Plan Badges */
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bs-success-bg-subtle);
+      color: var(--bs-success);
+    }
+
+    .plan-badge.basic {
+      background: var(--bs-info-bg-subtle);
+      color: var(--bs-info);
+    }
+
+    .plan-badge.pro {
+      background: var(--bs-warning-bg-subtle);
+      color: var(--bs-warning);
+    }
+
+    .plan-badge.admin {
+      background: var(--bs-success);
+      color: white;
+    }
+
+    /* Subscription Card */
+    .sub-card {
+      background: linear-gradient(135deg, var(--bs-success) 0%, var(--bs-success-border-subtle) 100%);
+      color: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .sub-card::after {
+      content: '∑';
+      position: absolute;
+      left: -10px;
+      bottom: -20px;
+      font-size: 8rem;
+      font-weight: 900;
+      opacity: 0.1;
+    }
+
+    .sub-card.free {
+      background: var(--bs-tertiary-bg);
+      color: var(--bs-body-color);
+    }
+
+    .sub-card .plan-name {
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .sub-card .plan-detail {
+      opacity: 0.9;
+      margin-top: 0.25rem;
+    }
+
+    .sub-card .plan-meta {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .sub-card .plan-meta-item {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .sub-card .plan-meta-item strong {
+      display: block;
+      font-size: 1rem;
+      opacity: 1;
+    }
+
+    /* Plan Cards */
+    .plan-card {
+      background: var(--bs-tertiary-bg);
+      border: 2px solid transparent;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.2s;
+      height: 100%;
+      position: relative;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .plan-card.basic {
+      border-color: var(--bs-info);
+    }
+
+    .plan-card.pro {
+      border-color: var(--bs-warning);
+      background: var(--bs-warning-bg-subtle);
+    }
+
+    .plan-card .plan-badge {
+      position: absolute;
+      top: -12px;
+      right: 50%;
+      transform: translateX(50%);
+      background: var(--bs-warning);
+      color: white;
+      padding: 0.25rem 1.5rem;
+      border-radius: 50rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .plan-card .plan-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-card .plan-price {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--bs-success);
+      margin-bottom: 1rem;
+    }
+
+    .plan-card .plan-price span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--bs-secondary-color);
+    }
+
+    .plan-card ul {
+      list-style: none;
+      padding: 0;
+      text-align: right;
+      margin: 1.5rem 0;
+    }
+
+    .plan-card ul li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--bs-border-color);
+      font-size: 0.9rem;
+    }
+
+    .plan-card ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* Stats */
+    .stat-card {
+      background: var(--bs-tertiary-bg);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .stat-card .stat-value {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--bs-success);
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.8rem;
+      color: var(--bs-secondary-color);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    /* Usage Bar */
+    .usage-bar {
+      background: var(--bs-tertiary-bg);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .usage-bar .progress {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--bs-border-color);
+    }
+
+    .usage-bar .progress-bar {
+      background: var(--bs-success);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    .usage-bar .progress-bar.warning {
+      background: var(--bs-warning);
+    }
+
+    .usage-bar .progress-bar.danger {
+      background: var(--bs-danger);
+    }
+
+    /* History Table */
+    .history-table {
+      font-size: 0.9rem;
+    }
+
+    .history-table th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--bs-secondary-color);
+      font-weight: 700;
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    .history-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--bs-border-color);
+      vertical-align: middle;
+    }
+
+    .history-table tr:hover td {
+      background: var(--bs-tertiary-bg);
+    }
+
+    .query-text {
+      max-width: 250px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: block;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .status-badge.solved {
+      background: var(--bs-success-bg-subtle);
+      color: var(--bs-success);
+    }
+
+    .status-badge.error {
+      background: var(--bs-danger-bg-subtle);
+      color: var(--bs-danger);
+    }
+
+    /* Social Connect */
+    .social-connect {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background: var(--bs-tertiary-bg);
+      border-radius: 0.75rem;
+      border: 1px solid var(--bs-border-color);
+    }
+
+    .social-connect .social-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .social-connect .social-icon {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    /* Danger Zone */
+    .danger-zone {
+      border: 1px solid var(--bs-danger);
+    }
+
+    .danger-zone .card-header {
+      color: var(--bs-danger);
+    }
+
+    /* Toast */
+    .toast-custom {
+      background: var(--bs-dark);
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.75rem;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .toast-custom.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast-custom.success {
+      background: var(--bs-success);
+    }
+
+    .toast-custom.error {
+      background: var(--bs-danger);
+    }
+
+    .toast-custom.info {
+      background: var(--bs-dark);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .profile-page {
+        padding: 1rem;
+      }
+
+      .profile-sidebar {
+        margin-bottom: 1.5rem;
+      }
+
+      .avatar-wrapper {
+        width: 100px;
+        height: 100px;
+      }
+
+      .avatar-circle {
+        width: 100px;
+        height: 100px;
+        font-size: 2.5rem;
+      }
+
+      .avatar-upload-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+      }
+
+      .sub-card .plan-meta {
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .stat-card .stat-value {
+        font-size: 1.5rem;
+      }
+
+      .plan-card .plan-price {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Back Button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--bs-secondary-color);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--bs-border-color);
+      transition: all 0.15s;
+      background: var(--bs-body-bg);
+    }
+
+    .back-btn:hover {
+      color: var(--bs-success);
+      border-color: var(--bs-success);
+      transform: translateX(4px);
+    }
+
+    .back-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    /* Misc */
+    .gap-2 {
+      gap: 0.5rem;
+    }
+
+    .gap-3 {
+      gap: 1rem;
+    }
+
+    .gap-4 {
+      gap: 1.5rem;
+    }
+
+    .fw-700 {
+      font-weight: 700;
+    }
+
+    .text-truncate-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    #avatarInput,
+    #avatarInput2 {
+      display: none;
+    }
+
+
+/* ══ Math World Background ══ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('/images/bg-profile.svg') center / cover no-repeat;
+  opacity: 0.38;
+  z-index: -1;
+  pointer-events: none;
+}
+/* ── Profile Tab Panels ── */
+.content-panel { display:none; }
+.content-panel.active { display:block; }
+</style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar-root" data-page="profile"></div>
+
+  <!-- Main Content -->
+  <div class="profile-page">
+    <!-- Back Bar -->
+    <div class="back-bar">
+      <a href="/" class="back-btn">
+        <i class="bi bi-arrow-right"></i> بازگشت به صفحه اصلی
+      </a>
+      <a href="/solve.html" class="back-btn">
+        <i class="bi bi-calculator"></i> حل مسئله
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <div class="col-lg-3">
+        <div class="profile-sidebar text-center">
+          <!-- Avatar -->
+          <div class="avatar-wrapper mb-3">
+            <div class="avatar-circle" id="avatarCircle">
+              <span id="avatarInitials">؟</span>
+            </div>
+            <label class="avatar-upload-btn" for="avatarInput" title="تغییر عکس پروفایل">
+              <i class="bi bi-camera"></i>
+            </label>
+            <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp,image/gif">
+          </div>
+
+          <!-- Name & Email -->
+          <h5 class="fw-800 mb-1" id="sidebarName">در حال بارگذاری...</h5>
+          <p class="text-secondary small mb-3" id="sidebarEmail"></p>
+
+          <!-- Plan Badge -->
+          <div class="plan-badge mb-4" id="sidebarPlan">رایگان</div>
+
+          <!-- Navigation -->
+          <nav class="nav nav-pills flex-column text-start">
+            <a class="nav-link active" data-tab="info">
+              <i class="bi bi-person"></i> اطلاعات شخصی
+            </a>
+            <a class="nav-link" data-tab="security">
+              <i class="bi bi-shield-lock"></i> امنیت
+            </a>
+            <a class="nav-link" data-tab="avatar">
+              <i class="bi bi-image"></i> عکس پروفایل
+            </a>
+            <a class="nav-link" data-tab="subscription">
+              <i class="bi bi-credit-card"></i> اشتراک من
+            </a>
+            <a class="nav-link" data-tab="history">
+              <i class="bi bi-clock-history"></i> تاریخچه سوالات
+            </a>
+            <a class="nav-link" data-tab="teach">
+              <i class="bi bi-mortarboard"></i> آموزش به AI
+            </a>
+            <a class="nav-link" data-tab="settings">
+              <i class="bi bi-gear"></i> تنظیمات
+            </a>
+            <hr class="my-2">
+            <a class="nav-link danger" data-tab="logout">
+              <i class="bi bi-box-arrow-left"></i> خروج از حساب
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-lg-9">
+        <!-- INFO TAB -->
+        <div class="content-panel active" id="tab-info">
+          <div class="card">
+            <div class="card-header">
+              <i class="bi bi-person"></i> اطلاعات شخصی
+            </div>
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-700 small text-secondary">نام و نام خانوادگی</label>
+                  <input class="form-control" id="infoName" placeholder="نام کامل">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-700 small text-secondary">ایمیل</label>
+                  <input class="form-control" id="infoEmail" type="email" disabled>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-700 small text-secondary">شماره تلفن (اختیاری)</label>
+                  <input class="form-control" id="infoPhone" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-700 small text-secondary">بیوگرافی (اختیاری)</label>
+                  <input class="form-control" id="infoBio" placeholder="درباره خودتان بنویسید...">
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-success" id="saveInfoBtn">
+                    <i class="bi bi-save"></i> ذخیره تغییرات
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <i class="bi bi-graph-up"></i> آمار کاربری
+            </div>
+            <div class="card-body">
+              <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                  <div class="stat-card">
+                    <div class="stat-value" id="statTotal">۰</div>
+                    <div class="stat-label">کل سوالات</div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="stat-card">
+                    <div class="stat-value" id="statToday">۰</div>
+                    <div class="stat-label">سوال امروز</div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="stat-card">
+                    <div class="stat-value" id="statRemain">—</div>
+                    <div class="stat-label">باقی‌مانده</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="usage-bar">
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="fw-700">مصرف امروز</span>
+                  <span id="usageText" class="fw-700">۰ از ۵</span>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar" id="usageFill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECURITY TAB -->
+        <div class="content-panel" id="tab-security">
+          <div class="card">
+            <div class="card-header">
+              <i class="bi bi-shield-lock"></i> تغییر رمز عبور
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label fw-700 small text-secondary">رمز عبور فعلی</label>
+                <input class="form-control" type="password" id="secCurrent" placeholder="رمز فعلی">
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-700 small text-secondary">رمز عبور جدید</label>
+                <input class="form-control" type="password" id="secNew" placeholder="حداقل ۸ کاراکتر" minlength="8">
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-700 small text-secondary">تکرار رمز جدید</label>
+                <input class="form-control" type="password" id="secConfirm" placeholder="تکرار رمز جدید">
+              </div>
+              <button class="btn btn-success" id="changePassBtn">
+                <i class="bi bi-key"></i> تغییر رمز عبور
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <i class="bi bi-link-45deg"></i> اتصال به حساب‌های اجتماعی
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-column gap-3">
+                <div class="social-connect">
+                  <div class="social-info">
+                    <span class="social-icon">G</span>
+                    <span class="fw-700">گوگل</span>
+                  </div>
+                  <a href="/api/auth/google?next=/profile.html" class="btn btn-outline-secondary btn-sm">
+                    اتصال
+                  </a>
+                </div>
+                <div class="social-connect">
+                  <div class="social-info">
+                    <span class="social-icon">⌨</span>
+                    <span class="fw-700">گیت‌هاب</span>
+                  </div>
+                  <a href="/api/auth/github?next=/profile.html" class="btn btn-outline-secondary btn-sm">
+                    اتصال
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AVATAR TAB -->
+        <div class="content-panel" id="tab-avatar">
+          <div class="card">
+            <div class="card-header">
+              <i class="bi bi-image"></i> عکس پروفایل
+            </div>
+            <div class="card-body text-center">
+              <div class="avatar-wrapper mb-3" style="width: 120px; height: 120px;">
+                <div class="avatar-circle" id="avatarPreviewLarge" style="width: 120px; height: 120px; font-size: 3rem;">
+                  <span id="avatarPreviewInitials">؟</span>
+                </div>
+              </div>
+              <p class="text-secondary small">عکس فعلی شما</p>
+
+              <div class="avatar-drop-zone" id="dropZone">
+                <i class="bi bi-cloud-upload" style="font-size: 2.5rem;"></i>
+                <p class="fw-700 mt-2 mb-1">برای آپلود عکس کلیک کنید</p>
+                <p class="text-secondary small">یا عکس را به اینجا بکشید</p>
+                <p class="text-secondary small">JPG, PNG, WebP — حداکثر ۱.۵MB</p>
+              </div>
+              <input type="file" id="avatarInput2" accept="image/jpeg,image/png,image/webp">
+
+              <div id="cropPreview" style="display: none;" class="mt-4">
+                <p class="fw-700">پیش‌نمایش:</p>
+                <div class="d-flex align-items-center gap-3 justify-content-center flex-wrap">
+                  <img id="cropImg" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--bs-success);">
+                  <div>
+                    <p class="text-secondary small">تصویر آماده آپلود است.</p>
+                    <button class="btn btn-success" id="uploadAvatarBtn">
+                      <i class="bi bi-check-circle"></i> ذخیره عکس پروفایل
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <button class="btn btn-outline-danger" id="removeAvatarBtn" style="display: none;">
+                  <i class="bi bi-trash"></i> حذف عکس
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBSCRIPTION TAB -->
+        <div class="content-panel" id="tab-subscription">
+          <div class="sub-card free" id="subCard">
+            <div class="plan-name" id="subPlanName">اشتراک رایگان</div>
+            <div class="plan-detail" id="subPlanDetail">۵ سوال در روز</div>
+            <div class="plan-meta">
+              <div class="plan-meta-item">
+                <strong id="subStart">—</strong>
+                شروع
+              </div>
+              <div class="plan-meta-item">
+                <strong id="subEnd">—</strong>
+                پایان
+              </div>
+              <div class="plan-meta-item">
+                <strong id="subPdfStatus">✕</strong>
+                PDF
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <i class="bi bi-credit-card"></i> ارتقا اشتراک
+            </div>
+            <div class="card-body">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="plan-card basic">
+                    <div class="plan-title">پایه</div>
+                    <div class="plan-price">
+                      ۲۵۰,۰۰۰ <span>تومان/ماه</span>
+                    </div>
+                    <ul>
+                      <li>۵۰ سوال در روز</li>
+                      <li>دانلود PDF</li>
+                      <li>تاریخچه نامحدود</li>
+                    </ul>
+                    <a href="/payment.html" class="btn btn-success w-100">
+                      <i class="bi bi-cart"></i> خرید اشتراک پایه
+                    </a>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="plan-card pro">
+                    <div class="plan-badge">محبوب‌ترین</div>
+                    <div class="plan-title">حرفه‌ای</div>
+                    <div class="plan-price">
+                      ۷۰۰,۰۰۰ <span>تومان/ماه</span>
+                    </div>
+                    <ul>
+                      <li>۲۰۰ سوال در روز</li>
+                      <li>PDF + پشتیبانی</li>
+                      <li>اولویت‌دار</li>
+                    </ul>
+                    <a href="/payment.html" class="btn btn-success w-100">
+                      <i class="bi bi-cart"></i> خرید اشتراک حرفه‌ای
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- اتصال به ربات — طبقِ درخواستِ صریحِ کاربر (۲۰۲۶-۰۹-۰۴): وقتی
+          حسابِ تلگرام/بله به همین حسابِ سایت لینک بشه، شارژِ اشتراک از هرکدوم
+          (ربات یا سایت) رویِ همین یک حساب اعمال می‌شه، نه دو حسابِ جدا -->
+          <div class="card mt-4">
+            <div class="card-header">
+              <i class="bi bi-link-45deg"></i> اتصال به ربات تلگرام/بله
+            </div>
+            <div class="card-body">
+              <p class="text-secondary small">توی ربات (تلگرام یا بله) دستورِ <code>/login</code> رو بزن تا یه کدِ ۶رقمی بگیری، بعد همون کد رو اینجا وارد کن — از این به بعد شارژِ اشتراک از ربات یا سایت، رویِ همین یک حساب اعمال می‌شه.</p>
+              <div id="botLinkStatus" class="small mb-2"></div>
+              <div class="d-flex gap-2 flex-wrap">
+                <input type="text" id="botLinkCode" class="form-control" style="max-width:160px" placeholder="کدِ ۶رقمی" maxlength="6" inputmode="numeric">
+                <button class="btn btn-success" id="botLinkBtn">🔗 اتصال</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HISTORY TAB -->
+        <!-- TEACH AI TAB -->
+        <div class="content-panel" id="tab-teach">
+          <div class="card mb-3">
+            <div class="card-header d-flex align-items-center justify-content-between">
+              <span><i class="bi bi-mortarboard"></i> به AI ریاضی یاد بده</span>
+              <span class="badge bg-success-subtle text-success border border-success-subtle">داوری فوری با Mistral</span>
+            </div>
+            <div class="card-body">
+              <p class="text-secondary small mb-3">
+                یک سوال+جواب یا یک نکته ریاضی بنویس. Mistral بلافاصله صحت و کیفیت آن را بررسی می‌کند —
+                اگر تأیید شود، به دانش مشترک اضافه می‌شود و <strong>همه کاربران</strong> از طریق حل مسئله از آن استفاده می‌کنند.
+              </p>
+              <form id="lessonForm">
+                <div class="mb-3">
+                  <label class="form-label fw-700 small text-secondary">عنوان درس</label>
+                  <input type="text" class="form-control" id="lessonTitle" placeholder="مثلاً: روش سریع محاسبه مربع اعداد دورقمی" maxlength="200" required>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label class="form-label fw-700 small text-secondary">دسته‌بندی</label>
+                    <select class="form-select" id="lessonCategory">
+                      <option value="general">عمومی</option>
+                      <option value="school">مدرسه</option>
+                      <option value="pure">ریاضی محض</option>
+                      <option value="applied">ریاضی کاربردی</option>
+                      <option value="financial">مالی</option>
+                      <option value="olympiad">المپیاد</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label fw-700 small text-secondary">سطح دشواری</label>
+                    <select class="form-select" id="lessonDifficulty">
+                      <option value="beginner">مقدماتی</option>
+                      <option value="intermediate" selected>متوسط</option>
+                      <option value="advanced">پیشرفته</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-700 small text-secondary">متن درس (سوال+پاسخ یا توضیح کامل)</label>
+                  <textarea class="form-control" id="lessonContent" rows="5" maxlength="3000" placeholder="مثال: برای محاسبه مربع عددی مثل 45، آن را به (40+5)² بشکنید: 40²+2·40·5+5²=1600+400+25=2025..." required></textarea>
+                  <div class="form-text" id="lessonContentCount">۰ / ۳۰۰۰</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-700 small text-secondary">فرمول LaTeX (اختیاری)</label>
+                  <input type="text" class="form-control" id="lessonLatex" placeholder="مثلاً: (a+b)^2 = a^2+2ab+b^2" maxlength="300">
+                </div>
+                <button type="submit" class="btn btn-success" id="lessonSubmitBtn">
+                  <i class="bi bi-send-check"></i> ثبت و ارسال برای داوری
+                </button>
+              </form>
+              <div id="lessonResultBox" class="alert mt-3 d-none"></div>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-list-check"></i> درس‌های من</div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table history-table">
+                  <thead>
+                    <tr><th>عنوان</th><th>وضعیت</th><th>امتیاز داور</th><th>استفاده شده</th><th>تاریخ</th></tr>
+                  </thead>
+                  <tbody id="myLessonsTbody"></tbody>
+                </table>
+              </div>
+              <div class="d-flex justify-content-center gap-2 mt-3" id="myLessonsPager"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+              <span><i class="bi bi-people"></i> دانش مشترک — درس‌های تأییدشده همه کاربران</span>
+            </div>
+            <div class="card-body">
+              <div class="input-group mb-3">
+                <input type="text" class="form-control" id="sharedSearch" placeholder="جستجو در دانش مشترک...">
+                <button class="btn btn-outline-secondary" id="sharedSearchBtn"><i class="bi bi-search"></i></button>
+              </div>
+              <div id="sharedKnowledgeList"></div>
+              <div class="d-flex justify-content-center gap-2 mt-3" id="sharedKnowledgePager"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-panel" id="tab-history">
+          <div class="card">
+            <div class="card-header">
+              <i class="bi bi-clock-history"></i> تاریخچه سوالات
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table history-table">
+                  <thead>
+                    <tr>
+                      <th>سوال</th>
+                      <th>نوع</th>
+                      <th>تاریخ</th>
+                      <th>وضعیت</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyTbody"></tbody>
+                </table>
+              </div>
+              <div class="d-flex justify-content-center gap-2 mt-3" id="historyPager"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS TAB -->
+        <div class="content-panel" id="tab-settings">
+          <div class="card">
+            <div class="card-header">
+              <i class="bi bi-gear"></i> تنظیمات حساب
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label fw-700 small text-secondary">زبان رابط کاربری</label>
+                <select class="form-select" id="settingLang">
+                  <option value="fa">فارسی</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-700 small text-secondary">تم</label>
+                <select class="form-select" id="settingTheme">
+                  <option value="light">روشن</option>
+                  <option value="dark">تاریک</option>
+                  <option value="system">سیستم</option>
+                </select>
+              </div>
+              <button class="btn btn-success" id="saveSettingsBtn">
+                <i class="bi bi-save"></i> ذخیره
+              </button>
+            </div>
+          </div>
+
+          <div class="card danger-zone">
+            <div class="card-header">
+              <i class="bi bi-exclamation-triangle"></i> منطقه خطر
+            </div>
+            <div class="card-body">
+              <p class="text-secondary small">این عملیات غیرقابل بازگشت است.</p>
+              <button class="btn btn-outline-danger" id="deleteAccountBtn">
+                <i class="bi bi-trash"></i> حذف حساب کاربری
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container">
+    <div class="toast-custom" id="toast"></div>
+  </div>
+
+  <!-- Modals -->
+  <!-- Confirm Modal -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">تأیید</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modalMessage">
+          آیا مطمئن هستید؟
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="modalCancel" data-bs-dismiss="modal">انصراف</button>
+          <button class="btn btn-success" id="modalConfirm">تأیید</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prompt Modal -->
+  <div class="modal fade" id="promptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="promptTitle">تأیید</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p id="promptMessage">لطفاً عبارت مورد نظر را وارد کنید:</p>
+          <input type="text" class="form-control" id="promptInput" placeholder="">
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="promptCancel" data-bs-dismiss="modal">انصراف</button>
+          <button class="btn btn-success" id="promptConfirm">تأیید</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/navbar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function() {
+      'use strict';
+
+      // ── DOM Cache ──
+      var DOM = {
+        toast: document.getElementById('toast'),
+        avatarCircle: document.getElementById('avatarCircle'),
+        avatarInitials: document.getElementById('avatarInitials'),
+        avatarPreviewLarge: document.getElementById('avatarPreviewLarge'),
+        avatarPreviewInitials: document.getElementById('avatarPreviewInitials'),
+        avatarInput: document.getElementById('avatarInput'),
+        avatarInput2: document.getElementById('avatarInput2'),
+        dropZone: document.getElementById('dropZone'),
+        cropPreview: document.getElementById('cropPreview'),
+        cropImg: document.getElementById('cropImg'),
+        uploadAvatarBtn: document.getElementById('uploadAvatarBtn'),
+        removeAvatarBtn: document.getElementById('removeAvatarBtn'),
+        sidebarName: document.getElementById('sidebarName'),
+        sidebarEmail: document.getElementById('sidebarEmail'),
+        sidebarPlan: document.getElementById('sidebarPlan'),
+        infoName: document.getElementById('infoName'),
+        infoEmail: document.getElementById('infoEmail'),
+        infoPhone: document.getElementById('infoPhone'),
+        infoBio: document.getElementById('infoBio'),
+        saveInfoBtn: document.getElementById('saveInfoBtn'),
+        secCurrent: document.getElementById('secCurrent'),
+        secNew: document.getElementById('secNew'),
+        secConfirm: document.getElementById('secConfirm'),
+        changePassBtn: document.getElementById('changePassBtn'),
+        settingLang: document.getElementById('settingLang'),
+        settingTheme: document.getElementById('settingTheme'),
+        saveSettingsBtn: document.getElementById('saveSettingsBtn'),
+        deleteAccountBtn: document.getElementById('deleteAccountBtn'),
+        statTotal: document.getElementById('statTotal'),
+        statToday: document.getElementById('statToday'),
+        statRemain: document.getElementById('statRemain'),
+        usageText: document.getElementById('usageText'),
+        usageFill: document.getElementById('usageFill'),
+        historyTbody: document.getElementById('historyTbody'),
+        historyPager: document.getElementById('historyPager'),
+        subCard: document.getElementById('subCard'),
+        subPlanName: document.getElementById('subPlanName'),
+        subPlanDetail: document.getElementById('subPlanDetail'),
+        subStart: document.getElementById('subStart'),
+        subEnd: document.getElementById('subEnd'),
+        subPdfStatus: document.getElementById('subPdfStatus'),
+        modalConfirm: document.getElementById('modalConfirm'),
+        modalCancel: document.getElementById('modalCancel'),
+        promptConfirm: document.getElementById('promptConfirm'),
+        promptCancel: document.getElementById('promptCancel'),
+        promptInput: document.getElementById('promptInput'),
+      };
+
+      // ── State ──
+      var token = localStorage.getItem('tk');
+      var me = null;
+      var histPage = 1;
+      var pendingAvatarBase64 = null;
+      var toastTimer = null;
+
+      // Bootstrap Modal instances
+      var confirmModal = new bootstrap.Modal(document.getElementById('confirmModal'));
+      var promptModal = new bootstrap.Modal(document.getElementById('promptModal'));
+      var modalResolve = null;
+      var promptResolve = null;
+
+      // ── Toast ──
+      function toast(msg, type) {
+        type = type || 'info';
+        var e = DOM.toast;
+        e.textContent = msg;
+        e.className = 'toast-custom show ' + type;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() {
+          e.classList.remove('show');
+        }, 3000);
+      }
+
+      // ── Modal Helpers ──
+      function showModal(title, message) {
+        return new Promise(function(resolve) {
+          document.getElementById('modalTitle').textContent = title || 'تأیید';
+          document.getElementById('modalMessage').textContent = message || 'آیا مطمئن هستید؟';
+          modalResolve = resolve;
+          confirmModal.show();
+        });
+      }
+
+      DOM.modalConfirm.addEventListener('click', function() {
+        confirmModal.hide();
+        if (modalResolve) {
+          modalResolve(true);
+          modalResolve = null;
+        }
+      });
+
+      DOM.modalCancel.addEventListener('click', function() {
+        confirmModal.hide();
+        if (modalResolve) {
+          modalResolve(false);
+          modalResolve = null;
+        }
+      });
+
+      document.getElementById('confirmModal').addEventListener('hidden.bs.modal', function() {
+        if (modalResolve) {
+          modalResolve(false);
+          modalResolve = null;
+        }
+      });
+
+      function showPrompt(title, message, placeholder) {
+        return new Promise(function(resolve) {
+          document.getElementById('promptTitle').textContent = title || 'تأیید';
+          document.getElementById('promptMessage').textContent = message || 'لطفاً عبارت مورد نظر را وارد کنید:';
+          DOM.promptInput.value = '';
+          DOM.promptInput.placeholder = placeholder || '';
+          promptResolve = resolve;
+          promptModal.show();
+          setTimeout(function() { DOM.promptInput.focus(); }, 300);
+        });
+      }
+
+      DOM.promptConfirm.addEventListener('click', function() {
+        promptModal.hide();
+        if (promptResolve) {
+          promptResolve(DOM.promptInput.value.trim());
+          promptResolve = null;
+        }
+      });
+
+      DOM.promptCancel.addEventListener('click', function() {
+        promptModal.hide();
+        if (promptResolve) {
+          promptResolve(null);
+          promptResolve = null;
+        }
+      });
+
+      document.getElementById('promptModal').addEventListener('hidden.bs.modal', function() {
+        if (promptResolve) {
+          promptResolve(null);
+          promptResolve = null;
+        }
+      });
+
+      DOM.promptInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          promptModal.hide();
+          if (promptResolve) {
+            promptResolve(DOM.promptInput.value.trim());
+            promptResolve = null;
+          }
+        }
+        if (e.key === 'Escape') {
+          promptModal.hide();
+          if (promptResolve) {
+            promptResolve(null);
+            promptResolve = null;
+          }
+        }
+      });
+
+      // ── API Request ──
+      async function req(url, method, body) {
+        method = method || 'GET';
+        var headers = { 'Content-Type': 'application/json' };
+        if (token) {
+          headers['Authorization'] = 'Bearer ' + token;
+        }
+        var opts = { method: method, headers: headers };
+        if (body) opts.body = JSON.stringify(body);
+
+        try {
+          var response = await fetch(url, opts);
+          
+          if (!response.ok) {
+            var text = await response.text();
+            try {
+              var json = JSON.parse(text);
+              return { ok: false, error: json.error || json.message || 'خطای سرور', status: response.status };
+            } catch (_) {
+              return { ok: false, error: text || 'خطای سرور', status: response.status };
+            }
+          }
+
+          var text = await response.text();
+          if (!text) return { ok: true };
+          
+          try {
+            return JSON.parse(text);
+          } catch (_) {
+            return { ok: true, raw: text };
+          }
+        } catch (e) {
+          return { ok: false, error: e.message || 'خطا در ارتباط با سرور' };
+        }
+      }
+
+      // ── Number formatting ──
+      function n(v) {
+        if (v == null) return '۰';
+        return String(v).replace(/\d/g, function(d) {
+          return '۰۱۲۳۴۵۶۷۸۹'[d];
+        });
+      }
+
+      function esc(s) {
+        if (!s) return '';
+        var d = document.createElement('div');
+        d.textContent = s;
+        return d.innerHTML;
+      }
+
+      function fmtDate(date, withTime) {
+        if (!date) return '—';
+        var d = new Date(date);
+        if (isNaN(d)) return '—';
+        var o = { year: 'numeric', month: '2-digit', day: '2-digit' };
+        if (withTime) { o.hour = '2-digit'; o.minute = '2-digit'; }
+        return d.toLocaleDateString('fa-IR', o);
+      }
+
+      // ── Pager ──
+      function renderPager(id, total, cur, size, cb) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var pages = Math.ceil(total / size);
+        if (pages <= 1) { el.innerHTML = ''; return; }
+        var h = '';
+        h += '<button class="btn btn-outline-secondary btn-sm" data-p="' + (cur - 1) + '" ' + (cur <= 1 ? 'disabled' : '') + '>‹</button>';
+        for (var i = 1; i <= pages; i++) {
+          h += '<button class="btn btn-sm ' + (i === cur ? 'btn-success' : 'btn-outline-secondary') + '" data-p="' + i + '">' + i + '</button>';
+        }
+        h += '<button class="btn btn-outline-secondary btn-sm" data-p="' + (cur + 1) + '" ' + (cur >= pages ? 'disabled' : '') + '>›</button>';
+        el.innerHTML = h;
+        var btns = el.querySelectorAll('button[data-p]');
+        for (var j = 0; j < btns.length; j++) {
+          (function(btn) {
+            btn.addEventListener('click', function() {
+              cb(parseInt(btn.dataset.p));
+            });
+          })(btns[j]);
+        }
+      }
+
+      // ── Tab switching ──
+      function showTab(tab) {
+        var panels = document.querySelectorAll('.content-panel');
+        for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+        var links = document.querySelectorAll('.nav-pills .nav-link');
+        for (var j = 0; j < links.length; j++) links[j].classList.remove('active');
+        
+        var target = document.getElementById('tab-' + tab);
+        if (target) target.classList.add('active');
+        
+        var activeLink = document.querySelector('.nav-pills .nav-link[data-tab="' + tab + '"]');
+        if (activeLink) activeLink.classList.add('active');
+        
+        if (tab === 'history') loadHistory(1);
+        if (tab === 'avatar') syncAvatarPreview();
+        if (tab === 'teach') { loadMyLessons(1); loadSharedKnowledge(1); }
+        if (tab === 'logout') confirmLogout();
+      }
+
+      // ── Render Avatar ──
+      function renderAvatar(avatarUrl, name) {
+        var initials = (name || '؟')[0].toUpperCase();
+        
+        var circle = DOM.avatarCircle;
+        circle.innerHTML = '';
+        if (avatarUrl) {
+          var img = document.createElement('img');
+          img.src = avatarUrl;
+          img.alt = 'avatar';
+          img.onerror = function() {
+            circle.innerHTML = '<span id="avatarInitials">' + initials + '</span>';
+          };
+          circle.appendChild(img);
+        } else {
+          var span = document.createElement('span');
+          span.id = 'avatarInitials';
+          span.textContent = initials;
+          circle.appendChild(span);
+        }
+
+        syncAvatarPreview(avatarUrl, name);
+      }
+
+      function syncAvatarPreview(url, name) {
+        url = url || (me ? me.avatar : null);
+        name = name || (me ? me.name : '؟');
+        var initials = name[0].toUpperCase();
+        var large = DOM.avatarPreviewLarge;
+        large.innerHTML = '';
+        if (url) {
+          var img = document.createElement('img');
+          img.src = url;
+          img.alt = 'avatar';
+          img.onerror = function() {
+            large.innerHTML = '<span id="avatarPreviewInitials" style="font-size:3rem">' + initials + '</span>';
+          };
+          large.appendChild(img);
+        } else {
+          var span = document.createElement('span');
+          span.id = 'avatarPreviewInitials';
+          span.textContent = initials;
+          span.style.cssText = 'font-size:3rem;';
+          large.appendChild(span);
+        }
+      }
+
+      // ── Load Profile ──
+      async function loadProfile() {
+        var r = await req('/api/auth/me');
+        if (!r || !r.ok) {
+          localStorage.removeItem('tk');
+          window.location.href = '/login.html';
+          return;
+        }
+        me = r.user;
+        var sub = me.subscription || { plan: 'free', planNameFa: 'رایگان' };
+
+        DOM.sidebarName.textContent = me.name || 'کاربر';
+        DOM.sidebarEmail.textContent = me.email || '';
+
+        var planKey = me.isAdmin ? 'admin' : (sub.plan || 'free');
+        var planNames = { free: 'رایگان', basic: 'پایه', pro: 'حرفه‌ای', admin: 'ادمین 🛡️' };
+        DOM.sidebarPlan.textContent = planNames[planKey] || 'رایگان';
+        DOM.sidebarPlan.className = 'plan-badge ' + planKey;
+
+        DOM.infoName.value = me.name || '';
+        DOM.infoEmail.value = me.email || '';
+        DOM.infoPhone.value = me.phone || '';
+        DOM.infoBio.value = me.bio || '';
+
+        renderAvatar(me.avatar, me.name);
+
+        var isAdmin = me.isAdmin;
+        DOM.subCard.className = 'sub-card ' + ((planKey === 'free' && !isAdmin) ? 'free' : '');
+        DOM.subPlanName.textContent = isAdmin ? 'ادمین — بدون محدودیت' : (sub.planNameFa || planNames[planKey] || 'رایگان');
+        DOM.subPlanDetail.textContent = isAdmin ? 'دسترسی کامل به همه امکانات' : (sub.plan === 'pro' ? 'سوال نامحدود' : sub.plan === 'basic' ? '۵۰ سوال در روز' : '۵ سوال در روز');
+        DOM.subStart.textContent = fmtDate(sub.startDate || sub.createdAt) || '—';
+        DOM.subEnd.textContent = isAdmin ? '∞' : (sub.expiresAt ? fmtDate(sub.expiresAt) : 'نامحدود');
+        DOM.subPdfStatus.textContent = (isAdmin || sub.pdfEnabled || planKey !== 'free') ? '✓' : '✕';
+
+        DOM.removeAvatarBtn.style.display = me.avatar ? 'inline-flex' : 'none';
+
+        await loadStats();
+      }
+
+      // ── Stats ──
+      async function loadStats() {
+        var r = await req('/api/user/stats');
+        if (!r || !r.ok) return;
+        var s = r.stats || {};
+        DOM.statTotal.textContent = n(s.totalQueries);
+        DOM.statToday.textContent = n(s.queriesToday);
+
+        var isAdmin = me && me.isAdmin;
+        var limit = isAdmin ? Infinity : (s.dailyLimit || 5);
+        var used = s.queriesToday || 0;
+
+        if (isAdmin) {
+          DOM.statRemain.textContent = '∞';
+          DOM.usageText.textContent = 'بدون محدودیت';
+          DOM.usageFill.style.width = '0%';
+          DOM.usageFill.className = 'progress-bar';
+        } else {
+          var remain = Math.max(0, limit - used);
+          DOM.statRemain.textContent = n(remain);
+          DOM.usageText.textContent = n(used) + ' از ' + n(limit);
+          var pct = limit > 0 ? Math.min(100, Math.round(used / limit * 100)) : 0;
+          DOM.usageFill.style.width = pct + '%';
+          DOM.usageFill.className = 'progress-bar' + (pct >= 90 ? ' danger' : pct >= 70 ? ' warning' : '');
+        }
+      }
+
+      // ── Save Info ──
+      async function saveInfo() {
+        var name = DOM.infoName.value.trim();
+        var phone = DOM.infoPhone.value.trim();
+        var bio = DOM.infoBio.value.trim();
+        if (!name || name.length < 2) {
+          toast('نام باید حداقل ۲ کاراکتر باشد', 'error');
+          return;
+        }
+        var r = await req('/api/auth/profile', 'PUT', { name: name, phone: phone, bio: bio });
+        if (r && r.ok) {
+          toast('✅ اطلاعات ذخیره شد', 'success');
+          me.name = name;
+          renderAvatar(me.avatar, name);
+        } else {
+          toast(r.error || 'خطا', 'error');
+        }
+      }
+
+      // ── Change Password ──
+      async function changePassword() {
+        var current = DOM.secCurrent.value;
+        var newPass = DOM.secNew.value;
+        var confirm = DOM.secConfirm.value;
+        if (!current) { toast('رمز فعلی را وارد کنید', 'error'); return; }
+        if (!newPass || newPass.length < 8) { toast('رمز جدید حداقل ۸ کاراکتر باشد', 'error'); return; }
+        if (newPass !== confirm) { toast('رمز جدید با تکرار آن مطابقت ندارد', 'error'); return; }
+        var r = await req('/api/auth/change-password', 'PUT', { currentPassword: current, newPassword: newPass });
+        if (r && r.ok) {
+          toast('✅ رمز عبور تغییر کرد', 'success');
+          DOM.secCurrent.value = '';
+          DOM.secNew.value = '';
+          DOM.secConfirm.value = '';
+        } else {
+          toast(r.error || 'خطا', 'error');
+        }
+      }
+
+      // ── Avatar ──
+      function handleAvatarFile(e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        processAvatarFile(file);
+        e.target.value = '';
+      }
+
+      function processAvatarFile(file) {
+        if (!file.type.startsWith('image/')) { toast('فقط فایل تصویری قبول می‌شود', 'error'); return; }
+        if (file.size > 2 * 1024 * 1024) { toast('حجم فایل بیش از ۲MB است', 'error'); return; }
+        
+        var reader = new FileReader();
+        reader.onload = function(e) {
+          var img = new Image();
+          img.onload = function() {
+            var maxSize = 400;
+            var width = img.width;
+            var height = img.height;
+            if (width > maxSize || height > maxSize) {
+              var ratio = Math.min(maxSize / width, maxSize / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
+            var canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            var ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            var base64 = canvas.toDataURL('image/jpeg', 0.85);
+            pendingAvatarBase64 = base64;
+            DOM.cropImg.src = base64;
+            DOM.cropPreview.style.display = 'block';
+            var circle = DOM.avatarCircle;
+            circle.innerHTML = '';
+            var previewImg = document.createElement('img');
+            previewImg.src = base64;
+            previewImg.alt = 'preview';
+            circle.appendChild(previewImg);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      async function uploadAvatar() {
+        if (!pendingAvatarBase64) { toast('تصویری انتخاب نشده', 'error'); return; }
+        toast('در حال آپلود...', 'info');
+        var r = await req('/api/user/avatar', 'POST', { avatar: pendingAvatarBase64 });
+        if (r && r.ok) {
+          me.avatar = pendingAvatarBase64;
+          pendingAvatarBase64 = null;
+          DOM.cropPreview.style.display = 'none';
+          DOM.removeAvatarBtn.style.display = 'inline-flex';
+          syncAvatarPreview(me.avatar, me.name);
+          toast('✅ عکس پروفایل ذخیره شد', 'success');
+        } else {
+          toast(r.error || 'خطا در آپلود', 'error');
+        }
+      }
+
+      async function removeAvatar() {
+        var confirmed = await showModal('حذف عکس', 'آیا از حذف عکس پروفایل اطمینان دارید؟');
+        if (!confirmed) return;
+        
+        var r = await req('/api/user/avatar', 'DELETE');
+        if (r && r.ok) {
+          me.avatar = null;
+          pendingAvatarBase64 = null;
+          DOM.cropPreview.style.display = 'none';
+          DOM.removeAvatarBtn.style.display = 'none';
+          renderAvatar(null, me.name);
+          toast('✅ عکس حذف شد', 'success');
+        } else {
+          toast(r.error || 'خطا', 'error');
+        }
+      }
+
+      // ── History ──
+      async function loadHistory(page) {
+        page = page || 1;
+        histPage = page;
+        var r = await req('/api/user/queries?page=' + page + '&limit=10');
+        var tbody = DOM.historyTbody;
+        var items = (r && r.items) || [];
+        if (!items.length) {
+          tbody.innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">هنوز سوالی نپرسیدی 🧮</td></tr>';
+          DOM.historyPager.innerHTML = '';
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          var q = item.query || '—';
+          var type = item.mathType || item.type || '—';
+          var date = fmtDate(item.createdAt || item.timestamp, true);
+          var status = item.status === 'error' ? 'error' : 'solved';
+          var statusLabel = item.status === 'error' ? '❌ خطا' : '✅ حل شده';
+          html += '<tr><td><span class="query-text" title="' + esc(q) + '">' + esc(q) + '</span></td>' +
+                  '<td>' + esc(type) + '</td>' +
+                  '<td class="text-secondary">' + date + '</td>' +
+                  '<td><span class="status-badge ' + status + '">' + statusLabel + '</span></td></tr>';
+        }
+        tbody.innerHTML = html;
+        renderPager('historyPager', r.total || items.length, page, 10, loadHistory);
+      }
+
+      // ════════════════════════════════════════════════════════════
+      // TEACH AI — هر کاربر می‌تواند به AI ریاضی یاد بدهد
+      // ════════════════════════════════════════════════════════════
+      var myLessonsPage = 1;
+      var sharedKnowledgePage = 1;
+
+      var lessonForm = document.getElementById('lessonForm');
+      var lessonContent = document.getElementById('lessonContent');
+      var lessonContentCount = document.getElementById('lessonContentCount');
+      var lessonResultBox = document.getElementById('lessonResultBox');
+      var lessonSubmitBtn = document.getElementById('lessonSubmitBtn');
+
+      if (lessonContent) {
+        lessonContent.addEventListener('input', function() {
+          lessonContentCount.textContent = n(lessonContent.value.length) + ' / ۳۰۰۰';
+        });
+      }
+
+      if (lessonForm) {
+        lessonForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          var title = document.getElementById('lessonTitle').value.trim();
+          var content = lessonContent.value.trim();
+          var latex = document.getElementById('lessonLatex').value.trim();
+          var category = document.getElementById('lessonCategory').value;
+          var difficulty = document.getElementById('lessonDifficulty').value;
+
+          if (title.length < 5) { toast('عنوان درس باید حداقل ۵ کاراکتر باشد', 'error'); return; }
+          if (content.length < 20) { toast('متن درس باید حداقل ۲۰ کاراکتر باشد', 'error'); return; }
+
+          lessonSubmitBtn.disabled = true;
+          lessonSubmitBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> در حال داوری توسط Mistral...';
+          lessonResultBox.classList.add('d-none');
+
+          var r = await req('/api/lessons', 'POST', { title: title, content: content, latex: latex, category: category, difficulty: difficulty });
+
+          lessonSubmitBtn.disabled = false;
+          lessonSubmitBtn.innerHTML = '<i class="bi bi-send-check"></i> ثبت و ارسال برای داوری';
+
+          if (!r || !r.ok) {
+            toast((r && r.error) || 'خطا در ثبت درس', 'error');
+            return;
+          }
+
+          var boxClass = r.status === 'approved' ? 'alert-success' : r.status === 'rejected' ? 'alert-danger' : 'alert-warning';
+          var icon = r.status === 'approved' ? '✅' : r.status === 'rejected' ? '❌' : '⏳';
+          lessonResultBox.className = 'alert mt-3 ' + boxClass;
+          lessonResultBox.innerHTML = '<strong>' + icon + ' ' + esc(r.message || '') + '</strong>' +
+            (r.verdict ? '<div class="small mt-1">نظر داور: ' + esc(r.verdict) + '</div>' : '') +
+            (typeof r.score === 'number' ? '<div class="small text-secondary">امتیاز کیفیت: ' + Math.round(r.score * 100) + '٪</div>' : '');
+          lessonResultBox.classList.remove('d-none');
+
+          if (r.status === 'approved') {
+            toast('🎉 درس شما به دانش مشترک اضافه شد!', 'success');
+            lessonForm.reset();
+            lessonContentCount.textContent = '۰ / ۳۰۰۰';
+          }
+
+          loadMyLessons(1);
+          if (r.status === 'approved') loadSharedKnowledge(1);
+        });
+      }
+
+      var LESSON_STATUS_LABELS = {
+        pending: '<span class="status-badge" style="background:var(--bs-warning-bg-subtle);color:var(--bs-warning-text-emphasis)">⏳ در انتظار</span>',
+        approved: '<span class="status-badge solved">✅ تأیید شد</span>',
+        rejected: '<span class="status-badge error">❌ رد شد</span>',
+      };
+
+      async function loadMyLessons(page) {
+        page = page || 1;
+        myLessonsPage = page;
+        var r = await req('/api/lessons/mine?page=' + page + '&limit=10');
+        var tbody = document.getElementById('myLessonsTbody');
+        var items = (r && r.items) || [];
+        if (!items.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="text-center text-secondary py-4">هنوز درسی ثبت نکردی 🎓</td></tr>';
+          document.getElementById('myLessonsPager').innerHTML = '';
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var scoreText = (it.reviewScore != null) ? Math.round(it.reviewScore * 100) + '٪' : '—';
+          html += '<tr><td><span class="query-text" title="' + esc(it.title) + '">' + esc(it.title) + '</span></td>' +
+                  '<td>' + (LESSON_STATUS_LABELS[it.status] || it.status) + '</td>' +
+                  '<td>' + scoreText + '</td>' +
+                  '<td>' + n(it.useCount || 0) + ' بار</td>' +
+                  '<td class="text-secondary">' + fmtDate(it.createdAt) + '</td></tr>';
+        }
+        tbody.innerHTML = html;
+        renderPager('myLessonsPager', r.total || items.length, page, 10, loadMyLessons);
+      }
+
+      async function loadSharedKnowledge(page, search) {
+        page = page || 1;
+        sharedKnowledgePage = page;
+        var q = search != null ? search : (document.getElementById('sharedSearch').value.trim());
+        var url = '/api/lessons/shared?page=' + page + '&limit=10' + (q ? '&search=' + encodeURIComponent(q) : '');
+        var r = await req(url);
+        var container = document.getElementById('sharedKnowledgeList');
+        var items = (r && r.items) || [];
+        if (!items.length) {
+          container.innerHTML = '<p class="text-secondary text-center py-3">دانشی یافت نشد</p>';
+          document.getElementById('sharedKnowledgePager').innerHTML = '';
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          html += '<div class="border rounded-3 p-3 mb-2">' +
+            '<div class="d-flex justify-content-between align-items-start gap-2">' +
+              '<strong class="small">' + esc(it.topic) + '</strong>' +
+              '<span class="badge bg-secondary-subtle text-secondary-emphasis">' + esc(it.category) + '</span>' +
+            '</div>' +
+            '<p class="small text-secondary mt-2 mb-1">' + esc(it.fact) + '</p>' +
+            '<div class="small text-secondary"><i class="bi bi-person"></i> ' + esc(it.authorName || 'ناشناس') +
+            ' &nbsp;·&nbsp; <i class="bi bi-graph-up"></i> ' + n(it.useCount || 0) + ' بار استفاده شده' +
+            ' &nbsp;·&nbsp; ' + fmtDate(it.createdAt) + '</div>' +
+          '</div>';
+        }
+        container.innerHTML = html;
+        renderPager('sharedKnowledgePager', r.total || items.length, page, 10, function(p) { loadSharedKnowledge(p); });
+      }
+
+      var sharedSearchBtn = document.getElementById('sharedSearchBtn');
+      if (sharedSearchBtn) {
+        sharedSearchBtn.addEventListener('click', function() { loadSharedKnowledge(1); });
+      }
+      var sharedSearchInput = document.getElementById('sharedSearch');
+      if (sharedSearchInput) {
+        sharedSearchInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') { e.preventDefault(); loadSharedKnowledge(1); }
+        });
+      }
+
+      // ── Settings ──
+      function setTheme(val) {
+        var dark = val === 'dark' || (val === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+        localStorage.setItem('theme', val);
+      }
+
+      function saveSettings() {
+        var lang = DOM.settingLang.value;
+        var theme = DOM.settingTheme.value;
+        localStorage.setItem('lang', lang);
+        setTheme(theme);
+        toast('✅ تنظیمات ذخیره شد', 'success');
+      }
+
+      async function deleteAccount() {
+        var confirmed = await showModal('حذف حساب کاربری', 'آیا از حذف حساب خود اطمینان دارید؟ این عملیات غیرقابل بازگشت است.');
+        if (!confirmed) return;
+        
+        var confirmText = await showPrompt('تأیید نهایی', 'برای تأیید، کلمه "حذف" را تایپ کنید:', 'حذف');
+        if (confirmText !== 'حذف') { toast('عملیات لغو شد', 'info'); return; }
+        
+        var r = await req('/api/auth/delete-account', 'DELETE');
+        if (r && r.ok) {
+          localStorage.removeItem('tk');
+          window.location.href = '/';
+        } else {
+          toast(r.error || 'خطا', 'error');
+        }
+      }
+
+      function confirmLogout() {
+        showModal('خروج از حساب', 'آیا از خروج اطمینان دارید؟').then(function(confirmed) {
+          if (confirmed) {
+            localStorage.removeItem('tk');
+            window.location.href = '/';
+          }
+        });
+      }
+
+      // ── Init ──
+      document.addEventListener('DOMContentLoaded', async function() {
+        if (!token) {
+          window.location.href = '/login.html?next=/profile.html';
+          return;
+        }
+
+        var params = new URLSearchParams(location.search);
+        var oauthToken = params.get('token');
+        if (oauthToken) {
+          localStorage.setItem('tk', oauthToken);
+          history.replaceState({}, '', '/profile.html');
+          location.reload();
+          return;
+        }
+
+        await loadProfile();
+
+        var savedTheme = localStorage.getItem('theme') || 'light';
+        DOM.settingTheme.value = savedTheme;
+        setTheme(savedTheme);
+
+        // اتصال به ربات — طبقِ درخواستِ کاربر: کدِ ۶رقمیِ گرفته‌شده از /login
+        // توی ربات رو اینجا وارد می‌کنه تا حسابِ تلگرام/بله به همین حسابِ
+        // سایت لینک بشه
+        var botLinkBtn = document.getElementById('botLinkBtn');
+        if (botLinkBtn) {
+          botLinkBtn.addEventListener('click', async function() {
+            var codeInput = document.getElementById('botLinkCode');
+            var status = document.getElementById('botLinkStatus');
+            var code = (codeInput.value || '').trim();
+            if (!/^\d{6}$/.test(code)) {
+              status.textContent = 'کد باید ۶ رقم باشد.';
+              status.className = 'small mb-2 text-danger';
+              return;
+            }
+            botLinkBtn.disabled = true;
+            try {
+              var res = await fetch('/api/auth/link-bot', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                body: JSON.stringify({ code: code }),
+              });
+              var data = await res.json();
+              if (data.ok) {
+                status.textContent = '✅ حساب ' + (data.platform === 'telegram' ? 'تلگرام' : 'بله') + ' با موفقیت وصل شد.';
+                status.className = 'small mb-2 text-success';
+                codeInput.value = '';
+              } else {
+                status.textContent = data.error || 'کد نامعتبر یا منقضی‌شده است.';
+                status.className = 'small mb-2 text-danger';
+              }
+            } catch (e) {
+              status.textContent = 'خطا در اتصال به سرور.';
+              status.className = 'small mb-2 text-danger';
+            } finally {
+              botLinkBtn.disabled = false;
+            }
+          });
+        }
+
+        // Tab clicks
+        var navLinks = document.querySelectorAll('.nav-pills .nav-link');
+        for (var i = 0; i < navLinks.length; i++) {
+          (function(link) {
+            link.addEventListener('click', function(e) {
+              var tab = link.dataset.tab;
+              if (tab) showTab(tab);
+            });
+          })(navLinks[i]);
+        }
+
+        // Event bindings
+        DOM.saveInfoBtn.addEventListener('click', saveInfo);
+        DOM.changePassBtn.addEventListener('click', changePassword);
+        DOM.avatarInput.addEventListener('change', handleAvatarFile);
+        DOM.avatarInput2.addEventListener('change', handleAvatarFile);
+        DOM.uploadAvatarBtn.addEventListener('click', uploadAvatar);
+        DOM.removeAvatarBtn.addEventListener('click', removeAvatar);
+
+        DOM.dropZone.addEventListener('click', function() {
+          DOM.avatarInput2.click();
+        });
+        DOM.dropZone.addEventListener('dragover', function(e) {
+          e.preventDefault();
+          DOM.dropZone.classList.add('dragover');
+        });
+        DOM.dropZone.addEventListener('dragleave', function() {
+          DOM.dropZone.classList.remove('dragover');
+        });
+        DOM.dropZone.addEventListener('drop', function(e) {
+          e.preventDefault();
+          DOM.dropZone.classList.remove('dragover');
+          var file = e.dataTransfer.files[0];
+          if (file) processAvatarFile(file);
+        });
+
+        DOM.saveSettingsBtn.addEventListener('click', saveSettings);
+        DOM.deleteAccountBtn.addEventListener('click', deleteAccount);
+        DOM.settingTheme.addEventListener('change', function() {
+          setTheme(this.value);
+        });
+
+        console.log('✅ Profile page initialized with Bootstrap');
+      });
+    })();
+  </script>
+<script>window.MATH_BG_CONFIG = {
+  syms: ['∫','∑','π','∇','λ','∞','Δ','√','θ','φ','∂','≡'],
+  density: 30,
+  speed: 0.5,
+  opacity: 0.24,
+  colorLight: "#1a5c3a",
+  colorDark: "#52b788",
+  waves: true, grid: true,
+};</script>
+<script src="/math-bg.js" defer></script>
+</body>
+</html>
