@@ -1,0 +1,10 @@
+services:
+  web2api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./web2api.db:/app/web2api.db
+    restart: unless-stopped

@@ -1,0 +1,10 @@
+.venv
+__pycache__
+*.pyc
+.playwright-browsers
+.playwright-profile-*
+*.db
+*.log
+*.vsix
+node_modules
+.git

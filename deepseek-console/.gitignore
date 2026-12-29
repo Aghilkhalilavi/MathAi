@@ -1,0 +1,53 @@
+.console-access-key
+.gemini-api-key
+.grok-provider.json
+.notebooklm-provider.json
+.notebooklm-provider.json.*
+.notebooklm-server-token
+.notebooklm-expected-account*
+.notebooklm-runtime/
+.runtime-cache.json
+.response-cache.json
+.pool-learning.json
+__pycache__/
+*/__pycache__/
+
+.account-logins.json*
+.host-login.json*
+_backup-before-autologin/
+.tg-bridge.json
+
+.chatgpt-chrome/
+node_modules/
+.venv/
+.playwright-browsers/
+.pytest_cache/
+.qodo/
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime data, logs and databases
+logs/
+data/
+work/
+sites/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups and archives
+*.bak
+*.bak-*
+*.zip
+_archive-*/
+app/_backup_*/
+_backup-*/
+
+# Debug output
+debug_kartabl.html

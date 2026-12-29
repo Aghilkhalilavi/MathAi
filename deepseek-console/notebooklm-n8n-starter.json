@@ -1,0 +1,32 @@
+{
+  "name": "NotebookLM - فهرست دفترچه‌ها از کنسول 4100",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7b73b01d-797e-44b9-8f05-820de6c15e76",
+      "name": "اجرای دستی",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4100/api/notebooklm/workspace",
+        "options": {}
+      },
+      "id": "0613d12c-0fd1-4d03-9b96-0e5e76b83ec0",
+      "name": "دریافت دفترچه‌های NotebookLM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [490, 300]
+    }
+  ],
+  "connections": {
+    "اجرای دستی": {
+      "main": [[{"node": "دریافت دفترچه‌های NotebookLM", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1"},
+  "active": false
+}

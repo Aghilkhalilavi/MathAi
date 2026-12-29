@@ -1,0 +1,2053 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ریاضی‌یار · درگاه Math-Solver · ۴۱۰۰</title>
+<style>
+  :root { --bg:#f7f8fb; --nav:#f1f3f8; --card:#fff; --ink:#1d2230; --mut:#7b8293; --line:#e2e5ec; --pri:#4f6df5; --ok:#16a36a; --bad:#dc4c5b; --warn:#d88916; --soft:#f7f8fc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.7 Tahoma,"Segoe UI",sans-serif; }
+  #app:not(.hide){min-height:100vh}
+  nav { position:fixed; inset:0 auto 0 0; z-index:5; width:272px; background:var(--nav); border-right:1px solid var(--line); display:flex; flex-direction:column; gap:5px; padding:22px 14px; overflow-y:auto; }
+  nav .brand { font-size:18px; font-weight:800; margin:0 4px 18px; padding:5px 8px 17px; border-bottom:1px solid var(--line); white-space:nowrap; } nav .brand i { color:var(--pri); font-style:normal; }
+  nav a { color:var(--mut); padding:10px 13px; text-decoration:none; cursor:pointer; border-radius:10px; white-space:nowrap; }
+  nav a:hover { background:#e9ecf5; color:var(--ink); } nav a.act { color:var(--pri); background:#fff; box-shadow:0 5px 18px rgba(35,45,80,.07); } nav .sp { flex:1; }
+  .wrap { margin-left:272px; max-width:1280px; padding:32px 32px 80px; }
+  section.page>h1,section>h1{font-size:22px;margin:0 0 4px}section>.sub{margin-bottom:16px}section>h1+.sub+*{margin-top:0}
+  section button{font-size:14px}section .row>select{width:auto!important;min-width:200px;max-width:100%}#t-logs>.card,#t-convs>.card{max-height:75vh;overflow:auto}
+  nav .ng{font-size:11px;color:var(--mut);opacity:.75;margin:14px 8px 4px;letter-spacing:.3px}.crumb{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut);margin-bottom:14px}.crumb b{color:var(--ink)}.crumb a{cursor:pointer;color:var(--pri)}.crumb .sep{opacity:.5}
+  h1 { font-size:22px; margin:0 0 4px; } .sub { color:var(--mut); font-size:12px; margin-bottom:16px; }
+  .note { background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.35); color:#f5c469; border-radius:10px; padding:10px 14px; font-size:12px; margin-bottom:16px; }
+  .prov{border:1px solid var(--line);border-inline-start:4px solid var(--mut);border-radius:12px;padding:12px 14px;margin-top:12px;background:var(--soft)}.prov-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.prov.p-ds{border-inline-start-color:var(--pri)}.prov.p-grok{border-inline-start-color:#111}.prov.p-gem{border-inline-start-color:var(--warn)}
+  #providerStatus{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}#providerStatus .prov{margin-top:0}.tcard .caps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.prov.p-cg{border-inline-start-color:#10a37f}.prov.p-nb{border-inline-start-color:#8b5cf6}.prov.p-qw{border-inline-start-color:#615ced}.prov.p-cand.ok{border-inline-start-color:var(--ok)}.prov.p-cand.warn{border-inline-start-color:var(--warn)}.prov.p-cand.no,.prov.p-cand.gone{border-inline-start-color:var(--bad)}
+  .brain{padding:20px}.brain-core{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#eef2ff,#f7f8fc);border:1px solid var(--line);max-width:420px;margin:0 auto}.brain-core b{font-size:18px}.brain-links{height:22px;margin:0 auto;width:50%;border-inline:2px solid var(--line);border-top:2px solid var(--line);border-radius:12px 12px 0 0;margin-top:10px}.brain-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:-1px}.brain-branches .prov{margin-top:0}.branch-title{margin:18px 0 10px;display:flex;gap:8px;align-items:center}details.more{margin-top:8px}details.more>summary{cursor:pointer;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--mut);margin-bottom:12px}
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:16px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:0 8px 28px rgba(31,39,67,.04); }
+  .stat .k { color:var(--mut); font-size:12px; } .stat .v { font-size:24px; font-weight:700; margin-top:2px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; box-shadow:0 8px 28px rgba(31,39,67,.04); }
+  h2 { font-size:15px; margin:0 0 4px; } .hint { color:var(--mut); font-size:12px; margin-bottom:12px; }
+  input, select, textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:inherit; margin-bottom:8px; font:inherit; direction:ltr; text-align:left; }
+  .fa { direction:rtl; text-align:right; }
+  button { background:var(--pri); color:#fff; border:0; border-radius:8px; padding:8px 16px; cursor:pointer; font:inherit; }
+  button.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); } button.del { background:transparent; color:var(--bad); border:1px solid var(--line); padding:4px 10px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .between { justify-content:space-between; }
+  table { width:100%; border-collapse:collapse; font-size:13px; } th { color:var(--mut); font-weight:400; text-align:right; padding:8px 6px; border-bottom:1px solid var(--line); }
+  td { padding:9px 6px; border-bottom:1px solid var(--line); vertical-align:top; } .ltr { direction:ltr; text-align:left; unicode-bidi:plaintext; }
+  .mut { color:var(--mut); } .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); } .empty { color:var(--mut); text-align:center; padding:26px; }
+  .feat { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); } .feat:last-child { border:0; }
+  .sw { position:relative; width:42px; height:24px; background:var(--line); border-radius:99px; cursor:pointer; flex-shrink:0; transition:.15s; }
+  .sw::after { content:""; position:absolute; top:3px; right:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.15s; }
+  .sw.on { background:var(--ok); } .sw.on::after { right:21px; }
+  .chat { max-height:340px; overflow:auto; margin-bottom:10px; } .msg { padding:9px 12px; border-radius:10px; margin-bottom:8px; white-space:pre-wrap; }
+  .msg.u { background:#eef2ff; } .msg.a { background:#f2fbf7; border:1px solid #d5eee3; }
+  .event-tools{display:grid;grid-template-columns:minmax(220px,1fr) 170px auto;gap:8px;margin:12px 0}
+  .event-list{display:grid;gap:10px}.event{border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden}
+  .event summary{display:grid;grid-template-columns:150px 100px minmax(180px,1fr) 100px 90px;gap:10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+  .event summary::-webkit-details-marker{display:none}.event[open]{border-color:#bfc8f8;box-shadow:0 7px 22px rgba(79,109,245,.08)}
+  .event-body{border-top:1px solid var(--line);padding:14px;background:var(--soft)}
+  .event-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:10px}.event-kv{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px}.event-kv b{display:block;color:var(--mut);font-size:11px}
+  pre.json{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font:12px/1.7 Consolas,monospace;max-height:420px;overflow:auto}
+  .badge{display:inline-flex;padding:2px 8px;border-radius:99px;background:#eef1f7;color:#596174;font-size:11px}.badge.smartbot{background:#e9efff;color:#3656d4}.badge.gateway{background:#e9f8f1;color:#08794c}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.meter{height:8px;background:#edf0f6;border-radius:99px;overflow:hidden;margin-top:5px}.meter>i{display:block;height:100%;background:var(--pri);border-radius:99px}.account-load{display:grid;grid-template-columns:minmax(110px,1fr) 3fr 54px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.account-load:last-child{border:0}.alert{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:12px}.alert.ok{background:#eefaf5;border:1px solid #cdebdc}.alert.warn{background:#fff8eb;border:1px solid #f3dbad}.dash-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.dash-tools select{width:auto;min-width:150px;margin:0}.dash-tools .mut{margin-right:auto}
+  #toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#e8eaf3; color:#0d0f17; padding:9px 16px; border-radius:8px; display:none; z-index:9; max-width:90%; }
+  .hide { display:none !important; }
+  @media(max-width:820px){nav .ng{display:none}nav{position:sticky;inset:auto;width:auto;height:auto;flex-direction:row;padding:8px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}nav .brand{font-size:14px;border:0;margin:0;padding:9px}nav .sp{display:none}.wrap{margin:0;padding:18px 12px 60px}.event summary{grid-template-columns:1fr 90px}.event summary span:nth-child(2),.event summary span:nth-child(5){display:none}.event-tools{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.account-load{grid-template-columns:100px 1fr 45px}.dash-tools .mut{width:100%;margin:0}}
+</style>
+<style>
+  /* Open-source dashboard conventions: clear hierarchy, status chips, responsive shell. */
+  :root{--bg:#f4f7fb;--nav:#101827;--card:#fff;--ink:#172033;--mut:#68758a;--line:#e4e9f2;--pri:#4867f2;--ok:#159b70;--bad:#d94f68;--soft:#f7f9fd;--shadow:0 18px 55px rgba(27,42,76,.08)}
+  html{scroll-behavior:smooth;overflow-x:hidden}body,#app{overflow-x:hidden;background:radial-gradient(circle at 8% 0%,#eef2ff 0,transparent 34%),var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px}
+  nav{width:288px;padding:24px 16px;background:linear-gradient(180deg,#111b2d,#17243a);border:0;box-shadow:12px 0 35px rgba(16,24,39,.14)}nav .brand{color:#f8fbff;font-size:19px;border-bottom-color:rgba(255,255,255,.1);padding:7px 10px 20px;margin:0 4px 20px}nav .brand i{color:#8ca2ff;text-shadow:0 0 18px rgba(140,162,255,.7)}nav .ng{color:#9aa8bf;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:18px 10px 6px}nav a{color:#c2ccdc;border-radius:11px;padding:10px 13px;transition:.18s}nav a:hover{color:#fff;background:rgba(255,255,255,.09);transform:translateX(-2px)}nav a.act{color:#fff;background:linear-gradient(90deg,#566ff5,#7b61ff);box-shadow:0 8px 22px rgba(61,83,200,.3)}nav #who{color:#aebbd0}
+  .wrap{width:calc(100% - 288px);max-width:1420px;margin-left:288px;padding:38px 42px 90px;min-width:0;overflow-x:clip}section>h1,section.page>h1{font-size:30px;letter-spacing:-.8px;line-height:1.25}section>.sub,.sub{font-size:14px;color:#77849a;margin-bottom:22px}.card,.stat{border-color:#d8e0ed;border-radius:20px;box-shadow:var(--shadow);max-width:100%;min-width:0}.card{padding:22px;margin-bottom:20px}.stat{padding:20px;background:linear-gradient(145deg,#fff,#f8faff)}.stat .k{font-size:13px;color:#78869b}.stat .v{font-size:28px;color:#18243a}.brain{padding:25px;background:linear-gradient(145deg,#fff,#f2f6ff)}.brain-core{max-width:540px;padding:20px;border-radius:18px;border-color:#dbe3ff;box-shadow:0 10px 30px rgba(69,91,190,.08)}.prov{border-radius:16px;padding:16px 18px;background:linear-gradient(145deg,#fff,#fbfcff)}.badge{padding:4px 10px;font-size:12px;font-weight:600}
+  button{border-radius:11px;padding:10px 17px;font-weight:600;box-shadow:0 7px 16px rgba(72,103,242,.18);transition:.16s}button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(72,103,242,.24)}button.ghost{box-shadow:none;background:#fff;border-color:#dbe2ef;color:#31405a}input,select,textarea{border-color:#dbe2ef;border-radius:11px;background:#fbfcfe;padding:11px 13px}input:focus,select:focus,textarea:focus{outline:none;background:#fff;border-color:#7890f6;box-shadow:0 0 0 4px rgba(72,103,242,.12)}details.more>summary{border-color:#dfe6f1;background:#fff;padding:12px 15px;font-weight:600;color:#53627b}
+  @media(max-width:820px){nav{background:linear-gradient(90deg,#111b2d,#1b2942);box-shadow:0 7px 22px rgba(16,24,39,.18)}nav a.act{box-shadow:none}.wrap{width:100%;margin:0;padding:24px 16px 65px}section>h1,section.page>h1{font-size:25px}.card{padding:17px;border-radius:16px}}
+</style>
+<style id="ui4100">
+  /* ── تم یکدستِ درگاه ۴۱۰۰ ── */
+  body.ms4100{
+    --bg:#080f1c;--surface:#0f1a2d;--surface2:#142338;--line:#22344f;--ink:#e8eef9;--mut:#8fa3c2;
+    --pri:#5b7cfa;--pri2:#8aa4ff;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--soft:#0c1728;
+    background:radial-gradient(1100px 520px at 85% -12%,#16305a 0%,rgba(8,15,28,0) 60%),var(--bg)!important;
+    color:var(--ink)!important;font-family:"Vazirmatn","Segoe UI",Tahoma,system-ui,sans-serif!important;-webkit-font-smoothing:antialiased;
+  }
+  body.ms4100 nav{position:sticky!important;inset:auto!important;top:0!important;width:auto!important;height:auto!important;
+    flex-direction:row!important;align-items:center;gap:10px;padding:12px 22px!important;border-right:0!important;
+    border-bottom:1px solid var(--line)!important;background:rgba(8,15,28,.86)!important;backdrop-filter:blur(12px);z-index:20}
+  body.ms4100 nav .brand{font-size:15px!important;border:0!important;margin:0!important;padding:0!important;letter-spacing:.2px}
+  body.ms4100 nav .brand i{color:var(--pri2)!important;text-shadow:0 0 16px rgba(138,164,255,.7)}
+  body.ms4100 nav .ng{display:none!important}
+  body.ms4100 nav a{color:var(--mut)!important;border-radius:999px!important;padding:8px 15px!important;font-size:13px!important}
+  body.ms4100 nav a.act{background:var(--surface2)!important;color:var(--ink)!important;box-shadow:none!important}
+  body.ms4100 .wrap{margin:0 auto!important;max-width:1180px!important;padding:26px 22px 80px!important}
+  body.ms4100 .crumb{display:none!important}
+  body.ms4100 .crumb b{color:var(--ink)!important}
+
+  body.ms4100 #t-gateway{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  body.ms4100 #t-gateway>.ghero{grid-column:1/-1}
+  body.ms4100 #t-gateway>.card{grid-column:1/-1;margin:0!important}
+  body.ms4100 #t-gateway>#convexCard,body.ms4100 #t-gateway>#svcCard{grid-column:span 3}
+  body.ms4100 #t-gateway>h1,body.ms4100 #t-gateway>.sub{display:none!important}
+
+  body.ms4100 .ghero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;
+    padding:24px 26px;border:1px solid var(--line);border-radius:20px;
+    background:linear-gradient(135deg,rgba(91,124,250,.16),rgba(15,26,45,.6) 55%),var(--surface);box-shadow:0 20px 50px rgba(3,8,20,.5)}
+  body.ms4100 .ghero h1{font-size:26px!important;font-weight:800!important;margin:6px 0 6px!important;letter-spacing:-.3px}
+  body.ms4100 .ghero .sub{color:var(--mut)!important;font-size:13px!important;margin:0!important;max-width:640px}
+  body.ms4100 .eyebrow{display:inline-block;font-size:11px;letter-spacing:.4px;color:var(--pri2);
+    background:rgba(91,124,250,.14);border:1px solid rgba(91,124,250,.3);border-radius:999px;padding:4px 10px}
+  body.ms4100 .gstats{display:flex;gap:10px}
+  body.ms4100 .gs{min-width:92px;text-align:center;padding:10px 14px;border-radius:14px;
+    background:rgba(8,15,28,.55);border:1px solid var(--line)}
+  body.ms4100 .gs b{display:block;font-size:20px;font-weight:800;color:var(--ink)}
+  body.ms4100 .gs span{font-size:11px;color:var(--mut)}
+
+  body.ms4100 .card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--surface)!important;
+    border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 16px 44px rgba(3,8,20,.45)!important;
+    padding:20px!important;color:var(--ink)!important;margin-bottom:0!important}
+  body.ms4100 h2{font-size:14px!important;font-weight:700!important;color:var(--ink)!important;margin:0 0 4px!important}
+  body.ms4100 .hint,body.ms4100 .mut,body.ms4100 .empty{color:var(--mut)!important}
+  body.ms4100 .hint{font-size:12px!important;line-height:1.9!important;margin:0 0 12px!important}
+  body.ms4100 .ltr{unicode-bidi:plaintext}
+
+  body.ms4100 input,body.ms4100 select,body.ms4100 textarea{background:#0a1524!important;border:1px solid var(--line)!important;
+    color:var(--ink)!important;border-radius:11px!important;padding:10px 12px!important;margin-bottom:8px!important;transition:.15s}
+  body.ms4100 input:focus,body.ms4100 select:focus,body.ms4100 textarea:focus{
+    outline:0!important;border-color:var(--pri)!important;box-shadow:0 0 0 3px rgba(91,124,250,.22)!important}
+  body.ms4100 input::placeholder{color:#5f7392!important}
+  body.ms4100 button{background:var(--pri)!important;color:#fff!important;border:0!important;border-radius:11px!important;
+    padding:9px 16px!important;font:inherit!important;font-weight:600!important;cursor:pointer;transition:.15s}
+  body.ms4100 button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  body.ms4100 button.ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+
+  body.ms4100 .badge{background:var(--surface2)!important;color:var(--mut)!important;border:1px solid var(--line)!important;
+    padding:4px 10px!important;border-radius:999px!important;font-size:11px!important;text-decoration:none!important;line-height:1.6}
+  body.ms4100 .badge.gateway{background:rgba(52,211,153,.12)!important;color:#6ee7b7!important;border-color:rgba(52,211,153,.32)!important}
+  body.ms4100 .badge.bad{background:rgba(251,113,133,.12)!important;color:#fda4af!important;border-color:rgba(251,113,133,.32)!important}
+  body.ms4100 a{color:var(--pri2)!important;text-decoration:none}
+  body.ms4100 a.badge:hover,body.ms4100 .badge:hover{background:var(--surface)!important;color:var(--ink)!important}
+
+  body.ms4100 #keysRows>div{display:grid!important;grid-template-columns:104px minmax(150px,.9fr) minmax(180px,1.4fr) auto;
+    align-items:center;gap:10px;padding:10px 0!important;border-bottom:1px solid var(--line)}
+  body.ms4100 #keysRows>div:last-of-type{border-bottom:0}
+  body.ms4100 #keysRows>div input{margin:0!important}
+  body.ms4100 #keysRows b{font-size:13px;font-weight:600}
+
+  body.ms4100 #gwModels{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  body.ms4100 #gwModels .prov{margin:0!important;background:var(--soft)!important;border:1px solid var(--line)!important;
+    border-inline-start:3px solid var(--pri)!important;border-radius:14px!important;color:var(--ink)!important}
+  body.ms4100 #gwModels .prov-h b{font-size:13px!important}
+  body.ms4100 #gwModels .prov .ltr{color:var(--mut)!important;font-size:11.5px!important;line-height:1.9!important}
+  body.ms4100 #svcStatus{display:flex;flex-wrap:wrap;gap:8px 16px!important;margin-top:12px!important}
+  body.ms4100 #svcStatus span{font-size:12px}
+  body.ms4100 #loginRows a{font-size:12px!important}
+  body.ms4100 .alert{border-radius:12px!important}
+  body.ms4100 .alert.bad{background:rgba(251,113,133,.1)!important;border:1px solid rgba(251,113,133,.3)!important;color:#fda4af!important}
+  body.ms4100 pre#gwSample{background:#0a1524!important;border:1px solid var(--line)!important;border-radius:12px!important;
+    color:#b9c8e4!important;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!important;font-size:12px!important}
+  body.ms4100 #toast{background:var(--surface2)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:12px!important}
+
+  @media(max-width:980px){
+    body.ms4100 #t-gateway{grid-template-columns:1fr}
+    body.ms4100 #t-gateway>#convexCard,body.ms4100 #t-gateway>#svcCard{grid-column:1/-1}
+    body.ms4100 .ghero{padding:20px}
+    body.ms4100 .ghero h1{font-size:21px!important}
+    body.ms4100 #keysRows>div{grid-template-columns:1fr 1fr;gap:8px}
+    body.ms4100 #keysRows>div>input,body.ms4100 #keysRows>div>button{grid-column:1/-1}
+    body.ms4100 #keysRows>div>b{min-width:0!important}
+  }
+</style>
+<style id="gw-ui">
+/* ── درگاه ۴۱۰۰: سیستم طراحی (الگو: shadcn/ui · Linear · open-webui) ── */
+body.ms4100{
+  --bg:#0a0c10;--surface:#12151c;--surface-2:#171b24;--surface-3:#1c212c;--line:#232833;--line-2:#2c333f;
+  --ink:#e9edf4;--ink-2:#c3cad6;--mut:#8b93a7;--acc:#10b981;--acc-2:#34d399;--acc-soft:rgba(16,185,129,.12);
+  --bad:#f87171;--warn:#fbbf24;--r:14px;--r-sm:10px;
+  background:var(--bg)!important;color:var(--ink)!important;
+  font-family:"Vazirmatn","Inter","Segoe UI",system-ui,sans-serif!important;-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.75
+}
+body.ms4100 *{scrollbar-width:thin;scrollbar-color:#2c333f transparent}
+body.ms4100 ::selection{background:rgba(16,185,129,.28)}
+
+/* نوار کناری ثابت (سبک LibreChat/Open WebUI) */
+body.ms4100 nav{position:fixed!important;inset:0 auto 0 0!important;top:0!important;width:232px!important;height:100vh!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;
+  padding:14px 10px!important;border:0!important;border-right:1px solid var(--line)!important;
+  background:linear-gradient(180deg,rgba(10,12,16,.96),rgba(8,10,14,.98))!important;backdrop-filter:saturate(160%) blur(14px);z-index:30;overflow-y:auto}
+body.ms4100 nav .brand{display:flex!important;align-items:center;gap:10px!important;font-size:13.5px!important;font-weight:700!important;
+  border:0!important;margin:0 0 10px!important;padding:8px 10px!important;letter-spacing:0;border-bottom:1px solid var(--line)!important;border-radius:0!important}
+body.ms4100 nav .brand i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;font-style:normal;font-size:11px;
+  color:#04120c;background:linear-gradient(140deg,var(--acc-2),var(--acc));box-shadow:0 0 0 1px rgba(16,185,129,.35),0 8px 20px rgba(16,185,129,.28);text-shadow:none}
+body.ms4100 nav a[data-t]{color:var(--mut)!important;font-size:13px!important;font-weight:500!important;padding:9px 12px!important;border-radius:10px!important;border:1px solid transparent!important;
+  display:flex!important;align-items:center;gap:8px;transition:.15s}
+body.ms4100 nav a[data-t]:hover{color:var(--ink-2)!important;background:var(--surface-2)!important}
+body.ms4100 nav a[data-t].act{color:var(--ink)!important;background:linear-gradient(90deg,rgba(16,185,129,.14),rgba(16,185,129,.04))!important;border-color:rgba(16,185,129,.3)!important}
+body.ms4100 nav a[data-t].act::before{content:"";width:3px;height:16px;border-radius:2px;background:var(--acc-2);margin-inline-end:2px}
+body.ms4100 nav .ng,body.ms4100 nav .mut,body.ms4100 nav .sp{display:none!important}
+body.ms4100 nav #btnLogout{margin-top:auto;color:var(--mut)!important;font-size:12px!important;padding:8px 12px!important;border-radius:9px!important;border:1px solid var(--line)!important;background:transparent!important}
+body.ms4100 nav #btnLogout:hover{color:var(--bad)!important;border-color:rgba(248,113,113,.3)!important}
+body.ms4100 .wrap{margin:0 0 0 232px!important;max-width:none!important;padding:24px 28px 96px!important}
+body.ms4100 .crumb{display:none!important}
+body.ms4100 #t-gateway{display:block!important}
+body.ms4100 #t-gateway>h1,body.ms4100 #t-gateway>.sub{display:none!important}
+
+/* هیرو */
+.gw{display:flex;flex-direction:column;gap:18px;padding-top:26px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:30px 32px;border-radius:20px;
+  border:1px solid var(--line);background:
+    radial-gradient(680px 220px at 88% -30%,rgba(16,185,129,.16),transparent 70%),
+    linear-gradient(180deg,#121822,#0f131a);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(520px 240px at 85% 0%,#000,transparent 75%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--acc-2);background:var(--acc-soft);
+  border:1px solid rgba(16,185,129,.28);padding:4px 11px;border-radius:999px;letter-spacing:.2px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc-2);box-shadow:0 0 10px var(--acc-2)}
+.hero-t{font-size:30px!important;line-height:1.35;font-weight:800!important;letter-spacing:-.6px;margin:14px 0 8px!important;color:var(--ink)!important}
+.hero-t em{font-style:normal;background:linear-gradient(92deg,var(--acc-2),#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-d{color:var(--mut);font-size:13.5px;margin:0 0 18px;max-width:44ch;line-height:1.95}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.endpoint{background:rgba(8,10,14,.62);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(4px)}
+.endpoint label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:8px;letter-spacing:.2px}
+.ep-row{display:flex;gap:8px}
+.ep-row input{flex:1;min-width:0}
+.ep-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* دکمه‌ها */
+body.ms4100 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;
+  border-radius:10px;border:1px solid var(--line-2)!important;background:var(--surface-2)!important;color:var(--ink)!important;
+  font:inherit;font-size:13px!important;font-weight:600!important;cursor:pointer;text-decoration:none!important;transition:.16s;white-space:nowrap}
+body.ms4100 .btn:hover{background:var(--surface-3)!important;border-color:#3a4351!important;transform:translateY(-1px)}
+body.ms4100 .btn-primary{background:linear-gradient(180deg,#12c68c,#0ea472)!important;border-color:rgba(16,185,129,.5)!important;color:#04150e!important;box-shadow:0 8px 22px rgba(16,185,129,.22)}
+body.ms4100 .btn-primary:hover{filter:brightness(1.06);background:linear-gradient(180deg,#16d69a,#0fae7a)!important}
+body.ms4100 .btn-sm{height:32px;padding:0 12px;font-size:12px!important;border-radius:9px}
+body.ms4100 button.ghost{background:transparent!important;color:var(--ink-2)!important;border:1px solid var(--line-2)!important}
+body.ms4100 .linkbtn{background:none!important;border:0!important;color:var(--acc-2)!important;padding:0!important;font-size:12px!important;font-weight:600!important;cursor:pointer;height:auto!important}
+body.ms4100 .linkbtn:hover{text-decoration:underline}
+
+/* چیپ‌ها */
+body.ms4100 .chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:11.5px;
+  background:var(--surface-2);color:var(--mut);border:1px solid var(--line);text-decoration:none!important;white-space:nowrap}
+body.ms4100 .chip.ok{background:var(--acc-soft);color:var(--acc-2);border-color:rgba(16,185,129,.3)}
+body.ms4100 .chip.bad{background:rgba(248,113,113,.1);color:#fda4af;border-color:rgba(248,113,113,.28)}
+body.ms4100 .chip.warn{background:rgba(251,191,36,.1);color:#fcd34d;border-color:rgba(251,191,36,.28)}
+body.ms4100 .dot{width:7px;height:7px;border-radius:50%;background:var(--mut);flex:none}
+body.ms4100 .dot.ok{background:var(--acc-2);box-shadow:0 0 8px rgba(52,211,153,.8)}
+body.ms4100 .dot.bad{background:var(--bad)}
+body.ms4100 a.chip:hover{background:var(--surface-3);color:var(--ink)}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{position:relative;padding:18px 20px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(145deg,#141a24,#0e1219);transition:.18s;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0;background:radial-gradient(180px 90px at 100% 0%,rgba(16,185,129,.12),transparent 70%);pointer-events:none}
+.kpi:hover{border-color:rgba(16,185,129,.4);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.kpi>*{position:relative;z-index:1}
+.kpi-k{display:block;font-size:11.5px;color:var(--mut);margin-bottom:6px;letter-spacing:.2px;text-transform:uppercase}
+.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.8px;color:var(--ink);line-height:1.1}
+.kpi-s{font-size:11px;color:#6f7889;margin-top:4px}
+
+/* پنل‌ها */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.panel.span-2{grid-column:1/-1}
+.panel-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.panel-h h3{margin:0!important;font-size:13.5px!important;font-weight:700!important;color:var(--ink)!important}
+.panel-h p{margin:3px 0 0!important;font-size:11.5px!important;color:var(--mut)!important;line-height:1.8}
+.panel-b{padding:16px 18px;flex:1}
+.panel-b.flush{padding:0}
+body.ms4100 .hint{color:var(--mut)!important;font-size:11.5px!important;margin:0!important;line-height:1.9}
+
+/* ورودی‌ها */
+body.ms4100 input[type=text],body.ms4100 input[type=password],body.ms4100 input:not([type]),body.ms4100 select,body.ms4100 textarea{
+  width:100%;height:38px;background:#0b0e14!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;
+  border-radius:var(--r-sm)!important;padding:0 12px!important;margin:0!important;font:inherit;font-size:13px!important;transition:.15s}
+body.ms4100 textarea{height:auto;padding:10px 12px!important}
+body.ms4100 input:focus,body.ms4100 select:focus,body.ms4100 textarea:focus{outline:0!important;border-color:var(--acc)!important;box-shadow:0 0 0 3px rgba(16,185,129,.16)!important}
+body.ms4100 input::placeholder{color:#5c6472!important}
+body.ms4100 .ltr{direction:ltr;text-align:left;unicode-bidi:plaintext;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!important;font-size:12.5px!important}
+
+/* مدل‌ها */
+.model-tools{display:flex;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:#0f131a}
+.model-tools input{max-width:280px}
+.mgroup{padding:14px 18px;border-bottom:1px solid var(--line)}
+.mgroup:last-child{border-bottom:0}
+.mgroup-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mgroup-h b{font-size:12.5px;color:var(--ink-2);font-weight:600}
+.mchips{display:flex;flex-wrap:wrap;gap:7px}
+.mchip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--ink-2)!important;font-size:11.5px!important;font-family:"JetBrains Mono",ui-monospace,monospace;
+  direction:ltr;cursor:pointer;transition:.14s;font-weight:500!important}
+.mchip:hover{border-color:rgba(16,185,129,.45);color:var(--acc-2)!important;background:var(--acc-soft)!important}
+.mchip:active{transform:scale(.97)}
+
+/* لیست سرویس‌ها */
+.srow{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid transparent;border-radius:10px;margin:0 -6px;transition:.16s}
+.srow:hover{background:var(--surface-2);border-color:var(--line)}
+.srow:last-child{border-bottom:0}
+.srow .nm{font-size:12.5px;color:var(--ink-2);font-weight:600}
+.srow .pt{display:block;font-size:11px;color:#6f7889;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:right;margin-top:2px}
+.srow a{font-size:11.5px;color:var(--mut);border:1px solid var(--line);padding:4px 10px;border-radius:7px;transition:.15s}
+.srow a:hover{color:var(--acc-2);border-color:rgba(16,185,129,.45);background:var(--acc-soft)}
+.srow .pt{display:block;font-size:11px;color:#6f7889;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:right}
+.srow a{font-size:11.5px;color:var(--mut);border:1px solid var(--line);padding:3px 9px;border-radius:7px}
+.srow a:hover{color:var(--acc-2);border-color:rgba(16,185,129,.4)}
+
+/* کلیدها */
+.krow{display:grid;grid-template-columns:110px minmax(140px,1fr) minmax(160px,1.3fr) 78px;gap:12px;align-items:center;
+  padding:12px 18px;border-bottom:1px solid var(--line)}
+.krow:last-child{border-bottom:0}
+.krow:hover{background:#0f131a}
+.krow .nm{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.krow .file{display:block;font-size:10.5px;color:#5f6879;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:right}
+.krow input{height:34px!important}
+.krow .btn{height:34px}
+.khead{display:grid;grid-template-columns:110px minmax(140px,1fr) minmax(160px,1.3fr) 78px;gap:12px;padding:10px 18px;
+  font-size:11px;color:#6f7889;border-bottom:1px solid var(--line);background:#0f131a}
+
+/* کارت‌های ورود */
+.jumps{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
+.jump{display:flex;align-items:center;gap:11px;padding:12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface-2);text-decoration:none!important;transition:.16s}
+.jump:hover{border-color:rgba(16,185,129,.45);background:var(--acc-soft);transform:translateY(-1px)}
+.jump .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(150deg,#1d2430,#151a23);border:1px solid var(--line-2);color:var(--acc-2);font-size:12px;font-weight:700}
+.jump .tx b{display:block;font-size:12.5px;color:var(--ink-2);font-weight:600}
+.jump .tx span{font-size:10.5px;color:#6f7889;line-height:1.5;display:block}
+.jump .arw{margin-inline-start:auto;color:#5f6879;font-size:13px}
+
+/* Convex */
+.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:12px}
+.dl dt{color:var(--mut)}
+.dl dd{margin:0;color:var(--ink-2);font-family:"JetBrains Mono",monospace;direction:ltr;text-align:right;font-size:11.5px;word-break:break-all}
+.dl dd a{color:var(--acc-2)}
+
+/* کد */
+.code-head{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:#0f131a}
+.code-head .tab{font-size:11.5px;color:var(--mut);padding:4px 10px;border-radius:7px;border:1px solid transparent;cursor:pointer;background:none!important;height:auto!important}
+.code-head .tab.on{color:var(--ink);background:var(--surface-2)!important;border-color:var(--line)}
+.code-head .sp{flex:1}
+body.ms4100 pre#gwSample{margin:0!important;padding:16px 18px!important;background:#0b0e14!important;color:#b7c1d1!important;
+  font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!important;font-size:12px!important;line-height:1.85!important;
+  overflow:auto;border:0!important;border-radius:0!important;max-height:340px;white-space:pre}
+body.ms4100 .alert{border-radius:10px!important;padding:10px 12px!important;font-size:12px!important}
+body.ms4100 .alert.bad{background:rgba(248,113,113,.08)!important;border:1px solid rgba(248,113,113,.26)!important;color:#fda4af!important}
+body.ms4100 .empty{color:#6f7889!important;padding:22px!important;text-align:center;font-size:12px}
+
+/* چت‌بار سبک Open WebUI / LibreChat */
+body.ms4100 .chatbar{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line-2);border-radius:14px;background:#0b0e14;transition:.16s}
+body.ms4100 .chatbar:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(16,185,129,.16)}
+body.ms4100 .chatbar-model{width:170px;height:36px;background:#12161e!important;border:1px solid var(--line)!important;border-radius:9px!important;color:var(--ink-2)!important;font-size:12px!important;padding:0 10px!important;margin:0!important;cursor:pointer}
+body.ms4100 .chatbar-model:focus{border-color:var(--acc)!important;box-shadow:none!important}
+body.ms4100 .chatbar-input{flex:1;min-width:0;height:36px;background:transparent!important;border:0!important;color:var(--ink)!important;padding:0 8px!important;margin:0!important;font-size:13px!important;outline:none!important;box-shadow:none!important}
+body.ms4100 .chatbar-input::placeholder{color:#5c6472!important}
+body.ms4100 .chatbar-send{height:36px;padding:0 18px!important;border-radius:9px!important;background:linear-gradient(180deg,#12c68c,#0ea472)!important;color:#04150e!important;border:0!important;font-weight:700!important;font-size:13px!important;white-space:nowrap}
+body.ms4100 .chatbar-send:hover{filter:brightness(1.06)}
+body.ms4100 #toast{background:#1b222e!important;color:var(--ink)!important;border:1px solid var(--line-2)!important;
+  border-radius:10px!important;padding:9px 16px!important;font-size:12.5px!important;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:22px;padding:24px}
+  .hero-t{font-size:24px!important}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+  .krow,.khead{grid-template-columns:1fr 1fr}
+  .krow .btn,.krow input{grid-column:1/-1}
+  .krow .file{text-align:left}
+}
+@media(max-width:760px){
+  body.ms4100 nav{position:sticky!important;inset:auto!important;top:0!important;width:auto!important;height:auto!important;
+    flex-direction:row!important;align-items:center!important;gap:6px!important;padding:8px 10px!important;
+    border-right:0!important;border-bottom:1px solid var(--line)!important;overflow-x:auto;overflow-y:hidden}
+  body.ms4100 nav .brand{border-bottom:0!important;margin:0 4px 0 0!important;padding:0!important;font-size:13px!important}
+  body.ms4100 nav .brand i{width:24px;height:24px;font-size:10px}
+  body.ms4100 nav a[data-t]{padding:6px 10px!important;font-size:12px!important;white-space:nowrap}
+  body.ms4100 nav a[data-t].act::before{display:none}
+  body.ms4100 nav #btnLogout{margin:0 0 0 auto;padding:6px 10px!important;font-size:11px!important}
+  body.ms4100 .wrap{margin:0!important;padding:14px 12px 70px!important}
+  .kpis{grid-template-columns:1fr 1fr}
+  .jumps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .kpis{grid-template-columns:1fr}
+  .jumps{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  body.ms4100 .wrap{padding:0 14px 70px!important}
+  .kpis{grid-template-columns:1fr}
+  .jumps{grid-template-columns:1fr}
+}
+/* 4100 design refresh — inspired by the information hierarchy of LibreChat/Open WebUI */
+body.ms4100{background:radial-gradient(900px 520px at 78% -10%,rgba(83,111,255,.18),transparent 64%),radial-gradient(700px 420px at 5% 100%,rgba(31,177,154,.10),transparent 68%),#0a1020!important;color:#e8eefc!important}
+body.ms4100 nav{background:rgba(9,16,31,.86)!important;border-inline-end:1px solid rgba(148,163,184,.16)!important;box-shadow:18px 0 50px rgba(0,0,0,.18)!important;backdrop-filter:blur(18px)}
+body.ms4100 nav .brand{color:#f7f9ff!important;letter-spacing:-.3px}
+body.ms4100 nav a{color:#93a4c4!important;border:1px solid transparent!important;border-radius:12px!important;margin:3px 10px!important;transition:all .18s ease}
+body.ms4100 nav a:hover{color:#fff!important;background:rgba(96,116,255,.12)!important;border-color:rgba(123,143,255,.22)!important;transform:translateX(-2px)}
+body.ms4100 nav a.act{color:#fff!important;background:linear-gradient(135deg,rgba(86,110,255,.30),rgba(70,199,177,.10))!important;border-color:rgba(117,140,255,.35)!important;box-shadow:0 8px 24px rgba(40,61,150,.22)!important}
+body.ms4100 .wrap{max-width:1480px!important;padding:34px 46px 100px!important}
+body.ms4100 section>h1,body.ms4100 section.page>h1{font-size:clamp(26px,3vw,38px)!important;letter-spacing:-1.1px!important;color:#f5f7ff!important}
+/* هر تب فقط سکشن خودش را نشان می‌دهد؛ درگاه اصلی نباید پشت صفحات دیگر باقی بماند. */
+body.ms4100 section.hide,body.ms4100 section#t-gateway.hide{display:none!important}
+body.ms4100 #t-gateway:not(.hide){display:block!important}
+body.ms4100 section>.sub,body.ms4100 .sub{color:#9aaaca!important;max-width:760px}
+body.ms4100 .card,body.ms4100 .stat{background:linear-gradient(145deg,rgba(19,31,55,.94),rgba(12,21,39,.94))!important;border:1px solid rgba(148,163,184,.16)!important;border-radius:20px!important;box-shadow:0 18px 52px rgba(0,0,0,.20)!important}
+body.ms4100 .card{padding:22px!important}
+body.ms4100 .stat{background:linear-gradient(145deg,rgba(29,45,79,.88),rgba(14,26,47,.95))!important}
+body.ms4100 .stat .k,body.ms4100 .hint,body.ms4100 .mut{color:#91a2c2!important}
+body.ms4100 .stat .v{color:#f4f7ff!important}
+body.ms4100 .brain{background:linear-gradient(135deg,rgba(31,52,98,.92),rgba(15,27,51,.96))!important;border-color:rgba(112,139,255,.28)!important}
+body.ms4100 .brain-core{background:linear-gradient(135deg,rgba(82,108,220,.22),rgba(24,184,158,.08))!important;border-color:rgba(137,160,255,.30)!important;color:#f5f7ff}
+body.ms4100 .prov{background:linear-gradient(145deg,rgba(24,38,66,.94),rgba(13,23,42,.96))!important;border-color:rgba(148,163,184,.17)!important;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+body.ms4100 .prov:hover{transform:translateY(-2px);border-color:rgba(126,149,255,.48)!important;box-shadow:0 16px 34px rgba(0,0,0,.25)!important}
+body.ms4100 .badge{background:rgba(112,137,255,.12)!important;border:1px solid rgba(124,146,255,.20)!important;color:#bac8ff!important}
+body.ms4100 input,body.ms4100 select,body.ms4100 textarea{background:#0b1528!important;color:#e8eefc!important;border-color:rgba(148,163,184,.22)!important;border-radius:11px!important}
+body.ms4100 button,.ms4100 .btn{border-radius:11px!important;box-shadow:none!important}
+body.ms4100 button.primary,body.ms4100 .btn.primary{background:linear-gradient(135deg,#7088ff,#46c7b1)!important;color:#07111f!important;font-weight:700}
+body.ms4100 .kpis{gap:14px!important}
+body.ms4100 .jumps a{background:rgba(18,31,55,.84)!important;border-color:rgba(148,163,184,.17)!important;color:#c5d1e8!important}
+body.ms4100 .jumps a:hover{border-color:rgba(126,149,255,.52)!important;background:rgba(63,83,165,.25)!important}
+body.ms4100 a{color:#9fb4ff}
+body.ms4100 #toast{background:#111d33!important;border-color:rgba(126,149,255,.35)!important;color:#e8eefc!important}
+</style>
+</head>
+<body>
+
+<div id="access" class="wrap hide" style="max-width:420px;padding-top:70px">
+  <div class="card">
+    <h2>دسترسی به کنسول شرکت</h2>
+    <div class="hint">این دستگاه از طریق شبکه داخلی وصل شده است. کلید کنسول را یک‌بار وارد کنید.</div>
+    <input id="consoleKey" type="password" autocomplete="off" placeholder="کلید دسترسی کنسول">
+    <button id="btnConsoleKey">ورود به کنسول</button>
+    <div id="accessError" class="hint bad" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<div id="login" class="wrap hide" style="max-width:420px;padding-top:70px">
+  <h1>DeepSeek Console</h1>
+  <div class="sub">ورود با حسابِ ادمینِ SmartBot</div>
+  <div class="card">
+    <input id="host" placeholder="آدرسِ سایت  https://salesmohsenmodhej.ir">
+    <input id="user" class="fa" placeholder="نامِ کاربری" autocomplete="username">
+    <input id="pass" type="password" placeholder="رمز عبور" autocomplete="current-password">
+    <button id="btnLogin">ورود</button>
+    <div class="hint" style="margin:10px 0 0">رمز فقط در حافظه‌ی همین برنامه می‌ماند و جایی ذخیره نمی‌شود.</div>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <nav>
+    <span class="brand"><i>●</i> درگاه هوش مصنوعی</span>
+    <span class="ng">مغز</span><a data-t="dash" class="act">مرکز مغز</a><a data-t="gateway">درگاه کلی</a><a data-t="models">مدل‌ها</a><a data-t="usage">مصرف</a><a data-t="keys">کلیدها</a><a data-t="services">سرویس‌ها</a><a data-t="notebook">NotebookLM</a><a data-t="live">تست زنده</a><a data-t="settings">تنظیمات</a>
+    
+    
+    <span class="sp"></span><span class="mut" id="who"></span><a id="btnLogout">خروج</a>
+  </nav>
+  <div class="wrap">
+    <div id="crumb" class="crumb"></div>
+
+    <section id="t-dash">
+      <h1>مرکز مغز ۴۱۰۰</h1>
+      <div class="sub">وضعیت همهٔ شاخه‌ها در یک نگاه.</div>
+      <div class="card brain">
+        <div class="brain-core"><span class="mut">ورودیِ همهٔ ابزارها و پیام‌رسان‌ها</span><span id="brainSummary" class="badge">در حال بررسی…</span></div>
+        <div class="brain-links"></div>
+        <div id="brainBranches" class="brain-branches"><div class="empty">در حال بررسی شاخه‌ها…</div></div>
+        <details class="more" style="margin-top:14px"><summary>شاخه‌های کاندید (نصب‌نشده): <span id="candCount"></span></summary><div id="brainCandidates" class="brain-branches"></div></details>
+      </div>
+      <h2 class="branch-title">شاخهٔ DeepSeek <span class="badge smartbot">اصلی</span></h2>
+      <div class="dash-tools"><button class="ghost" id="btnRefreshNow">تازه‌سازی فوری</button><select id="refreshEvery"><option value="0">تازه‌سازی خودکار: خاموش</option><option value="10">هر ۱۰ ثانیه</option><option value="30">هر ۳۰ ثانیه</option><option value="60">هر ۱ دقیقه</option></select><button class="ghost" id="btnExportDiag">خروجی عیب‌یابی</button><span class="mut" id="lastRefresh">هنوز تازه نشده</span></div>
+      <div class="stats" id="stats"></div>
+      <div id="gatewayAlerts"></div>
+      <details class="more"><summary>جزئیات بیشتر: توزیع، کارایی و کش</summary>
+      <div class="grid2">
+        <div class="card"><h2>توزیع موضوع‌ها بین حساب‌ها</h2><div class="hint">تعداد چت‌های ثابتِ هر قابلیت؛ این عدد با تعداد درخواست‌ها متفاوت است.</div><div id="distribution"></div></div>
+        <div class="card"><h2>کارایی درخواست‌های Gateway</h2><div class="hint">محاسبه‌شده از رویدادهای موجود در همین کنسول.</div><div id="performance"></div></div>
+      </div>
+      <div class="card"><h2>کش محلی</h2><div class="hint" id="cacheInfo">در حال خواندن وضعیت کش…</div><button id="btnClearCache" class="ghost" style="margin-top:10px">پاک‌کردن کش</button></div>
+      <div class="card hide"><h2>آخرین درخواست‌ها</h2><div class="hint">به‌ترتیبِ زمان؛ برای جزئیاتِ بیشتر تبِ «لاگ‌ها»</div><div id="dashLogs"></div></div>
+      </details>
+    </section>
+
+    <section id="t-gateway" class="hide">
+      <div class="ghero">
+        <div>
+          <span class="eyebrow">پورت ۴۱۰۰ · درگاه یکپارچه</span>
+          <h1>ریاضی‌یار — درگاه Math-Solver</h1>
+          <div class="sub">دستیار حل مسائل ریاضی پروژهٔ Math-Solver؛ سرویس‌های محلی و مدل‌های متصل از همین آدرس برای SDKهای سازگار با OpenAI و آزمون سریع استفاده می‌کنند.</div>
+        </div>
+        <div class="gstats">
+          <div class="gs"><b id="heroModels">—</b><span>مدل</span></div>
+          <div class="gs"><b id="heroSvc">—</b><span>سرویس آنلاین</span></div>
+          <div class="gs"><b id="heroKeys">—</b><span>کلید ذخیره‌شده</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between"><div><h2>آدرس و دسترسی</h2><div class="hint">سازگار با OpenAI SDK؛ از همین ماشین بدون کلید، از شبکه با کلید کنسول (<span class="ltr">Authorization: Bearer</span>).</div></div><span id="gwBadge" class="badge">در حال بررسی…</span></div>
+        <div class="row" style="margin-top:10px"><input id="gwBase" class="ltr" readonly style="max-width:360px"><button class="ghost" id="btnGwCopy">کپی آدرس</button><button class="ghost" id="btnGwReload">تازه‌سازی مدل‌ها</button></div>
+      </div>
+      <div class="card" id="convexCard">
+        <div class="row between"><div><h2>Convex — دیتابیس پروژهٔ Math-Solver</h2><div class="hint">بک‌اند واکنشی Convex که برای داده‌های همین پروژه بالا آمده است.</div></div><span id="convexBadge" class="badge">در حال بررسی…</span></div>
+        <div id="convexInfo" class="ltr mut" style="font-size:12px;margin-top:10px">—</div>
+        <div style="margin-top:10px"><a class="badge gateway" href="/convex" target="_blank">داشبورد Convex روی همین پورت ۴۱۰۰ ↗</a></div>
+      </div>
+      <div class="card">
+        <div class="row between" style="margin-bottom:10px"><div><h2>حل سریع مسئله</h2><div class="hint">صورت مسئله را وارد کنید؛ ریاضی‌یار پاسخ مرحله‌به‌مرحله را در همین‌جا نمایش می‌دهد.</div></div><span class="badge gateway">ریاضی‌یار</span></div>
+        <div class="chatbar">
+          <select id="gwModel" class="chatbar-model"></select>
+          <input id="gwMsg" class="fa chatbar-input" placeholder="مثلاً: معادلهٔ ۲x + ۵ = ۱۷ را حل کن…">
+          <button id="btnGwTest" class="chatbar-send">حل مسئله</button>
+        </div>
+        <div id="gwResult" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h2>نمونهٔ استفاده</h2>
+        <pre id="gwSample" class="ltr" style="white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:10px;font-size:12px;overflow:auto"></pre>
+        <div class="hint">پروتکل‌های دیگر با llm-bridge: Anthropic روی <span class="ltr">/v1/messages</span> و Gemini روی <span class="ltr">/v1beta/models/MODEL:generateContent</span>. فعلاً فقط متن تأیید شده است؛ grok-chat-fast در آزمون ابزار را صدا نزد و DeepSeek ابزار و تصویر را نادیده می‌گیرد.</div><div class="hint">مسیرهای تصویر، ویدیو و صدا (<span class="ltr">/v1/images، /v1/audio، /v1/videos</span>) فقط برای Grok مستقیم عبور می‌کنند. پنل ادمین Grok: <a href="/grok/" target="_blank">/grok/</a></div>
+      </div>
+    </section>
+
+    <section id="t-services" class="hide">
+      <h1>مرکز سرویس‌های هوش مصنوعی</h1>
+      <div class="sub">ورود، وضعیت اتصال و انتخاب مسیر Providerها در یک صفحهٔ واحد.</div>
+      <div class="card" id="loginCard">
+        <div class="row between"><div><h2>ورود به سرویس‌ها (برای گرفتن توکن)</h2><div class="hint">روی هر سرویس بزنید تا صفحهٔ ورود/ادمینش زیر همین پورت ۴۱۰۰ باز شود؛ بعد از ورود با حساب خودتان، توکن یا کوکی را در کارت «کلیدها و توکن‌ها» بچسبانید.</div></div><span class="badge">ورود وب</span></div>
+        <div id="loginRows" class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+        <div class="hint" style="margin-top:10px">پروکسی self-host: <a class="badge" href="/svc/llmgateway/" target="_blank">/svc/llmgateway/ ↗</a></div>
+      </div>
+      <div class="card">
+        <h2>اتصال Grok2API</h2><div id="providerStatus" class="hide"></div>
+        <details style="margin-top:12px"><summary>اتصال Grok2API</summary><div class="row" style="margin-top:10px"><a class="btn" href="/panel/grok" style="text-decoration:none">باز کردن پنل Grok2API</a><input id="grokBaseUrl" class="ltr" value="/svc/grok" placeholder="مسیر Grok در درگاه ۴۱۰۰"><input id="grokClientKey" type="password" class="ltr" autocomplete="off" placeholder="Client Key با پیشوند g2a_"><button id="btnSaveGrok" class="ghost">ذخیره اتصال</button></div><div class="hint">همهٔ سرویس‌ها از همین درگاه ۴۱۰۰ باز می‌شوند؛ پورت داخلی نمایش داده نمی‌شود.</div><span id="grokConfigMsg" class="mut"></span></details>
+      </div>
+      <div class="card">
+        <div class="row between"><div><h2>هاب Providerها</h2><div class="hint">وضعیت اتصال، مدل‌های اعلام‌شده و مسیر پشتیبان هر سرویس در یک صفحه.</div></div><span id="providerExplorerCount" class="badge">—</span></div>
+        <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><select id="providerExplorerFilter" style="margin:0;min-width:170px"><option value="">همهٔ Providerها</option></select><button id="providerExplorerRefresh" class="ghost">تازه‌سازی Providerها</button><span class="mut" id="providerExplorerHint"></span></div>
+        <div id="providerExplorerGrid" class="brain-branches" style="margin-top:12px"><div class="empty">در حال خواندن وضعیت Providerها…</div></div>
+      </div>
+      <div class="card">
+        <div class="row between"><div><h2>داوری متن</h2><div class="hint">نشست ثابت و جداگانه: <span class="ltr">smartbot-text-judge</span>؛ نتیجه فقط برای تصمیم‌یار است و خودکار روی اطلاعات مشتری اعمال نمی‌شود.</div></div></div>
+        <textarea id="judgeCriteria" class="fa" rows="2" maxlength="300" placeholder="معیار داوری؛ مثلاً: صحت، لحن انسانی، کوتاهی و حفظ قیمت‌ها">صحت محتوا، لحن انسانی و محترمانه، کوتاهی، نبود ادعای تأییدنشده و حفظ کامل قیمت‌ها و قوانین</textarea>
+        <textarea id="judgeText" class="fa" rows="7" maxlength="1400" placeholder="متنی که باید داوری شود…"></textarea>
+        <div class="prov p-ds"><div class="prov-h"><b>۱ · داور اصلی — DeepSeek</b><span class="badge gateway">شاخهٔ اصلی</span></div><div class="row"><select id="judgeModel" style="width:220px;margin:0"><option value="deepseek-reasoner">deepseek-reasoner</option><option value="deepseek-chat">deepseek-chat</option></select><button id="btnJudge">داوری متن</button><span id="judgeMsg" class="mut"></span></div>
+        <div id="judgeResult" style="margin-top:12px"></div></div>
+<div class="prov p-grok"><div class="prov-h"><b>۲ · داور دوم — Grok</b><span class="badge">شاخهٔ دوم</span></div>
+        <div class="row" style="margin-top:12px"><select id="grokJudgeModel" style="width:250px;margin:0"><option value="grok-chat-fast">grok-chat-fast</option><option value="grok-chat-auto">grok-chat-auto (اشتراک Super)</option><option value="grok-chat-expert">grok-chat-expert (اشتراک Super)</option></select><button id="btnGrokJudge" class="ghost">داوری با Grok</button><span id="grokJudgeMsg" class="mut"></span></div>
+<div class="hint">Grok2API از همین درگاه ۴۱۰۰؛ حساب رایگان فقط grok-chat-fast دارد. نتیجه فقط برای مقایسه است و روی پاسخ مشتری اعمال نمی‌شود.</div>
+        <div id="grokJudgeResult" style="margin-top:12px"></div>
+</div>
+<div class="prov p-gem"><div class="prov-h"><b>۳ · داور سوم — Gemini</b><span class="badge">پشتیبان</span></div>
+        <div class="row" style="margin-top:12px"><select id="geminiJudgeModel" style="width:250px;margin:0"><option value="gemini-3.6-flash">gemini-3.6-flash</option><option value="gemini-3.7-flash">gemini-3.7-flash</option><option value="gemini-3.5-flash-thinking-lite">gemini thinking lite</option></select><button id="btnGeminiJudge" class="ghost">داوری با Gemini</button><span id="geminiStatus" class="badge">در حال بررسی…</span></div>
+        <div class="hint">Gemini فقط به‌صورت اختیاری برای مقایسه و کاهش فشار DeepSeek استفاده می‌شود؛ پاسخ اصلی مشتری و اطلاعات تأییدشده را خودکار تغییر نمی‌دهد.</div>
+        <div id="geminiJudgeResult" style="margin-top:12px"></div>
+</div>
+      </div>
+    </section>
+
+    <section id="t-models" class="hide">
+      <h1>مدل‌ها</h1>
+      <div class="sub">همهٔ مدل‌های در دسترس از همهٔ Providerها، با جستجو و فیلتر.</div>
+      <div class="card"><h2>مدل‌ها بر اساس شاخه</h2><div id="gwModels" class="stats"><div class="empty">در حال خواندن…</div></div></div>
+      <div class="card">
+        <div class="row between"><div><h2>کاتالوگ مدل‌ها</h2><div class="hint">مدل‌ها از درگاه ۴۱۰۰ خوانده می‌شوند.</div></div><span id="modelsCount" class="badge">—</span></div>
+        <div class="row" style="margin-top:10px"><input id="modelsSearch" placeholder="جستجوی مدل…" style="max-width:320px"><select id="modelsFilter" style="width:180px;margin:0"><option value="">همهٔ Providerها</option></select></div>
+        <div id="modelsGrid" class="stats" style="margin-top:12px"><div class="empty">در حال خواندن…</div></div>
+      </div>
+    </section>
+
+    <section id="t-usage" class="hide">
+      <h1>مصرف و آمار</h1>
+      <div class="sub">نمای کلی درخواست‌ها، توکن‌ها و هزینهٔ تخمینی.</div>
+      <div class="kpis">
+        <div class="kpi"><span class="kpi-k">درخواست‌ها (امروز)</span><b id="usageReq">—</b><span class="kpi-s">از همهٔ Providerها</span></div>
+        <div class="kpi"><span class="kpi-k">توکن‌ها (امروز)</span><b id="usageTok">—</b><span class="kpi-s">ورودی + خروجی</span></div>
+        <div class="kpi"><span class="kpi-k">هزینهٔ تخمینی</span><b id="usageCost">—</b><span class="kpi-s">بر حسب USD</span></div>
+        <div class="kpi"><span class="kpi-k">میانگین تأخیر</span><b id="usageLat">—</b><span class="kpi-s">میلی‌ثانیه</span></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>توزیع درخواست‌ها بر اساس Provider</h2>
+        <div id="usageBars" style="margin-top:12px"><div class="empty">داده‌ای ثبت نشده است.</div></div>
+      </div>
+    </section>
+
+    <section id="t-keys" class="hide">
+      <h1>کلیدها و توکن‌ها</h1>
+      <div class="sub">مدیریت کلیدهای دسترسی و توکن‌های ذخیره‌شده (محلی).</div>
+      <div class="card" id="keysCard">
+        <div class="row between"><div><h2>کلیدها و توکن‌ها (ورود دستی)</h2><div class="hint">هر مقدار را خودتان اینجا وارد کنید؛ در فایل‌های محلی کنسول ذخیره می‌شود و جای دیگری نمی‌رود.</div></div><span class="badge">محلی</span></div>
+        <div id="keysRows" style="margin-top:10px"><div class="mut">در حال خواندن…</div></div>
+      </div>
+      <div class="card">
+        <div class="row between"><div><h2>کلیدهای ذخیره‌شده</h2><div class="hint">مقادیر در فایل‌های محلی کنسول نگه داشته می‌شوند.</div></div><span class="badge">محلی</span></div>
+        <div id="keysList" style="margin-top:10px"><div class="mut">در حال خواندن…</div></div>
+      </div>
+    </section>
+
+    <section id="t-settings" class="hide">
+      <h1>تنظیمات</h1>
+      <div class="sub">پیکربندی درگاه و ظاهر.</div>
+      <div class="card">
+        <h2>درگاه</h2>
+        <div class="row" style="margin-top:10px"><span class="mut" style="min-width:140px">آدرس پایه</span><input id="setBase" class="ltr" readonly value="http://127.0.0.1:4100"></div>
+        <div class="row" style="margin-top:8px"><span class="mut" style="min-width:140px">تم</span><select id="setTheme" style="width:160px;margin:0"><option value="dark">تیره (پیش‌فرض)</option></select></div>
+        <div class="row" style="margin-top:8px"><span class="mut" style="min-width:140px">تازه‌سازی خودکار</span><select id="setRefresh" style="width:160px;margin:0"><option value="30">هر ۳۰ ثانیه</option><option value="60">هر ۶۰ ثانیه</option><option value="0">خاموش</option></select></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>دربارهٔ درگاه</h2>
+        <div class="hint">درگاه هوش مصنوعی Math-Solver · پورت ۴۱۰۰ · همهٔ سرویس‌ها از همین آدرس پروکسی می‌شوند.</div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>AIStudio2API — self-host و پروکسی</h2>
+        <div class="hint">Provider از سورس Mag1cFall/AIStudio2API ثبت شده است. در صورت اجرای Docker روی پورت ۲۰۴۸، از مسیر واحد زیر درگاه ۴۱۰۰ استفاده کنید.</div>
+        <div class="row" style="margin-top:10px"><span class="mut" style="min-width:140px">API داخلی</span><code class="ltr">http://127.0.0.1:2048/v1</code></div>
+        <div class="row" style="margin-top:8px"><span class="mut" style="min-width:140px">پروکسی ۴۱۰۰</span><code class="ltr">/svc/llmgateway/</code></div>
+        <pre class="ltr" style="margin-top:10px;white-space:pre-wrap">git clone https://github.com/Mag1cFall/AIStudio2API.git
+cd AIStudio2API
+docker compose up -d
+$env:LLMGATEWAY_TARGET = "http://127.0.0.1:2048"
+# سپس سرویس درگاه ۴۱۰۰ را دوباره اجرا کنید</pre>
+        <div class="hint">کلیدها از تب «کلیدها» مدیریت می‌شوند؛ کش انتخابی، محدودکنندهٔ نرخ و guardrails ورودی در هستهٔ Node.js فعال‌اند.</div>
+      </div>
+    </section>
+
+    <section id="t-notebook" class="hide">
+      <h1>پژوهش NotebookLM</h1>
+      <div class="sub">مدیریت منابع و پرسش از دفترچه‌ها؛ مستقل از تبدیل مکالمه به متن</div>
+      <div class="card">
+        <div class="row between"><h2>دفترچه‌های حساب فعال</h2><button id="btnNbRefresh" class="ghost">بارگذاری دفترچه‌ها</button></div>
+        <div class="row"><select id="nbSelect" style="min-width:280px"><option value="">دفترچه‌ای انتخاب نشده</option></select><button id="btnNbSources" class="ghost">نمایش منابع</button><span id="nbMessage" class="mut"></span></div>
+        <div id="nbSources" class="hint"></div>
+      </div>
+      <div class="card">
+        <h2>افزودن متن به دفترچه</h2>
+        <div class="hint">این متن به حساب Google فعال ارسال می‌شود. دادهٔ محرمانه را فقط طبق سیاست شرکت بارگذاری کنید.</div>
+        <input id="nbSourceTitle" maxlength="160" placeholder="عنوان منبع">
+        <textarea id="nbSourceText" rows="5" maxlength="50000" placeholder="متن منبع…"></textarea>
+        <button id="btnNbAddText">افزودن منبع متنی</button>
+      </div>
+      <div class="card">
+        <h2>پرسش از منابع</h2>
+        <textarea id="nbQuestion" rows="3" maxlength="4000" placeholder="پرسش دربارهٔ منابع دفترچه…"></textarea>
+        <button id="btnNbAsk">بپرس</button><div id="nbAnswer" style="white-space:pre-wrap;line-height:2;margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h2>🆕 دفترچهٔ جدید و منبع از لینک</h2>
+        <div class="hint">دفترچه را در همین حسابِ Google می‌سازد. لینکِ وب یا یوتیوب را به‌عنوانِ منبع به دفترچهٔ انتخاب‌شده اضافه می‌کند (پردازشِ منبع چند دقیقه‌ای طول می‌کشد).</div>
+        <div class="row"><input id="nbNewTitle" maxlength="160" placeholder="عنوانِ دفترچهٔ جدید" style="min-width:260px"><button id="btnNbCreate">ساختِ دفترچه</button></div>
+        <div class="row"><input id="nbUrl" class="ltr" maxlength="2000" placeholder="https://… (وب یا یوتیوب)" style="min-width:320px"><button id="btnNbAddUrl">افزودنِ لینک</button></div>
+      </div>
+      <div class="card">
+        <h2>🎬 استودیو — تولیدِ خروجی از منابعِ دفترچه</h2>
+        <div class="hint">گزارش، کوییز، فلش‌کارت، نقشهٔ ذهنی، جدول، پادکستِ صوتی، اسلاید و اینفوگرافیک. تولید ۱ تا چند دقیقه طول می‌کشد و روی سهمیهٔ حسابِ Google حساب می‌شود.</div>
+        <div class="row"><select id="stType" style="width:200px"></select><select id="stOpt" style="width:200px"></select><select id="stLang" style="width:150px"><option value="fa">فارسی</option><option value="en">English</option><option value="">زبانِ منبع</option></select></div>
+        <textarea id="stInstr" rows="2" maxlength="2000" placeholder="دستورِ اختیاری (مثلاً: فقط روی اعتراض‌هایِ قیمتی تمرکز کن)"></textarea>
+        <div class="row"><button id="btnStGen">شروعِ تولید</button><button id="btnStList" class="ghost">خروجی‌هایِ این دفترچه</button><span id="stStatus" class="mut"></span></div>
+        <div id="stArtifacts" style="margin-top:10px"></div>
+        <textarea id="stView" class="hide" rows="12" readonly style="margin-top:10px;width:100%"></textarea>
+        <div class="row"><button id="btnStSave" class="ghost hide">ذخیرهٔ فایل</button></div>
+      </div>
+      <div class="card">
+        <h2>🌐 پژوهشِ وب برایِ دفترچه</h2>
+        <div class="hint">NotebookLM در وب می‌گردد و منابعِ مرتبط را پیدا می‌کند؛ بعد از بررسیِ نتیجه می‌توانی آن‌ها را به دفترچه وارد کنی. «عمیق» کندتر ولی کامل‌تر است.</div>
+        <div class="row"><input id="stResQuery" maxlength="600" placeholder="موضوعِ پژوهش" style="min-width:320px"><select id="stResMode" style="width:140px"><option value="fast">سریع</option><option value="deep">عمیق</option></select><button id="btnStResearch">شروعِ پژوهش</button><button id="btnStImport" class="ghost" disabled>واردکردنِ منابع</button></div>
+        <div id="stResStatus" class="mut" style="margin-top:8px"></div>
+      </div>
+      <div class="card">
+        <h2>⚖️ مقایسهٔ NotebookLM و Gemini</h2>
+        <div class="hint">همان پرسش را هم‌زمان از NotebookLM (فقط از منابعِ اختصاصیِ دفترچه) و Gemini (دانشِ عمومی) می‌پرسد. اگر «داوری» را روشن کنی، Gemini هم‌خوانی و تناقضِ دو پاسخ را خلاصه می‌کند. هیچ‌چیز در SmartBot تغییر نمی‌کند.</div>
+        <textarea id="stCmpQuestion" rows="2" maxlength="2000" placeholder="پرسش (مثلاً: دوره‌ها چه ویژگی‌هایی دارند؟)"></textarea>
+        <div class="row"><select id="stCmpModel" style="width:230px"><option value="gemini-3.6-flash">gemini-3.6-flash</option><option value="gemini-3.7-flash">gemini-3.7-flash</option><option value="gemini-3.5-flash">gemini-3.5-flash</option></select><label class="row" style="gap:6px"><input id="stCmpJudge" type="checkbox" style="width:auto;margin:0"> داوریِ Gemini</label><button id="btnStCompare">مقایسه</button></div>
+        <div id="stCmpResult" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h2>پژوهش برای کمپین، اسکریپت و دستیار</h2>
+        <div class="hint">فقط از منابع دفترچهٔ انتخاب‌شده استفاده می‌شود. خروجی پیشنهاد است و هیچ تغییری در SmartBot یا کمپین فعال اعمال نمی‌کند.</div>
+        <div class="row"><select id="nbUseCase" style="min-width:210px"><option value="campaign">کمپین فروش</option><option value="script">اسکریپت گفتگو</option><option value="assistant">دانش دستیار</option></select><button id="btnNbDraft">ساخت پیش‌نویس مستند</button><button id="btnNbCopyDraft" class="ghost">کپی پیش‌نویس</button></div>
+        <textarea id="nbBrief" rows="4" maxlength="1200" placeholder="هدف، مخاطب و محدودیت‌ها را بنویسید…"></textarea>
+        <div id="nbDraft" style="white-space:pre-wrap;line-height:2;margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h2>خودکارسازی با n8n</h2>
+        <div class="hint">n8n روی همین میزبان در پورت ۵۶۷۸ اجرا می‌شود. برای گردش‌کارهای منابع، گزارش، یادداشت و پادکست می‌توانید community nodeِ NotebookLM را در n8n نصب کنید. اعتبارنامهٔ آن جدا از کنسول است؛ کوکی Google از این صفحه صادر نمی‌شود.</div>
+        <a id="nbN8nLink" target="_blank" rel="noopener noreferrer">بازکردن n8n</a> <button id="btnNbN8nTemplate" class="ghost">دریافت گردش‌کار نمونه</button>
+      </div>
+    </section>
+
+    <section id="t-live" class="hide">
+      <div class="card">
+        <h2>💬 تست زنده</h2>
+        <div class="hint">Provider را برای هر تست انتخاب کنید؛ نشست ثابت DeepSeek همچنان <span class="ltr">smartbot-console</span> است.</div>
+        <div id="chat" class="chat"></div>
+        <div class="row"><select id="chatProvider" style="width:180px;margin:0"><option value="deepseek">DeepSeek</option><option value="grok">Grok2API</option><option value="chatgpt">ChatGPT (Chrome)</option><option value="qwen">Qwen (Chrome)</option><option value="gemini">Gemini Web2API</option><option value="freebuff">Freebuff</option></select><select id="chatModel" style="width:260px;margin:0"><option>deepseek-chat</option><option>deepseek-reasoner</option><option>deepseek-search</option></select></div>
+        <textarea id="chatMsg" class="fa" rows="3" placeholder="پیام…"></textarea>
+        <button id="btnChat">ارسال</button>
+      </div>
+      <div class="card">
+        <h2>📌 کش‌کردنِ آخرین پاسخ برایِ مشتری‌هایِ واقعی</h2>
+        <div class="hint">این جفتِ «آخرین پیام → آخرین پاسخ» را در جدولِ تأییدشده‌یِ SmartBot ذخیره می‌کند تا بعداً همان پاسخ برایِ پیام‌هایِ مشابهِ مشتری‌هایِ واقعی (در هر قابلیتی از AI) استفاده شود — از همان گاردهایِ ایمنیِ سیستم عبور می‌کند؛ سلام/عدد/شماره/جمله‌ی کوتاه رد می‌شوند.</div>
+        <input id="cacheIntent" class="fa" placeholder="برچسبِ موضوع (اختیاری — پیش‌فرض: console_manual)">
+        <button id="btnCacheReply" class="ghost">کش‌کردنِ آخرین پاسخ</button>
+        <span id="cacheResult" class="mut" style="margin-right:10px"></span>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+function toast(m) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 3800); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function learningUnsafe(text, reply = '', confidence = null) {
+  const faDigits = '۰۱۲۳۴۵۶۷۸۹', arDigits = '٠١٢٣٤٥٦٧٨٩';
+  const norm = String(text || '').toLowerCase()
+    .replace(/[۰-۹]/g, c => String(faDigits.indexOf(c)))
+    .replace(/[٠-٩]/g, c => String(arDigits.indexOf(c)))
+    .replace(/[^\p{L}\p{N}@._\s-]+/gu, ' ').replace(/\s+/g, ' ').trim();
+  const combined = `${text || ''} ${reply || ''}`;
+  if (!norm || /^\s*\//.test(String(text || ''))) return true;
+  if (/\d{7,}|(?:^|\s)@[a-z0-9_]{3,}|\b[^\s@]+@[^\s@]+\.[^\s@]+\b/i.test(combined)) return true;
+  const words = norm.split(' '), greeting = new Set(['سلام','درود','هلو','های','hi','hello','خوبی','خوبید','خوبین','چطوری','چطورید','چطورین']);
+  if (words.every(w => greeting.has(w))) return true;
+  if (words.length === 1) return true;
+  const contextual = new Set(['بله','اره','آره','نه','باشه','اوکی','ممنون','ممنونم','مرسی','متشکرم','سپاس','حتما','حتماً','نمیدونم','نمی','دونم','خب','خوبه','درسته','قبول','جان','عزیزم','خیلی','لطف','می','شم']);
+  if (words.length <= 4 && words.every(w => contextual.has(w))) return true;
+  const units = new Set(['ساعت','ظهر','صبح','عصر','شب','ماه','سال','روز','هفته','دقیقه','میلیون','میلیارد','هزار','تومان','تومن','ریال','درصد','نفر','تا','بار','زیر','بالای']);
+  if (words.length <= 4 && words.some(w => /^\d+$/.test(w)) && words.every(w => /^\d+$/.test(w) || units.has(w))) return true;
+  if (/^(.*\s)?(چیه|چیست|یعنی چی|منظورت چیه|چی میگی|چی میگید)$/.test(norm) && words.length <= 5) return true;
+  if (confidence !== null && Number(confidence) < 60) return true;
+  if (/[\p{L}]{2,}\s+جان/u.test(String(reply || ''))) return true;
+  const looksLikeName = words.length >= 2 && words.length <= 3 && !/[؟?\d]/.test(norm)
+    && /(خانم|آقای|اسم|اسمتون|شماره)/.test(String(reply || ''));
+  if (looksLikeName) return true;
+  const independentQuestion = /[؟?]/.test(String(text || ''))
+    || /^(لطفا\s+|لطفاً\s+)?(چرا|چطور|چگونه|کجا|کجاست|کی|کیه|چه|چی|چیه|چیست|آیا|چقدر|چند|میشه|میشود|می شود|برای چی|از کجا)(\s|$)/u.test(norm)
+    || /(چیه|چیست|چقدره|کجاست|کیه)$/u.test(norm)
+    || (words.length <= 6 && /(^|\s)(دارید|هست|قیمت|هزینه|شهریه|اقساط|پشتیبانی|آدرس|گارانتی|تخفیف|شرایط)(\s|$)/u.test(norm));
+  return !independentQuestion;
+}
+function when(ts) {
+  if (ts === null || ts === undefined || ts === '') return '—';
+  let d;
+  const raw = String(ts).trim();
+  if (/^-?\d+(\.\d+)?$/.test(raw)) {
+    const n = Number(raw);
+    d = new Date(n * (Math.abs(n) < 1e12 ? 1000 : 1));
+  } else {
+    // تاریخ‌های SQLite از SmartBot بدون timezone و بر مبنای UTC هستند.
+    const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(raw)
+      ? raw.replace(' ', 'T') + 'Z'
+      : raw;
+    d = new Date(normalized);
+  }
+  if (Number.isNaN(d.getTime())) return '—';
+  return d.toLocaleString('fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit', day: 'numeric', month: 'short' });
+}
+function conversationCounts(g) {
+  const out = {};
+  for (const c of (g && g.conversations || [])) out[c.account_id] = (out[c.account_id] || 0) + 1;
+  return out;
+}
+function accountState(a) {
+  if (a && a.status === 'cooldown' && Number(a.cooldown_until || 0) <= Date.now() / 1000) return 'ready';
+  return a && a.status || 'unknown';
+}
+function accountReady(a) { return ['ok', 'ready'].includes(accountState(a)); }
+function accountStateFa(a) { const s = accountState(a); return s === 'ready' ? 'آماده (پایان مهلت انتظار)' : s; }
+function eventState(e) {
+  if (e.status) return String(e.status).toLowerCase();
+  return e.success === true || Number(e.success) === 1 ? 'ok' : 'error';
+}
+function gatewayEvents() {
+  return ST.events.filter(e => e.source === 'gateway' || e.type === 'gateway_request');
+}
+function percentile(values, p) {
+  if (!values.length) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * p) - 1)];
+}
+function calculateMetrics() {
+  const g = ST.gw || { accounts: [], conversations: [] };
+  const counts = conversationCounts(g), events = gatewayEvents();
+  const latencies = events.map(e => Number(e.latency_ms || e.duration_ms || 0)).filter(n => Number.isFinite(n) && n >= 0);
+  const ok = events.filter(e => eventState(e) === 'ok').length;
+  const failovers = events.filter(e => Number(e.attempt || 1) > 1 || e.status === 'failed_attempt');
+  const slow = events.filter(e => Number(e.latency_ms || e.duration_ms || 0) > 30000);
+  return {
+    topicCounts: counts,
+    totalTopics: (g.conversations || []).length,
+    fixedTopics: (g.conversations || []).filter(c => String(c.id || '').startsWith('smartbot-')).length,
+    legacyTopics: (g.conversations || []).filter(c => !String(c.id || '').startsWith('smartbot-')),
+    requests: events.length,
+    successRate: events.length ? Math.round(ok * 1000 / events.length) / 10 : null,
+    averageMs: latencies.length ? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length) : null,
+    p50Ms: latencies.length ? Math.round(percentile(latencies, .50)) : null,
+    p95Ms: latencies.length ? Math.round(percentile(latencies, .95)) : null,
+    p99Ms: latencies.length ? Math.round(percentile(latencies, .99)) : null,
+    failoverCount: failovers.length,
+    failoverRate: events.length ? Math.round(failovers.length * 1000 / events.length) / 10 : null,
+    slowCount: slow.length,
+    slowRate: events.length ? Math.round(slow.length * 1000 / events.length) / 10 : null,
+    hasAccountRequestData: events.some(e => e.account_id || e.account_name),
+  };
+}
+function renderReliability() {
+  if (!$('auditReliability')) return;
+  const m = ST.metrics || calculateMetrics(), accounts = (ST.gw && ST.gw.accounts) || [];
+  const activeCooldown = accounts.filter(a => a.status === 'cooldown' && Number(a.cooldown_until || 0) > Date.now() / 1000);
+  $('auditReliability').innerHTML = `<table><tr><td>صدک ۵۰ / ۹۵ / ۹۹</td><td class="ltr">${m.p50Ms ?? '—'} / ${m.p95Ms ?? '—'} / ${m.p99Ms ?? '—'} ms</td></tr><tr><td>Failover یا تلاش مجدد</td><td class="${m.failoverCount ? 'warn' : 'ok'}">${m.failoverCount} (${m.failoverRate ?? '—'}٪)</td></tr><tr><td>درخواست‌های کندتر از ۳۰ ثانیه</td><td class="${m.slowCount ? 'warn' : 'ok'}">${m.slowCount} (${m.slowRate ?? '—'}٪)</td></tr><tr><td>مدار قطع فعال</td><td class="${activeCooldown.length ? 'warn' : 'ok'}">${activeCooldown.length ? activeCooldown.map(a => esc(a.name)).join('، ') : 'هیچ‌کدام'}</td></tr></table>`;
+  const notes = [];
+  if (m.successRate !== null && m.successRate < 98) notes.push(`نرخ موفقیت ${m.successRate}٪ است؛ خطاها و حساب درگیر را بررسی کنید.`);
+  if (m.p95Ms !== null && m.p95Ms > 30000) notes.push(`صدک ۹۵ برابر ${m.p95Ms}ms است؛ درخواست‌های کند را با فیلتر جدید رویدادها بررسی کنید.`);
+  if (m.slowCount && !(m.p95Ms > 30000)) notes.push(`${m.slowCount} درخواست کندتر از ۳۰ ثانیه دیده شد (صدک ۹۹: ${m.p99Ms ?? '—'}ms)؛ رویدادهای کند را بررسی کنید.`);
+  if (m.failoverCount) notes.push(`${m.failoverCount} تلاش مجدد/Failover دیده شد؛ پاسخ 429 و زمان Retry-After باید در Gateway مبنا قرار گیرد.`);
+  activeCooldown.forEach(a => notes.push(`مدار حساب ${a.name} تا ${new Date(Number(a.cooldown_until) * 1000).toLocaleTimeString('fa-IR')} باز است: ${a.last_error || 'خطای اخیر'}`));
+  if (!notes.length) notes.push('شاخص‌های فعلی داخل محدودهٔ سالم هستند.');
+  $('auditRecommendations').innerHTML = notes.map((n, i) => `<div class="alert ${i || notes.length > 1 ? 'warn' : 'ok'}">${esc(n)}</div>`).join('');
+}
+function renderGatewayMetrics() {
+  const g = ST.gw, metrics = calculateMetrics(); ST.metrics = metrics;
+  if (!g) {
+    $('distribution').innerHTML = $('performance').innerHTML = '<div class="empty">Gateway در دسترس نیست.</div>';
+    $('gatewayAlerts').innerHTML = '';
+    return;
+  }
+  const accounts = g.accounts || [], total = Math.max(metrics.totalTopics, 1);
+  $('distribution').innerHTML = accounts.length ? accounts.map(a => {
+    const n = metrics.topicCounts[a.id] || 0, pct = Math.round(n * 100 / total);
+    return `<div class="account-load"><span>${esc(a.name)} <i class="${accountReady(a) ? 'ok' : 'bad'}">●</i></span><div class="meter" title="${pct}٪"><i style="width:${pct}%"></i></div><b>${n}</b></div>`;
+  }).join('') + `<div class="hint" style="margin-top:10px">${metrics.fixedTopics} موضوع ثابت · ${metrics.legacyTopics.length} چت قدیمی/آزاد</div>` : '<div class="empty">حسابی ثبت نشده است.</div>';
+  $('performance').innerHTML = `<table><tr><th>شاخص</th><th>مقدار</th></tr>
+    <tr><td>درخواست‌های موجود</td><td>${metrics.requests}</td></tr>
+    <tr><td>نرخ موفقیت</td><td class="${metrics.successRate === null || metrics.successRate >= 95 ? 'ok' : 'warn'}">${metrics.successRate === null ? '—' : metrics.successRate + '٪'}</td></tr>
+    <tr><td>میانگین پاسخ</td><td class="ltr">${metrics.averageMs === null ? '—' : metrics.averageMs + ' ms'}</td></tr>
+    <tr><td>صدک ۵۰ / ۹۵ / ۹۹</td><td class="ltr">${metrics.p50Ms ?? '—'} / ${metrics.p95Ms ?? '—'} / ${metrics.p99Ms ?? '—'} ms</td></tr>
+    <tr><td>Failover / تلاش مجدد</td><td class="${metrics.failoverCount ? 'warn' : 'ok'}">${metrics.failoverCount} (${metrics.failoverRate ?? '—'}٪)</td></tr>
+    <tr><td>کندتر از ۳۰ ثانیه</td><td class="${metrics.slowCount ? 'warn' : 'ok'}">${metrics.slowCount} (${metrics.slowRate ?? '—'}٪)</td></tr></table>
+    ${metrics.hasAccountRequestData ? '' : '<div class="hint" style="margin-top:10px">نسخه فعلی Gateway شناسه حساب را داخل لاگ درخواست ثبت نمی‌کند؛ بنابراین توزیع بار واقعی هر حساب قابل محاسبه نیست و نمودار سمت راست فقط توزیع موضوع‌هاست.</div>'}`;
+  const unhealthy = accounts.filter(a => !accountReady(a));
+  const loads = accounts.map(a => metrics.topicCounts[a.id] || 0), spread = loads.length ? Math.max(...loads) - Math.min(...loads) : 0;
+  const alerts = [];
+  if (unhealthy.length) alerts.push(`<div class="alert warn">⚠️ ${unhealthy.length} حساب سالم نیست: ${unhealthy.map(a => esc(a.name)).join('، ')}</div>`);
+
+  if (metrics.legacyTopics.length) alerts.push(`<div class="alert warn">${metrics.legacyTopics.length} چت قدیمی یا بدون شناسه ثابت وجود دارد. قابلیت‌های SmartBot از شناسه‌های <span class="ltr">smartbot-…</span> استفاده می‌کنند و برای هر موضوع همان یک چت را ادامه می‌دهند.</div>`);
+  if (spread > 2) alerts.push('<div class="alert warn">تمرکز موضوع‌ها روی بعضی حساب‌ها بیشتر است. این الزاماً به معنی توزیع نامتعادل درخواست‌ها نیست؛ هر موضوع برای حفظ سابقه به حساب خودش چسبیده می‌ماند.</div>');
+  $('gatewayAlerts').innerHTML = alerts.join('');
+}
+async function api(method, url, body) {
+  const headers = { 'Content-Type': 'application/json' };
+  const consoleKey = localStorage.getItem('deepseek-console-access-key');
+  if (consoleKey) headers['X-Console-Key'] = consoleKey;
+  let r = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  let d = null; try { d = await r.json(); } catch {}
+  if (r.status === 401 && d && d.code === 'console_access_required') {
+    localStorage.removeItem('deepseek-console-access-key');
+    showAccess('کلید دسترسی لازم است.');
+    const error = new Error('console access required'); error.code = 'console_access_required'; throw error;
+  }
+  if (r.status === 401 && url.startsWith('/proxy') && !window.MS_ONLY) { showLogin(); throw new Error('نشست تمام شد؛ دوباره وارد شوید'); }
+  return d || { success: false, message: 'HTTP ' + r.status };
+}
+
+let ST = { settings: null, gw: null, logs: null, events: [], cache: null, metrics: null, learning: null, audit: null };
+let liveTimer = null;
+let refreshBusy = false;
+let refreshSeconds = Number(localStorage.getItem('deepseek-console-refresh-seconds') || 10);
+if (![0, 10, 30, 60].includes(refreshSeconds)) refreshSeconds = 10;
+$('refreshEvery').value = String(refreshSeconds);
+
+function stopLive() {
+  if (liveTimer) clearInterval(liveTimer);
+  liveTimer = null;
+}
+function startLive() {
+  stopLive();
+  if (refreshSeconds > 0) liveTimer = setInterval(() => { if (!document.hidden) refresh(); }, refreshSeconds * 1000);
+}
+function showGatewayOnly() {
+  $('access').classList.add('hide'); $('login').classList.add('hide'); $('app').classList.remove('hide');
+  setCrumb('gateway'); go('gateway');
+}
+function showLogin() { if (window.MS_ONLY) return showGatewayOnly(); stopLive(); $('app').classList.add('hide'); $('login').classList.remove('hide'); }
+function showAccess(message = '') {
+  stopLive(); $('app').classList.add('hide'); $('login').classList.add('hide'); $('access').classList.remove('hide');
+  $('accessError').textContent = message; $('consoleKey').focus();
+}
+function showApp(user) {
+  $('access').classList.add('hide'); $('login').classList.add('hide'); $('app').classList.remove('hide'); $('who').textContent = user || '';
+  unifyPages(); setCrumb('dash'); loadBrainHub(); Promise.resolve(refresh()).finally(loadBrainHub); startLive();
+  if (window.MS_ONLY) go('gateway');
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !$('app').classList.contains('hide')) refresh();
+});
+async function boot() {
+  try { const s = await api('GET', '/api/session'); $('access').classList.add('hide'); $('host').value = s.host || '';
+    if (window.MS_ONLY && !s.loggedIn) { $('login').classList.add('hide'); $('app').classList.remove('hide'); unifyPages(); setCrumb('gateway'); go('gateway'); return; }
+    s.loggedIn ? showApp(s.user) : showLogin(); }
+  catch (e) {
+    if (e.code === 'console_access_required') return showAccess(e.message || 'کلید دسترسی لازم است');
+    if (window.MS_ONLY) return showGatewayOnly();
+    showAccess(e.message || 'اتصال برقرار نشد');
+  }
+}
+$('btnConsoleKey').onclick = async () => {
+  const key = $('consoleKey').value.trim();
+  if (!key) return $('accessError').textContent = 'کلید را وارد کنید.';
+  localStorage.setItem('deepseek-console-access-key', key); $('accessError').textContent = '';
+  try { await boot(); } catch (e) { showAccess(e.message || 'کلید نادرست است'); }
+};
+$('consoleKey').onkeydown = e => { if (e.key === 'Enter') $('btnConsoleKey').click(); };
+
+$('btnLogin').onclick = async () => {
+  $('btnLogin').disabled = true;
+  const d = await api('POST', '/api/login', { host: $('host').value, username: $('user').value, password: $('pass').value });
+  $('btnLogin').disabled = false; $('pass').value = '';
+  d.success ? showApp(d.user) : toast(d.message || 'ورود ناموفق');
+};
+$('btnLogout').onclick = async () => { await api('POST', '/api/logout'); showLogin(); };
+$('btnClearCache').onclick = async () => {
+  const d = await api('DELETE', '/api/cache');
+  toast(d.success ? 'کش پاک شد؛ اطلاعات بعدی تازه دریافت می‌شوند' : (d.message || 'خطا در پاک‌کردن کش'));
+  refresh();
+};
+$('btnRefreshNow').onclick = () => { refresh(); loadBrainHub(); };
+$('refreshEvery').onchange = () => {
+  refreshSeconds = Number($('refreshEvery').value || 0);
+  localStorage.setItem('deepseek-console-refresh-seconds', String(refreshSeconds));
+  startLive();
+  toast(refreshSeconds ? `تازه‌سازی خودکار هر ${refreshSeconds} ثانیه فعال شد` : 'تازه‌سازی خودکار خاموش شد');
+};
+$('btnExportDiag').onclick = () => {
+  const g = ST.gw || { accounts: [], conversations: [] }, m = calculateMetrics();
+  const report = {
+    generated_at: new Date().toISOString(),
+    gateway_online: Boolean(ST.gw),
+    gateway_error: ST.gwErr || null,
+    accounts: (g.accounts || []).map(a => ({
+      id: a.id, name: a.name, status: a.status, failure_count: a.failure_count || 0,
+      cooldown_until: a.cooldown_until || null, topic_count: m.topicCounts[a.id] || 0,
+      last_error: a.last_error || null,
+    })),
+    conversations: { total: m.totalTopics, fixed: m.fixedTopics, legacy_ids: m.legacyTopics.map(c => c.id) },
+    performance: { requests_in_view: m.requests, success_rate: m.successRate, average_ms: m.averageMs, p95_ms: m.p95Ms, per_account_available: m.hasAccountRequestData },
+    enabled_features: (ST.settings && ST.settings.features || []).filter(f => f.enabled).map(f => f.key),
+    cache: ST.cache || null,
+    platform_audit: ST.audit || null,
+  };
+  const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = 'deepseek-console-diagnostic-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click(); URL.revokeObjectURL(url);
+  toast('گزارش عیب‌یابی بدون توکن ساخته شد');
+};
+
+document.querySelectorAll('nav a[data-t]').forEach(a => a.onclick = () => go(a.dataset.t));
+// پورت ۴۱۰۰ درگاه واحد پروژهٔ Math-Solver است؛ همهٔ صفحات رابط در همین درگاه در دسترس‌اند.
+window.MS_ONLY = location.port === '4100' && !/[?&]full=1/.test(location.search);
+const KEEP_TABS = new Set(['dash','gateway','models','usage','keys','services','notebook','live','settings']);
+if (window.MS_ONLY) {
+  document.title = 'ریاضی‌یار · Math-Solver · ۴۱۰۰';
+  document.body.classList.add('ms4100');
+  const st = document.createElement('style');
+  st.textContent = '#login,#btnLogout{display:none!important}';
+  document.head.appendChild(st);
+  const br = document.querySelector('nav .brand'); if (br) br.innerHTML = '<i>●</i> درگاه هوش مصنوعی ۴۱۰۰';
+  // همهٔ صفحات حفظ می‌شوند؛ فقط درگاه به‌عنوان صفحهٔ پیش‌فرض باز می‌شود.
+  document.querySelectorAll('section').forEach(s => { if (s.id !== 't-gateway') s.classList.add('hide'); });
+  setTimeout(() => {
+    PAGE_HEAD.gateway = ['ریاضی‌یار — درگاه Math-Solver', PAGE_HEAD.gateway[1]];
+    const h = document.querySelector('#t-gateway h1'); if (h) h.textContent = PAGE_HEAD.gateway[0];
+  }, 0);
+  const gws = document.querySelector('#t-gateway');
+  if (gws) {
+    const h = gws.querySelector('h1'), sub = gws.querySelector('.sub');
+    if (h) h.textContent = 'ریاضی‌یار — درگاه Math-Solver';
+    if (sub) sub.innerHTML = 'این پورت فقط برای <b class="ltr">F:\\Math-Solver-AI-project-main</b> است؛ آدرس سازگار با OpenAI: <span class="ltr">http://127.0.0.1:4100/v1</span>. بقیهٔ صفحه‌های کنسول از این پورت حذف شده‌اند (<span class="ltr">?full=1</span> برای دیدن همه).';
+  }
+}
+const BRAIN_CANDIDATES = [
+  { name: 'qwen2API (YuJunZhiXue)', svc: 'Qwen Web', repo: 'YuJunZhiXue/qwen2API', how: 'حساب‌ها در WebUI؛ پروتکل OpenAI + Anthropic + Gemini', port: '7860', lic: 'GPL-3.0', st: 'ok', note: 'Go؛ نیازمند Docker یا Go 1.26. دور زدن ضدربات توصیف نشده.' },
+  { name: 'qwen2api (smanx)', svc: 'Qwen Web', repo: 'smanx/qwen2api', how: 'Chrome بدون‌سر توکن baxia را از SDK خودِ سایت می‌گیرد و بیرون از مرورگر بازپخش می‌کند', port: '8765', lic: 'MIT', st: 'warn', note: 'سورس خوانده شد: توکن جعل نمی‌شود، ولی UA ثابت جعلی و bxUa ساختگی (پشتیبان) دارد. اساساً عبور از کنترل ریسک Qwen است؛ فقط آموزشی.' },
+  { name: 'qwen2api (xxaydin0)', svc: 'Qwen Web', repo: 'xxaydin0/qwen2api', how: 'فورک smanx با tool/function calling', port: '3000', lic: 'MIT', st: 'warn', note: 'فورک smanx؛ همان ملاحظات توکن baxia.', },
+  { name: 'Copilot_Proxy', svc: 'GitHub Copilot', repo: 'Open-Copilot-Proxy/Copilot_Proxy', how: 'ورود OAuth (device flow)؛ OpenAI + Anthropic + Gemini', port: '15432', lic: 'MIT', st: 'warn', note: 'نیازمند Go 1.23 + Node 20. شرایط GitHub را بررسی کنید؛ رمز پیش‌فرض admin.' },
+  { name: 'auth2api', svc: 'Claude / ChatGPT Codex', repo: 'AmazingAng/auth2api', how: 'OAuth محلی؛ OpenAI + Claude', port: '8317', lic: 'MIT', st: 'warn', note: 'Node 20. خودش هشدار می‌دهد رله نشست ChatGPT مجاز نیست؛ حالت cloaking هویت کلاینت را جعل می‌کند.' },
+  { name: 'AIClient2API', svc: 'Grok، Kiro، Codex، Kimi، MiniMax و ...', repo: 'Yoahoug/AIClient2API', how: 'استخر حساب + failover؛ OAuth/کوکی/کلید', port: '3000', lic: 'GPL-3.0', st: 'warn', note: 'بخشی از آن با جعل TLS از Cloudflare رد می‌شود؛ رمز پیش‌فرض admin123.' },
+  { name: 'pplx-proxy', svc: 'Perplexity', repo: 'Echo7659/pplx-proxy', how: 'کوکی نشست + FlareSolverr + curl_cffi', port: '8892', lic: 'MIT', st: 'no', note: 'برای کار کردن باید ضدربات Cloudflare را دور بزند؛ پیاده نمی‌شود.' },
+  { name: 'claude-web2api', svc: 'Claude.ai', repo: 'cyberanrhy/claude-web2api', how: 'کوکی + جعل TLS مرورگر (chrome110) + پراکسی', port: '8082', lic: 'MIT', st: 'no', note: 'تبلیغ «Cloudflare bypass»؛ پیاده نمی‌شود.' },
+  { name: 'perplexity.ai-to-openai-api', svc: 'Perplexity', repo: 'Its-My-Work/perplexity.ai-to-openai-api', how: '—', port: '—', lic: '—', st: 'gone', note: 'آدرس مخزن 404 داد؛ احتمالاً حذف یا خصوصی شده.' },
+];
+function renderBrainCandidates() {
+  const el = $('brainCandidates'); if (!el) return;
+  const chip = { ok: ['قابل ادغام', 'gateway'], warn: ['با احتیاط', ''], no: ['پیاده نمی‌شود', ''], gone: ['در دسترس نیست', ''] };
+  el.innerHTML = BRAIN_CANDIDATES.map(c => `<div class="prov p-cand ${c.st}" style="margin-top:0"><div class="prov-h"><b>${esc(c.name)}</b><span class="badge ${chip[c.st][1]}">${chip[c.st][0]}</span></div><div style="font-size:12px">${esc(c.svc)}</div><div class="mut" style="font-size:12px;margin-top:4px">${esc(c.how)}</div><div class="mut ltr" style="font-size:11px;margin-top:6px">port ${esc(c.port)} · ${esc(c.lic)} · <a href="https://github.com/${esc(c.repo)}" target="_blank">${esc(c.repo)}</a></div><div class="hint" style="margin:6px 0 0">${esc(c.note)}</div></div>`).join('');
+  $('candCount').textContent = BRAIN_CANDIDATES.length + ' پروژه';
+}
+async function loadBrainHub() {
+  const box = $('brainBranches'); if (!box) return;
+  renderBrainCandidates();
+  try {
+    const r = await geminiBridge('GET', '/api/providers/status'), d = r.data || {};
+    if (!r.success) throw new Error(r.message || 'خواندن وضعیت ناموفق بود');
+    renderProviderExplorer(d);
+    const nbR = await geminiBridge('GET', '/api/notebooklm/status').catch(() => ({})), nb = nbR.data || {};
+    const gm = d.gemini || {}, cg = d.chatgpt || {};
+    const gk = d.grok || {}, gkOk = Boolean(gk.online && (gk.models || []).length), dsOk = Boolean(ST.gw);
+    const br = [
+      { cls: 'p-ds', name: 'DeepSeek', role: 'شاخهٔ اصلی · فکر و داوری', ok: dsOk, detail: dsOk ? 'Gateway متصل' : 'نیازمند ورود/اتصال', models: 'deepseek-chat · deepseek-reasoner' },
+      { cls: 'p-grok', name: 'Grok', role: 'شاخهٔ دوم · داوری و صدا', ok: gkOk, detail: !gk.online ? 'سرویس Grok خاموش' : (gk.models || []).length ? `${gk.models.length} مدل آماده` : 'حساب Grok اضافه نشده', models: (gk.models || []).filter(x => x.startsWith('grok-chat')).join(' · ') || '—', action: '<a class="ghost" style="text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line)" href="/grok/" target="_blank">پنل Grok2API</a>' },
+      { cls: 'p-cg', name: 'ChatGPT (Chrome)', role: 'شاخهٔ مرورگر · چت', ok: Boolean(cg.loggedIn), detail: cg.message || 'نامشخص', models: 'chatgpt-web', action: `<button class="ghost" onclick="openChatgptChrome()">باز کردن Chrome و ورود</button><span id="chatgptOpenMsg" class="mut"></span>` },
+      { cls: 'p-qw', name: 'Qwen (Chrome)', role: 'شاخهٔ مرورگر · چت', ok: Boolean(d.qwen?.loggedIn), detail: d.qwen?.message || 'نامشخص', models: 'qwen-web', action: `<button class="ghost" onclick="openQwenChrome()">باز کردن Chrome و ورود</button><span id="qwenOpenMsg" class="mut"></span>` },
+      { cls: 'p-gem', name: 'Gemini', role: 'پشتیبان · داوری و صدا', ok: false, detail: gm.online ? `گره‌ها روشن (${(gm.nodes || []).filter(x => x.online).length}/${(gm.nodes || []).length})؛ پاسخ وابسته به دسترسی گوگل` : 'گره‌ها خاموش‌اند', models: (gm.webModels || []).length + ' مدل' },
+      { cls: 'p-nb', name: 'NotebookLM', role: 'شاخهٔ پژوهش · منابع و گزارش', ok: Boolean(nb.ready), detail: nb.ready ? 'متصل و احراز هویت‌شده' : (nb.message || 'غیرفعال'), models: nb.actualAccount || '—', open: 'notebook' },
+    ];
+    box.innerHTML = br.map(t => `<div class="prov ${t.cls}"><div class="prov-h"><b>${esc(t.name)}</b><span class="badge">${esc(t.role)}</span></div><div class="${t.ok ? 'ok' : 'warn'}" style="font-weight:600">${t.ok ? '●' : '○'} ${esc(t.detail)}</div><div class="mut ltr" style="font-size:11px;margin-top:6px">${esc(t.models)}</div>${t.open ? `<div class="row" style="margin-top:10px"><button class="ghost" onclick="go('${t.open}')">باز کردن شاخه</button></div>` : ''}${t.action ? `<div class="row" style="margin-top:10px">${t.action}</div>` : ''}</div>`).join('');
+    const up = br.filter(x => x.ok).length;
+    $('brainSummary').textContent = `${up} از ${br.length} شاخه فعال`; $('brainSummary').className = 'badge ' + (up === br.length ? 'gateway' : '');
+  } catch (e) { box.innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
+}
+function gwHeaders() { const h = { 'Content-Type': 'application/json' }; const k = localStorage.getItem('deepseek-console-access-key'); if (k) h['X-Console-Key'] = k; return h; }
+async function loadConvexStatus() {
+  const b = $('convexBadge'), i = $('convexInfo'); if (!b || !i) return;
+  try {
+    const res = (await api('GET', '/api/convex/status')) || {}, d = res.data || res;
+    b.textContent = d.online ? 'متصل' : 'قطع'; b.className = 'badge ' + (d.online ? 'gateway' : 'bad');
+    const kb = d.dbBytes ? Math.round(d.dbBytes / 1024) + ' KB' : '—';
+    const c = d.cloud || {};
+    const cloudLine = c.deployment
+      ? `<br>ابر: <b class="ltr">${esc(c.project || '')}/${esc(c.deployment)}</b> ${c.online ? '✓' : '✗'}${c.version ? ` · نسخه <span class="ltr">${esc(c.version)}</span>` : ''} · <a class="ltr" href="${esc(c.dashboardUrl || '#')}" target="_blank">dashboard.convex.dev ↗</a>`
+      : '';
+    const gwUrl = (d.url || '').replace(/http:\/\/127\.0\.0\.1:\d+/, '/svc/convex-api');
+    i.innerHTML = `${esc(gwUrl || '/svc/convex-api')} · نمونه <b>${esc(d.instance || '—')}</b><br>داشبورد <a class="ltr" href="/convex" target="_blank">/convex</a> ${d.dashboardOnline ? '✓' : '✗'} · API <span class="ltr">/svc/convex-api</span> · دیتابیس ${esc(kb)}${cloudLine}`;
+  } catch (e) { b.textContent = 'خطا'; b.className = 'badge bad'; i.textContent = e.message || 'خطا'; }
+}
+async function loadCredentials() {
+  const box = $('keysRows'); if (!box) return;
+  let d = {};
+  try { const r = await api('GET', '/api/credentials'); d = r.data || r || {}; }
+  catch (e) { box.innerHTML = `<div class="alert bad">${esc(e.message || 'خطا')}</div>`; return; }
+  const rows = [
+    ...(d.fixed || []).map(x => ({ key: x.id, label: x.label, hint: x.where, on: x.configured })),
+    ...(d.providers || []).map(p => ({ key: 'p' + p.id, label: p.label, hint: (/127\.0\.0\.1:|localhost:/i.test(p.baseUrl || '') ? ('/svc/' + p.id) : (p.baseUrl || '')), on: p.configured, pid: p.id })),
+  ];
+  if ($('heroKeys')) $('heroKeys').textContent = `${rows.filter(r => r.on).length}/${rows.length}`;
+  box.innerHTML = rows.map(r => `<div class="row" style="margin:8px 0;align-items:center;gap:8px">
+    <span class="badge ${r.on ? 'gateway' : ''}" style="min-width:76px">${r.on ? 'تنظیم شده' : 'خالی'}</span>
+    <b style="min-width:150px">${esc(r.label)}</b>
+    <input class="ltr" id="cred-${esc(r.key)}" type="password" autocomplete="off" placeholder="${r.on ? 'مقدار جدید…' : 'کلید یا توکن'}" style="flex:1;min-width:150px;margin:0">
+    <button class="ghost" data-cred="${esc(r.key)}" data-pid="${esc(r.pid || '')}">ذخیره</button>
+  </div>`).join('') + `<div class="hint" style="margin-top:8px">مقصد ذخیره: ${rows.map(r => esc(r.hint)).join(' · ')}</div>`;
+  box.querySelectorAll('button[data-cred]').forEach(b => b.onclick = async () => {
+    const key = b.dataset.cred, pid = b.dataset.pid, el = $('cred-' + key), v = (el && el.value || '').trim();
+    if (!v) return toast('مقدار خالی است');
+    b.disabled = true;
+    try {
+      await api('POST', '/api/credentials', { target: pid ? 'provider' : key, id: pid || undefined, value: v });
+      toast('ذخیره شد'); el.value = ''; loadCredentials();
+    } catch (e) { toast(e.message || 'ذخیره نشد'); }
+    b.disabled = false;
+  });
+}
+const LOGIN_PANELS = [
+  ['gemini-go', 'Gemini Go — ورود با حساب گوگل', 'در پنل کلید API بسازید و در ردیف «کلید Gemini Go» بگذارید', '/panel/gemini-go'],
+  ['gemini', 'Gemini web2api — داشبورد/حساب‌ها', 'حساب گوگل را اضافه کنید؛ توکن/کوکی را در کارت کلیدها بگذارید', '/panel/gemini'],
+  ['freebucks', 'Freebucks — پنل ادمین', 'توکن را از پنل بردارید و در ردیف Freebucks بگذارید', '/panel/freebucks'],
+  ['grok', 'Grok2API — ورود وب', 'ورود و مدیریت حساب از همین درگاه', '/panel/grok'],
+  ['convex', 'Convex — داشبورد', 'Deployment URL + Admin Key', '/panel/convex'],
+];
+function loadLoginLinks() {
+  const box = $('loginRows'); if (!box) return;
+  box.innerHTML = LOGIN_PANELS.map(([id, label, hint, path]) =>
+    `<a class="badge" href="${esc(path)}" target="_blank" title="${esc(hint)}" style="text-decoration:none">${esc(label)} ↗</a>`
+  ).join('');
+}
+async function loadSvcStatus() {
+  const box = $('svcStatus'); if (!box) return;
+  try {
+    const r = await api('GET', '/api/services'), list = r.data || [];
+    box.innerHTML = list.map(s => `<span style="margin-inline-end:14px">${s.online ? '🟢' : '🔴'} ${esc(s.label)} <span class="mut">${esc(s.page || s.prefix)}</span></span>`).join('') || '—';
+    if ($('heroSvc')) $('heroSvc').textContent = `${list.filter(s => s.online).length}/${list.length}`;
+  } catch (e) { box.textContent = e.message || 'خطا'; }
+}
+async function loadGateway() {
+  const base = location.origin + '/v1'; $('gwBase').value = base;
+  loadConvexStatus(); loadCredentials(); loadSvcStatus(); loadLoginLinks();
+  try {
+    const r = await fetch('/v1/models', { headers: gwHeaders() }), d = await r.json();
+    if (!r.ok) throw new Error(d.error?.message || ('HTTP ' + r.status));
+    const ids = (d.data || []).map(x => x.id);
+    const groups = [['DeepSeek', 'p-ds', ids.filter(x => /^deepseek/.test(x))], ['Grok', 'p-grok', ids.filter(x => /^grok/.test(x))], ['ChatGPT', 'p-cg', ids.filter(x => /^chatgpt/.test(x))], ['Qwen', 'p-qw', ids.filter(x => /^qwen/.test(x))], ['Gemini', 'p-gem', ids.filter(x => !/^(deepseek|grok|chatgpt|qwen)/.test(x))]];
+    $('gwModels').innerHTML = groups.map(([n, c, m]) => `<div class="prov ${c}" style="margin-top:0"><div class="prov-h"><b>${esc(n)}</b><span class="badge ${m.length ? 'gateway' : ''}">${m.length} مدل</span></div><div class="ltr mut" style="font-size:12px;line-height:1.9">${m.length ? m.map(esc).join('<br>') : '—'}</div></div>`).join('');
+    $('gwModel').innerHTML = ids.map(x => `<option>${esc(x)}</option>`).join('');
+    $('gwBadge').textContent = ids.length + ' مدل در دسترس'; $('gwBadge').className = 'badge gateway';
+    if ($('heroModels')) $('heroModels').textContent = ids.length;
+    $('gwSample').textContent = `curl ${base}/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"${ids[0] || 'deepseek-chat'}","messages":[{"role":"user","content":"سلام"}]}'
+
+# Python
+from openai import OpenAI
+c = OpenAI(base_url="${base}", api_key="کلید-کنسول-یا-هر-چیز-روی-همین-ماشین")
+print(c.chat.completions.create(model="${ids[0] || 'deepseek-chat'}", messages=[{"role":"user","content":"سلام"}]).choices[0].message.content)`;
+  } catch (e) { $('gwBadge').textContent = 'خطا'; $('gwBadge').className = 'badge'; $('gwModels').innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
+}
+$('btnGwReload').onclick = loadGateway;
+$('btnGwCopy').onclick = () => { navigator.clipboard?.writeText($('gwBase').value); toast('آدرس کپی شد'); };
+
+// ===== صفحات جدید داشبورد =====
+async function loadModelsPage() {
+  const grid = $('modelsGrid'), cnt = $('modelsCount'), filter = $('modelsFilter');
+  if (!grid) return;
+  grid.innerHTML = '<div class="empty">در حال خواندن…</div>';
+  try {
+    const r = await fetch('/v1/models', { headers: gwHeaders() }), d = await r.json();
+    if (!r.ok) throw new Error(d.error?.message || ('HTTP ' + r.status));
+    const ids = (d.data || []).map(x => x.id);
+    const provOf = id => /^deepseek/.test(id) ? 'DeepSeek' : /^grok/.test(id) ? 'Grok' : /^chatgpt/.test(id) ? 'ChatGPT' : /^qwen/.test(id) ? 'Qwen' : 'Gemini';
+    const provs = [...new Set(ids.map(provOf))];
+    if (filter && filter.options.length <= 1) provs.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; filter.appendChild(o); });
+    const render = () => {
+      const q = ($('modelsSearch')?.value || '').toLowerCase();
+      const f = filter?.value || '';
+      const list = ids.filter(id => (!q || id.toLowerCase().includes(q)) && (!f || provOf(id) === f));
+      cnt.textContent = list.length + ' مدل';
+      grid.innerHTML = list.length ? list.map(id => `<div class="prov p-${provOf(id).toLowerCase().slice(0,2)}" style="margin-top:0"><div class="prov-h"><b class="ltr">${esc(id)}</b><span class="badge ${provOf(id)==='DeepSeek'?'gateway':''}">${esc(provOf(id))}</span></div></div>`).join('') : '<div class="empty">مدلی یافت نشد.</div>';
+    };
+    render();
+    $('modelsSearch').oninput = render; filter.onchange = render;
+  } catch (e) { grid.innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
+}
+
+function loadUsagePage() {
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  set('usageReq', '—'); set('usageTok', '—'); set('usageCost', '—'); set('usageLat', '—');
+  const bars = $('usageBars');
+  if (bars) bars.innerHTML = '<div class="empty">دادهٔ مصرف هنوز ثبت نشده است. پس از اولین درخواست، آمار اینجا نمایش داده می‌شود.</div>';
+}
+
+async function loadKeysPage() {
+  const el = $('keysList'); if (!el) return;
+  el.innerHTML = '<div class="mut">در حال خواندن…</div>';
+  try {
+    const r = await fetch('/api/credentials', { headers: gwHeaders() });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    const rows = d.keys || d.data || (Array.isArray(d) ? d : []);
+    if (!rows.length) { el.innerHTML = '<div class="empty">کلیدی ثبت نشده است.</div>'; return; }
+    el.innerHTML = rows.map(k => `<div class="srow"><span class="dot ok"></span><div><span class="nm">${esc(k.name || k.id || 'کلید')}</span><span class="pt">${esc(k.value ? '••••' + String(k.value).slice(-4) : '—')}</span></div><a href="#">ویرایش</a></div>`).join('');
+  } catch (e) { el.innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
+}
+
+function loadSettingsPage() {
+  const base = $('setBase'); if (base) base.value = location.origin;
+}
+$('btnGwTest').onclick = async () => {
+  const msg = $('gwMsg').value.trim() || 'سلام، فقط بگو OK'; $('btnGwTest').disabled = true; $('gwResult').innerHTML = '<div class="mut">در حال ارسال…</div>';
+  try {
+    const t0 = Date.now(), r = await fetch('/v1/chat/completions', { method: 'POST', headers: gwHeaders(), body: JSON.stringify({ model: $('gwModel').value, messages: [{ role: 'user', content: msg }] }) }), d = await r.json();
+    if (!r.ok) throw new Error(d.error?.message || ('HTTP ' + r.status));
+    $('gwResult').innerHTML = `<div class="alert ok" style="white-space:pre-wrap;line-height:2">${esc(d.choices?.[0]?.message?.content || '')}</div><div class="hint">${esc($('gwModel').value)} · ${((Date.now() - t0) / 1000).toFixed(1)} ثانیه</div>`;
+  } catch (e) { $('gwResult').innerHTML = `<div class="alert bad">${esc(String(e.message).slice(0, 400))}</div>`; }
+  $('btnGwTest').disabled = false;
+};
+const PAGE_HEAD = {
+  dash: ['مرکز مغز ۴۱۰۰', null], gateway: ['درگاه کلی · Math-Solver', null], live: ['تست زنده', null], services: ['سرویس‌ها و Providerها', null],
+  notebook: ['پژوهش NotebookLM', null], accs: ['حساب‌ها', null], feats: ['قابلیت‌ها', null], convs: ['مکالمات', null], ins: ['بینشِ مشاوره‌ها', null],
+  learn: ['یادگیری', null], logs: ['رویدادها', null], infra: ['سلامت زیرساخت', null], bagent: ['ربات مرورگر', null], conn: ['اتصال', null],
+};
+function unifyPages() {
+  Object.entries(PAGE_HEAD).forEach(([t, [title, sub]]) => {
+    const sec = document.getElementById('t-' + t); if (!sec || sec.dataset.unified) return; sec.dataset.unified = '1';
+    let h = sec.querySelector('h1');
+    if (!h) { h = document.createElement('h1'); sec.prepend(h); }
+    h.textContent = title;
+    if (sub) {
+      let sb = sec.querySelector('.sub');
+      if (!sb) { sb = document.createElement('div'); sb.className = 'sub'; h.after(sb); }
+      sb.textContent = sub;
+    }
+    sec.classList.add('page');
+    const cards = sec.querySelectorAll(':scope > .card'); if (cards.length === 1 || t === 'live' || t === 'convs') { const first = cards[0]?.querySelector('h2'); if (first) first.classList.add('hide'); }
+    // عنوان کارت‌ها بدون ایموجی تا همهٔ صفحه‌ها یک شکل باشند.
+    sec.querySelectorAll('h2').forEach(h2 => h2.childNodes.forEach(n => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/[\p{Extended_Pictographic}\uFE0F]+\s*/gu, ''); }));
+  });
+}
+const TAB_INFO = { dash: ['مغز', 'مرکز مغز'], gateway: ['مغز', 'درگاه کلی'], models: ['مغز', 'مدل‌ها'], usage: ['مغز', 'مصرف'], keys: ['مغز', 'کلیدها'], services: ['مغز', 'سرویس‌ها'], notebook: ['مغز', 'شاخهٔ پژوهش: NotebookLM'], live: ['مغز', 'تست زنده'], settings: ['مغز', 'تنظیمات'], };
+let voiceBlob = null, voiceExt = 'wav', voiceRec = null;
+const VOICE_ENGINES = [
+  { id: 'shenava', name: 'شنوا', note: 'محلی روی CPU؛ حداکثر ۲۰ ثانیه', url: '/api/voice/shenava' },
+  { id: 'whisper', name: 'Whisper فارسی', note: 'محلی؛ کند، ممکن است چند دقیقه طول بکشد', url: '/api/stt/transcribe' },
+  { id: 'grok', name: 'Grok STT', note: 'سرویس خارجی؛ حساب رایگان فعلی مدل grok-stt را ندارد', url: '/api/grok/transcribe' },
+];
+function setVoiceAudio(blob, ext, label) {
+  voiceBlob = blob; voiceExt = ext; $('voiceMsg').textContent = label;
+  $('voicePlayer').src = URL.createObjectURL(blob); $('voicePlayer').classList.remove('hide');
+}
+function renderVoiceEngines(states = {}) {
+  $('voiceEngines').innerHTML = VOICE_ENGINES.map(e => { const r = states[e.id] || {}; return `<div class="prov p-ds" style="margin-top:0"><div class="prov-h"><b>${esc(e.name)}</b><span class="badge">${esc(r.time || e.note)}</span></div><div class="${r.error ? 'bad' : ''}" style="min-height:44px;line-height:1.9;white-space:pre-wrap">${esc(r.error || r.text || (r.busy ? 'در حال پردازش…' : '—'))}</div>${r.text ? `<div class="row" style="margin-top:8px"><button class="ghost" onclick="$('voiceText').value=this.closest('.prov').querySelector('div[style]').textContent">انتخاب</button></div>` : ''}</div>`; }).join('');
+}
+async function runVoiceEngines() {
+  if (!voiceBlob) return toast('اول صدا را ضبط یا انتخاب کنید');
+  const states = {}; VOICE_ENGINES.forEach(e => states[e.id] = { busy: true }); renderVoiceEngines(states); $('btnVoiceRun').disabled = true;
+  const headers = { 'X-Audio-Ext': voiceExt, 'Content-Type': 'application/octet-stream' }; const k = localStorage.getItem('deepseek-console-access-key'); if (k) headers['X-Console-Key'] = k;
+  await Promise.all(VOICE_ENGINES.map(async e => {
+    const t0 = Date.now();
+    try {
+      const r = await fetch(e.url, { method: 'POST', headers, body: voiceBlob }), d = await r.json();
+      if (!r.ok || !d.success) throw new Error(d.message || ('HTTP ' + r.status));
+      states[e.id] = { text: d.data.transcript || '(متنی برنگشت)', time: ((Date.now() - t0) / 1000).toFixed(1) + ' ثانیه' };
+    } catch (err) { states[e.id] = { error: err.message, time: ((Date.now() - t0) / 1000).toFixed(1) + ' ثانیه' }; }
+    renderVoiceEngines(states);
+  }));
+  $('btnVoiceRun').disabled = false;
+}
+async function voiceReply() {
+  const text = $('voiceText').value.trim(); if (!text) return toast('متن تماس‌گیرنده خالی است');
+  $('btnVoiceReply').disabled = true; $('voiceReplyMsg').textContent = 'در حال گرفتن جواب…'; const t0 = Date.now();
+  try {
+    const r = await fetch('/v1/chat/completions', { method: 'POST', headers: gwHeaders(), body: JSON.stringify({ model: $('voiceBrain').value, messages: [{ role: 'system', content: 'تو منشی تلفنی فارسی‌زبان هستی. مؤدب و خیلی کوتاه، حداکثر دو جمله جواب بده.' }, { role: 'user', content: text }] }) }), d = await r.json();
+    if (!r.ok) throw new Error(d.error?.message || ('HTTP ' + r.status));
+    const reply = d.choices?.[0]?.message?.content || '';
+    $('voiceReply').innerHTML = `<div class="alert ok" style="line-height:2">${esc(reply)}</div>`;
+    const brainSec = ((Date.now() - t0) / 1000).toFixed(1), tts = $('voiceTts').value; let spoken = 'بدون صدا';
+    if (tts) {
+      $('voiceReplyMsg').textContent = 'در حال ساخت صدا…'; const t1 = Date.now();
+      const a = await fetch('/v1/audio/speech', { method: 'POST', headers: gwHeaders(), body: JSON.stringify({ model: tts, input: reply, voice: 'eve' }) });
+      if (!a.ok) { const e = await a.json().catch(() => ({})); spoken = 'صدا: ' + (e.error?.message || ('HTTP ' + a.status)); }
+      else { $('voiceReplyAudio').src = URL.createObjectURL(await a.blob()); $('voiceReplyAudio').classList.remove('hide'); $('voiceReplyAudio').play().catch(() => {}); spoken = 'صدا ' + ((Date.now() - t1) / 1000).toFixed(1) + ' ثانیه'; }
+    }
+    $('voiceReplyMsg').textContent = 'جواب ' + brainSec + ' ثانیه · ' + spoken;
+  } catch (e) { $('voiceReply').innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; $('voiceReplyMsg').textContent = ''; }
+  $('btnVoiceReply').disabled = false;
+}
+let voiceLibItems = [];
+function renderVoiceLib() {
+  const src = $('voiceLibSrc').value, list = voiceLibItems.filter(x => x.src === src);
+  $('voiceLibCount').textContent = list.length + ' صدا';
+  $('voiceLib').innerHTML = list.map(x => `<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(x.text || x.file.slice(0, 12))} <span class="mut ltr" style="font-size:11px">${esc(x.voice)} · ${(x.durationMs / 1000).toFixed(1)}s</span></span><button class="ghost" onclick="useVoiceLib('${esc(x.src)}','${esc(x.file)}')">استفاده</button></div>`).join('') || '<div class="empty">صدایی پیدا نشد</div>';
+}
+async function useVoiceLib(src, file) {
+  const r = await fetch(`/api/voice/library/file?src=${encodeURIComponent(src)}&file=${encodeURIComponent(file)}`, { headers: gwHeaders() });
+  if (!r.ok) return toast('خواندن فایل ناموفق بود');
+  setVoiceAudio(await r.blob(), 'wav', file.slice(0, 18));
+}
+async function loadVoiceLib() {
+  try { const r = await fetch('/api/voice/library', { headers: gwHeaders() }), d = await r.json(); voiceLibItems = d.data || []; } catch { voiceLibItems = []; }
+  renderVoiceLib();
+}
+function setupVoice() {
+  $('voiceLibSrc').onchange = renderVoiceLib;
+  renderVoiceEngines();
+  $('voiceFile').onchange = () => { const f = $('voiceFile').files[0]; if (f) setVoiceAudio(f, (f.name.split('.').pop() || 'wav').toLowerCase(), f.name); };
+  $('btnVoiceRun').onclick = runVoiceEngines; $('btnVoiceReply').onclick = voiceReply;
+  $('btnVoiceRec').onclick = async () => {
+    if (voiceRec && voiceRec.state === 'recording') return voiceRec.stop();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), chunks = [];
+      voiceRec = new MediaRecorder(stream); voiceRec.ondataavailable = e => chunks.push(e.data);
+      voiceRec.onstop = () => { stream.getTracks().forEach(t => t.stop()); $('btnVoiceRec').textContent = 'شروع ضبط'; setVoiceAudio(new Blob(chunks, { type: 'audio/webm' }), 'webm', 'ضبط آماده است'); };
+      voiceRec.start(); $('btnVoiceRec').textContent = 'پایان ضبط'; $('voiceMsg').textContent = 'در حال ضبط…';
+    } catch (e) { toast('دسترسی به میکروفون ممکن نشد: ' + e.message); }
+  };
+}
+function setCrumb(t) {
+  const el = $('crumb'); if (!el) return; const [g, n] = TAB_INFO[t] || ['', t];
+  el.innerHTML = t === 'dash' ? '' : `<a onclick="go('dash')">مرکز مغز</a><span class="sep">›</span>${g === 'مغز' ? '' : `<span>${esc(g)}</span><span class="sep">›</span>`}<b>${esc(n)}</b>`;
+}
+function go(t) {
+  if (window.MS_ONLY && !KEEP_TABS.has(t)) t = 'gateway';
+  document.querySelectorAll('nav a[data-t]').forEach(a => a.classList.toggle('act', a.dataset.t === t));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('hide', s.id !== 't-' + t));
+  if (t === 'dash') loadLogs();
+  setCrumb(t);
+  if (t === 'dash') loadBrainHub();
+  if (t === 'gateway') loadGateway();
+  if (t === 'services') { loadGeminiStatus(); loadProviderStatus(); loadLoginLinks(); loadProviderExplorer(); }
+  if (t === 'models') loadModelsPage();
+  if (t === 'usage') loadUsagePage();
+  if (t === 'keys') { loadKeysPage(); loadCredentials(); }
+  if (t === 'settings') loadSettingsPage();
+  if (t === 'notebook') { $('nbN8nLink').href = `${location.protocol}//${location.hostname}:5679/`; loadNotebookWorkspace(); }
+}
+
+// ===== تبِ ربات مرورگر (D:\browser-use-test) =====
+let baTimer = null, baOpenId = null;
+const baEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const baFa = { running: 'در حال اجرا', done: 'تمام', failed: 'ناموفق', timeout: 'مهلت تمام', stopped: 'متوقف' };
+async function baFetch(method, route, body) {
+  const r = await fetch('/api/bagent' + route, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  return r.json().catch(() => ({ success: false, message: 'پاسخ نامعتبر' }));
+}
+async function baLoad() {
+  baLoadPending();
+  const [s, r] = await Promise.all([baFetch('GET', '/status'), baFetch('GET', '/runs')]);
+  const d = s.data || {}, dot = ok => (ok ? '🟢' : '🔴');
+  $('baStatus').innerHTML = s.success
+    ? `${dot(d.agentInstalled)} عامل نصب‌شده &nbsp; ${dot(d.brainConsole)} مغز (این کنسول) &nbsp; ${dot(d.smartbotLocal)} SmartBot محلی &nbsp; ${dot(d.telegramChrome)} Chromeِ تلگرام` + (d.running ? `<br>⏳ در حال اجرا: ${baEsc(d.running.task)}` : '')
+    : baEsc(s.message || 'خطا');
+  const runs = r.data || [];
+  $('baRuns').innerHTML = runs.length ? runs.map(x => `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><a data-ba="${baEsc(x.id)}" style="cursor:pointer"><b>${baFa[x.state] || x.state}</b> — ${baEsc(x.task.slice(0, 110))}</a>${x.final ? `<div class="mut">${baEsc(x.final.slice(0, 300))}</div>` : ''}</div>`).join('') : 'هنوز اجرایی نیست';
+  $('baRuns').querySelectorAll('a[data-ba]').forEach(a => a.onclick = () => { baOpenId = a.dataset.ba; baShowLog(); });
+  if (baOpenId) baShowLog();
+  if (d.running && !baTimer) baTimer = setInterval(baLoad, 3000);
+  if (!d.running && baTimer) baStopPoll();
+}
+async function baShowLog() {
+  const r = await baFetch('GET', '/runs/' + baOpenId);
+  $('baLog').textContent = r.success ? r.data.log : (r.message || '');
+  const shots = r.success ? (r.data.shots || []) : [];
+  $('baShots').innerHTML = shots.map(f => `<a href="/api/bagent/runs/${baEsc(baOpenId)}/shots/${baEsc(f)}" target="_blank" title="${baEsc(f)}"><img src="/api/bagent/runs/${baEsc(baOpenId)}/shots/${baEsc(f)}" style="width:210px;border:1px solid var(--line);border-radius:8px"></a>`).join('');
+}
+function baStopPoll() { if (baTimer) { clearInterval(baTimer); baTimer = null; } }
+const baPendFa = { pending: 'منتظر تأیید', sending: 'در حال ارسال…', sent: 'ارسال شد', failed: 'ناموفق', rejected: 'رد شد' };
+async function baLoadPending() {
+  const r = await baFetch('GET', '/pending'); const list = r.data || [];
+  $('baPending').innerHTML = list.length ? list.slice(0, 10).map(x => `<div class="card" style="margin:8px 0">
+    <div><b>${baPendFa[x.state] || x.state}</b> — به: <b>${baEsc(x.title)}</b></div>
+    <div dir="auto" style="white-space:pre-wrap;margin:6px 0;padding:8px;background:var(--soft);border-radius:8px">${baEsc(x.text)}</div>
+    ${x.state === 'pending' ? `<button data-pa="${baEsc(x.id)}" data-act="approve">تأیید و ارسال</button> <button class="ghost" data-pa="${baEsc(x.id)}" data-act="reject">رد</button>` : ''}
+    ${x.result ? `<div class="mut" dir="auto" style="margin-top:6px">${x.result.ok ? 'پاسخ: ' + baEsc((x.result.text || x.result.note || '').slice(0, 500)) : 'خطا: ' + baEsc(x.result.error || '')}</div>` : ''}
+    <div class="baSteps" data-sid="${baEsc(x.id)}"></div></div>`).join('') : '';
+  // فرایندِ مرحله‌به‌مرحله (جست‌وجو ← باز کردنِ چت ← تایپ ← ارسال ← پاسخ) برایِ پیام‌هایِ رسیده به مرحله‌یِ ارسال
+  for (const x of list.slice(0, 10)) {
+    if (!['sending', 'sent', 'failed'].includes(x.state)) continue;
+    const box = document.querySelector(`.baSteps[data-sid="${x.id}"]`); if (!box) continue;
+    const s = await baFetch('GET', '/pending/' + x.id + '/steps');
+    box.innerHTML = (s.data || []).length ? '<div class="hint" style="margin-top:8px"><b>فرایند</b></div>' + s.data.map(st => `<div style="display:flex;gap:10px;align-items:flex-start;margin:6px 0">
+      <div class="mut" style="min-width:64px" dir="ltr">${baEsc(st.at)}</div>
+      <div style="flex:1"><div dir="auto">${st.n}. ${baEsc(st.text)}</div>${st.shot ? `<a href="/api/bagent/pending/${baEsc(x.id)}/steps/${baEsc(st.shot)}" target="_blank"><img loading="lazy" src="/api/bagent/pending/${baEsc(x.id)}/steps/${baEsc(st.shot)}" style="width:260px;margin-top:4px;border:1px solid var(--line);border-radius:8px"></a>` : ''}</div></div>`).join('') : '';
+  }
+}
+document.addEventListener('click', async e => {
+  const id = e.target && e.target.id;
+  const pa = e.target && e.target.dataset && e.target.dataset.pa;
+  if (pa) {
+    e.target.disabled = true;
+    const live = setInterval(baLoadPending, 2500);   // تا ارسال تمام شود، مراحلِ فرایند زنده نشان داده می‌شود
+    await baFetch('POST', '/pending/' + pa + '/' + e.target.dataset.act);
+    clearInterval(live); baLoadPending();
+  }
+  if (id === 'baCmdGo') {
+    const text = $('baCmd').value.trim(); if (!text) return;
+    $('baCmdMsg').textContent = 'در حال ساختِ طرح…';
+    const r = await baFetch('POST', '/command', { text, show: true });   // مرورگر همیشه قابل‌مشاهده
+    const d = r.data || {};
+    const open = { telegram: 'تلگرام', system: 'سیستم (SmartBot)' };
+    $('baCmdMsg').textContent = !r.success ? (r.message || 'خطا')
+      : d.intent === 'open' ? (open[d.target] || d.target) + (d.alreadyOpen ? ': از قبل باز است — پنجره را ببینید.' : d.opened ? ': باز شد.' : ': دستور باز شدن داده شد؛ چند ثانیه بعد «تازه‌سازی» بزنید.')
+      : d.intent === 'send' ? 'پیش‌نویسِ پیام ساخته شد؛ پایین تأیید کنید.'
+      : d.intent === 'browse' ? 'اجرایِ مرورِ فقط‌خواندنی شروع شد (مرورگر باز می‌شود).'
+      : 'پشتیبانی نمی‌شود: ' + (d.reason || '');
+    if (d.intent === 'browse' && d.run) { baOpenId = d.run.id; }
+    baLoad();
+  }
+  if (id === 'baRefresh') baLoad();
+  if (id === 'baStop') { await baFetch('POST', '/stop'); baLoad(); }
+});
+
+let nbConversationId = null;
+async function nbRequest(method, route, body) {
+  const result = await geminiBridge(method, '/api/notebooklm/workspace' + route, body);
+  if (!result.success) throw new Error(result.message || 'NotebookLM پاسخ نداد');
+  return result.data || {};
+}
+async function loadNotebookWorkspace() {
+  $('nbMessage').textContent = 'در حال بارگذاری…';
+  try {
+    const data = await nbRequest('GET', '');
+    const notebooks = Array.isArray(data.notebooks) ? data.notebooks : [];
+    const selected = $('nbSelect').value;
+    $('nbSelect').innerHTML = '<option value="">یک دفترچه انتخاب کنید</option>' + notebooks.map(n => `<option value="${esc(n.id)}">${esc(n.title || n.id)}</option>`).join('');
+    if (notebooks.some(n => n.id === selected)) $('nbSelect').value = selected;
+    $('nbMessage').textContent = `${notebooks.length.toLocaleString('fa-IR')} دفترچه`;
+  } catch (error) { $('nbMessage').textContent = error.message; }
+}
+function selectedNotebook() { const id = $('nbSelect').value; if (!id) throw new Error('ابتدا یک دفترچه انتخاب کنید'); return id; }
+// ── استودیوی NotebookLM + Gemini (notebookStudio.js) ──
+async function studioReq(method, route, body) {
+  const headers = { 'Content-Type': 'application/json' };
+  const key = localStorage.getItem('deepseek-console-access-key'); if (key) headers['X-Console-Key'] = key;
+  let r; try { r = await fetch('/api/notebooklm/studio' + route, { method, headers, body: body ? JSON.stringify(body) : undefined }); } catch (e) { return { success: false, message: 'اتصال به کنسول برقرار نشد' }; }
+  let d = null; try { d = await r.json(); } catch {}
+  return d || { success: false, message: 'HTTP ' + r.status };
+}
+const ST_TYPES = { report: 'گزارش', quiz: 'کوییز', flashcards: 'فلش‌کارت', 'mind-map': 'نقشهٔ ذهنی', 'data-table': 'جدولِ داده', audio: 'پادکستِ صوتی', 'slide-deck': 'اسلاید', infographic: 'اینفوگرافیک' };
+const ST_OPTS = {
+  report: ['report_format', [['briefing-doc', 'خلاصهٔ مدیریتی'], ['study-guide', 'راهنمای مطالعه'], ['blog-post', 'پستِ وبلاگ']]],
+  audio: ['audio_format', [['deep-dive', 'گفت‌وگویِ عمیق'], ['brief', 'کوتاه'], ['critique', 'نقد'], ['debate', 'مناظره']]],
+  quiz: ['quantity', [['standard', 'تعدادِ معمول'], ['fewer', 'کمتر'], ['more', 'بیشتر']]],
+  flashcards: ['quantity', [['standard', 'تعدادِ معمول'], ['fewer', 'کمتر'], ['more', 'بیشتر']]],
+  'slide-deck': ['deck_format', [['detailed', 'مفصل'], ['presenter', 'برایِ ارائه']]],
+  infographic: ['orientation', [['landscape', 'افقی'], ['portrait', 'عمودی'], ['square', 'مربع']]],
+};
+const ST_TEXT = { report: 'md', quiz: 'json', flashcards: 'json', 'mind-map': 'json', 'data-table': 'csv' };
+let stLastBlob = null, stLastName = '', stResRun = null, stPollTimer = null;
+(function initStudio() {
+  $('stType').innerHTML = Object.entries(ST_TYPES).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('');
+  const fill = () => { const o = ST_OPTS[$('stType').value]; $('stOpt').innerHTML = o ? o[1].map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') : '<option value="">بدونِ گزینهٔ اضافه</option>'; $('stOpt').disabled = !o; };
+  $('stType').onchange = fill; fill();
+})();
+const stNb = () => selectedNotebook();
+const stTerminal = s => /^(completed|complete|done|ready|succeeded|success|failed|error|cancelled|canceled|pending_review)$/i.test(String(s || ''));
+function stPoll(label, fn, onDone, ms = 6000, maxMs = 15 * 60 * 1000) {
+  clearTimeout(stPollTimer); const started = Date.now();
+  const tick = async () => {
+    try {
+      const r = await fn();
+      if (r.done || Date.now() - started > maxMs) { onDone(r, Date.now() - started > maxMs && !r.done); return; }
+      $(label).textContent = r.text;
+    } catch (e) { $(label).textContent = e.message; return; }
+    stPollTimer = setTimeout(tick, ms);
+  };
+  tick();
+}
+$('btnNbCreate').onclick = async () => {
+  const title = $('nbNewTitle').value.trim(); if (!title) return toast('عنوانِ دفترچه را بنویس');
+  const b = $('btnNbCreate'); b.disabled = true;
+  const d = await studioReq('POST', '/notebooks', { title });
+  b.disabled = false;
+  if (!d.success) return toast(d.message || 'دفترچه ساخته نشد');
+  const id = d.data && (d.data.id || (d.data.notebook && d.data.notebook.id));
+  $('nbNewTitle').value = ''; await loadNotebookWorkspace(); if (id) $('nbSelect').value = id;
+  toast('دفترچه ساخته شد');
+};
+$('btnNbAddUrl').onclick = async () => {
+  try {
+    const url = $('nbUrl').value.trim(); if (!url) return toast('لینک را بنویس');
+    const b = $('btnNbAddUrl'); b.disabled = true;
+    const d = await studioReq('POST', '/' + stNb() + '/source-url', { url }); b.disabled = false;
+    if (!d.success) return toast(d.message || 'لینک افزوده نشد');
+    $('nbUrl').value = ''; toast('لینک افزوده شد؛ پردازش ممکن است چند دقیقه طول بکشد'); $('btnNbSources').click();
+  } catch (e) { toast(e.message); }
+};
+function stRenderArtifacts(list) {
+  const rows = (Array.isArray(list) ? list : (list && (list.artifacts || list.items)) || []);
+  $('stArtifacts').innerHTML = rows.length ? '<table><tr><th>نوع</th><th>عنوان</th><th>وضعیت</th><th></th></tr>' + rows.map(a => {
+    const type = String(a.type || a.kind || ''); const ok = ST_TYPES[type] || Object.keys(ST_TYPES).includes(type);
+    return '<tr><td>' + esc(ST_TYPES[type] || type) + '</td><td>' + esc(a.title || a.id || '') + '</td><td class="mut">' + esc(a.status || a.state || '') + '</td><td>' + (ST_TYPES[type] ? '<button class="ghost" data-stdl="' + esc(type) + '">مشاهده/دانلود</button>' : '') + '</td></tr>';
+  }).join('') + '</table>' : '<div class="empty">خروجی‌ای در این دفترچه نیست.</div>';
+  document.querySelectorAll('[data-stdl]').forEach(b => b.onclick = () => stDownload(b.dataset.stdl));
+}
+$('btnStList').onclick = async () => {
+  try { const d = await studioReq('GET', '/' + stNb() + '/artifacts'); if (!d.success) return toast(d.message || 'فهرست خوانده نشد'); stRenderArtifacts(d.data); } catch (e) { toast(e.message); }
+};
+async function stDownload(type) {
+  try {
+    const nb = stNb(); const headers = { 'Content-Type': 'application/json' };
+    const key = localStorage.getItem('deepseek-console-access-key'); if (key) headers['X-Console-Key'] = key;
+    $('stStatus').textContent = 'در حالِ دریافتِ خروجی…';
+    const body = { type }; if (type === 'quiz' || type === 'flashcards') body.output_format = 'markdown';
+    const r = await fetch('/api/notebooklm/studio/' + nb + '/download', { method: 'POST', headers, body: JSON.stringify(body) });
+    if (!r.ok) { let m = 'دانلود نشد'; try { m = (await r.json()).message || m; } catch {} $('stStatus').textContent = m; return; }
+    const blob = await r.blob(); const cd = r.headers.get('content-disposition') || ''; stLastName = (cd.match(/filename="([^"]+)"/) || [])[1] || ('notebooklm-' + type); stLastBlob = blob;
+    $('stStatus').textContent = 'آماده شد: ' + stLastName;
+    if (ST_TEXT[type] || /\.(md|json|csv|html)$/.test(stLastName)) { $('stView').value = await blob.text(); $('stView').classList.remove('hide'); } else $('stView').classList.add('hide');
+    $('btnStSave').classList.remove('hide');
+    if (!(ST_TEXT[type] || /\.(md|json|csv|html)$/.test(stLastName))) $('btnStSave').click();
+  } catch (e) { $('stStatus').textContent = e.message; }
+}
+$('btnStSave').onclick = () => { if (!stLastBlob) return; const a = document.createElement('a'), u = URL.createObjectURL(stLastBlob); a.href = u; a.download = stLastName || 'notebooklm-output'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); };
+$('btnStGen').onclick = async () => {
+  try {
+    const nb = stNb(), type = $('stType').value; const body = { type, instructions: $('stInstr').value.trim(), language: $('stLang').value };
+    const o = ST_OPTS[type]; if (o && $('stOpt').value) body[o[0]] = $('stOpt').value;
+    const b = $('btnStGen'); b.disabled = true; $('stStatus').textContent = 'در حالِ ارسالِ درخواست…';
+    const d = await studioReq('POST', '/' + nb + '/generate', body); b.disabled = false;
+    if (!d.success) { $('stStatus').textContent = d.message || 'تولید شروع نشد'; return; }
+    const taskId = d.data && (d.data.task_id || d.data.id || d.data.poll_id);
+    $('stStatus').textContent = 'تولید شروع شد…';
+    if (!taskId) { $('btnStList').click(); return; }
+    stPoll('stStatus', async () => {
+      const t = await studioReq('GET', '/' + nb + '/task/' + encodeURIComponent(taskId));
+      if (!t.success) throw new Error(t.message || 'وضعیتِ تولید خوانده نشد');
+      const s = (t.data && (t.data.status || t.data.state)) || '';
+      return { done: stTerminal(s), text: 'وضعیتِ تولید: ' + (s || 'در جریان'), status: s, raw: t.data };
+    }, (r, timedOut) => { $('stStatus').textContent = timedOut ? 'زمانِ انتظار تمام شد؛ بعداً «خروجی‌هایِ این دفترچه» را بزن' : 'پایان — وضعیت: ' + r.status; $('btnStList').click(); });
+  } catch (e) { $('stStatus').textContent = e.message; $('btnStGen').disabled = false; }
+};
+$('btnStResearch').onclick = async () => {
+  try {
+    const nb = stNb(), query = $('stResQuery').value.trim(); if (!query) return toast('موضوعِ پژوهش را بنویس');
+    $('btnStImport').disabled = true; stResRun = null; $('stResStatus').textContent = 'در حالِ شروع…';
+    const d = await studioReq('POST', '/' + nb + '/research', { query, mode: $('stResMode').value });
+    if (!d.success) { $('stResStatus').textContent = d.message || 'پژوهش شروع نشد'; return; }
+    const run = d.data && (d.data.poll_id || d.data.run_id || d.data.id); if (!run) { $('stResStatus').textContent = 'شناسهٔ پژوهش برنگشت'; return; }
+    stResRun = run;
+    stPoll('stResStatus', async () => {
+      const t = await studioReq('GET', '/' + nb + '/research/' + encodeURIComponent(run));
+      if (!t.success) throw new Error(t.message || 'وضعیتِ پژوهش خوانده نشد');
+      const s = (t.data && (t.data.status || t.data.state)) || ''; const n = t.data && (Array.isArray(t.data.sources) ? t.data.sources.length : t.data.sources_found);
+      return { done: stTerminal(s), text: 'وضعیتِ پژوهش: ' + (s || 'در جریان') + (n != null ? ' · منابعِ یافت‌شده: ' + n : ''), status: s, n };
+    }, r => { $('stResStatus').textContent = 'پایانِ پژوهش — وضعیت: ' + r.status + (r.n != null ? ' · منابعِ یافت‌شده: ' + r.n : '') + '. اگر منابع مناسب بودند «واردکردنِ منابع» را بزن.'; $('btnStImport').disabled = !/complete|done|ready|success/i.test(String(r.status)); }, 8000, 20 * 60 * 1000);
+  } catch (e) { $('stResStatus').textContent = e.message; }
+};
+$('btnStImport').onclick = async () => {
+  try {
+    if (!stResRun) return; if (!confirm('منابعِ یافت‌شده به دفترچهٔ انتخاب‌شده اضافه شود؟')) return;
+    $('btnStImport').disabled = true; $('stResStatus').textContent = 'در حالِ واردکردن…';
+    const d = await studioReq('POST', '/' + stNb() + '/research/' + encodeURIComponent(stResRun) + '/import');
+    $('stResStatus').textContent = d.success ? 'وارد شد: ' + ((d.data && Array.isArray(d.data.imported)) ? d.data.imported.length : '؟') + ' منبع' : (d.message || 'واردکردن ناموفق بود');
+    if (d.success) $('btnNbSources').click();
+  } catch (e) { $('stResStatus').textContent = e.message; }
+};
+$('btnStCompare').onclick = async () => {
+  try {
+    const q = $('stCmpQuestion').value.trim(); if (!q) return toast('پرسش را بنویس');
+    const nb = stNb(); const b = $('btnStCompare'); b.disabled = true; $('stCmpResult').textContent = 'در حالِ پرسش از هر دو…';
+    const d = await studioReq('POST', '/' + nb + '/compare', { question: q, model: $('stCmpModel').value, judge: $('stCmpJudge').checked }); b.disabled = false;
+    const x = d.data; if (!x) { $('stCmpResult').textContent = d.message || 'پاسخی نیامد'; return; }
+    const col = (title, o, note) => '<div style="flex:1;min-width:280px"><b>' + title + '</b>' + (note ? ' <span class="mut">' + note + '</span>' : '') + '<div style="white-space:pre-wrap;line-height:2;margin-top:6px" class="' + (o && o.error ? 'bad' : '') + '">' + esc((o && (o.answer || o.error)) || '—') + '</div></div>';
+    $('stCmpResult').innerHTML = '<div class="row" style="align-items:flex-start;gap:18px;flex-wrap:wrap">' + col('NotebookLM (از منابعِ دفترچه)', x.notebooklm, x.notebooklm && x.notebooklm.references ? x.notebooklm.references + ' ارجاع' : '') + col('Gemini (دانشِ عمومی)', x.gemini, x.gemini && x.gemini.model) + '</div>' + (x.verdict ? '<div class="card" style="margin-top:12px"><b>داوریِ Gemini</b><div style="white-space:pre-wrap;line-height:2;margin-top:6px">' + esc(x.verdict) + '</div></div>' : '');
+  } catch (e) { $('stCmpResult').textContent = e.message; $('btnStCompare').disabled = false; }
+};
+$('nbSelect').onchange = () => { nbConversationId = null; $('nbSources').textContent = ''; $('nbAnswer').textContent = ''; };
+$('btnNbRefresh').onclick = loadNotebookWorkspace;
+$('btnNbN8nTemplate').onclick = async () => {
+  try {
+    const headers = {}; const key = localStorage.getItem('deepseek-console-access-key'); if (key) headers['X-Console-Key'] = key;
+    const response = await fetch('/api/notebooklm/n8n-template', { headers });
+    if (!response.ok) throw new Error('دریافت گردش‌کار ناموفق بود');
+    const link = document.createElement('a'), objectUrl = URL.createObjectURL(await response.blob());
+    link.href = objectUrl; link.download = 'notebooklm-n8n-starter.json'; link.click(); setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+  } catch (error) { $('nbMessage').textContent = error.message; }
+};
+$('btnNbSources').onclick = async () => {
+  try {
+    const data = await nbRequest('GET', `/${selectedNotebook()}/sources`);
+    const sources = Array.isArray(data.sources) ? data.sources : [];
+    $('nbSources').innerHTML = sources.length ? sources.map(s => `<div>${esc(s.title || s.id)} — ${esc(s.status_label || s.status || '')}</div>`).join('') : 'منبعی در این دفترچه نیست.';
+  } catch (error) { $('nbSources').textContent = error.message; }
+};
+$('btnNbAddText').onclick = async () => {
+  const button = $('btnNbAddText'); button.disabled = true;
+  try {
+    await nbRequest('POST', `/${selectedNotebook()}/text`, { title: $('nbSourceTitle').value, text: $('nbSourceText').value });
+    $('nbMessage').textContent = 'منبع متنی افزوده شد؛ پردازش ممکن است کمی طول بکشد.';
+    $('btnNbSources').click();
+  } catch (error) { $('nbMessage').textContent = error.message; }
+  finally { button.disabled = false; }
+};
+$('btnNbAsk').onclick = async () => {
+  const button = $('btnNbAsk'); button.disabled = true; $('nbAnswer').textContent = 'در حال پاسخ…';
+  try {
+    const data = await nbRequest('POST', `/${selectedNotebook()}/chat`, { question: $('nbQuestion').value, conversation_id: nbConversationId });
+    nbConversationId = data.conversation_id || nbConversationId;
+    $('nbAnswer').textContent = data.answer || 'پاسخی برنگشت.';
+  } catch (error) { $('nbAnswer').textContent = error.message; }
+  finally { button.disabled = false; }
+};
+function notebookResearchPrompt(mode, brief) {
+  const task = {
+    campaign: 'برای کمپین فروش، یک پیش‌نویس شامل هدف، مخاطب، پیام اصلی، کانال‌های پیشنهادی، سه متن کوتاه نمونه و شاخص‌های سنجش بساز.',
+    script: 'برای گفتگوی فروش، یک اسکریپت طبیعی و کوتاه شامل شروع، کشف نیاز، پاسخ به اعتراض‌های مستند و جمع‌بندی بساز.',
+    assistant: 'برای دستیار هوشمند، یک راهنمای پاسخ‌گویی شامل پاسخ‌های مجاز، اطلاعات نامعلوم، زمان ارجاع به انسان و پنج سؤال‌وجواب نمونه بساز.'
+  }[mode];
+  if (!task || !brief.trim()) throw new Error('کاربرد و شرح هدف را مشخص کنید');
+  return `فقط بر اساس منابع همین دفترچه پاسخ بده. ${task} شرح درخواست: ${brief.trim()}\nهر ادعای واقعی را با نام منبع یا ارجاع موجود در پاسخ پشتیبانی کن. قیمت، تخفیف، قانون، وعده، ویژگی محصول یا مشخصات مشتری را حدس نزن. اگر منبع کافی نیست، همان بخش را «نیازمند تأیید» بنویس. «یافته‌های مستند» را از «پیشنهاد خلاقانه» جدا کن. متن صرفاً پیش‌نویس برای بررسی انسان است؛ دستور انتشار یا اجرای خودکار نده.`;
+}
+$('btnNbDraft').onclick = async () => {
+  const button = $('btnNbDraft'); button.disabled = true; $('nbDraft').textContent = 'در حال پژوهش…';
+  try {
+    const question = notebookResearchPrompt($('nbUseCase').value, $('nbBrief').value);
+    const data = await nbRequest('POST', `/${selectedNotebook()}/chat`, { question });
+    $('nbDraft').textContent = data.answer || 'پیش‌نویسی برنگشت.';
+  } catch (error) { $('nbDraft').textContent = error.message; }
+  finally { button.disabled = false; }
+};
+$('btnNbCopyDraft').onclick = async () => {
+  const draft = $('nbDraft').textContent.trim(); if (!draft) return toast('پیش‌نویسی برای کپی نیست');
+  try { await navigator.clipboard.writeText(draft); toast('پیش‌نویس کپی شد'); } catch { toast('کپی خودکار ممکن نشد؛ متن را دستی انتخاب کنید'); }
+};
+
+async function geminiBridge(method, route, body) {
+  const headers = { 'Content-Type': 'application/json' };
+  const consoleKey = localStorage.getItem('deepseek-console-access-key'); if (consoleKey) headers['X-Console-Key'] = consoleKey;
+  const options = { method, headers, body: body ? JSON.stringify(body) : undefined };
+  const dedicated = /^\/api\/(gemini|grok)\//.test(route) && location.port !== '4198';
+  const bridgeUrl = `${location.protocol}//${location.hostname}:4198${route}`;
+  let response;
+  try { response = await fetch(dedicated ? bridgeUrl : route, options); }
+  catch (error) { if (!dedicated) throw error; response = await fetch(route, options); }
+  if (response.status === 404 && !dedicated) response = await fetch(bridgeUrl, options);
+  let data = null; try { data = await response.json(); } catch {}
+  return data || { success: false, message: 'HTTP ' + response.status };
+}
+async function loadGeminiStatus() {
+  $('geminiStatus').textContent = 'در حال بررسی…'; $('geminiStatus').className = 'badge';
+  try {
+    const d = await geminiBridge('GET', '/api/gemini/status');
+    if (!d.success) throw new Error(d.message || 'خاموش');
+    $('geminiStatus').textContent = `Gemini فعال · ${(d.data.models || []).length} مدل`; $('geminiStatus').className = 'badge ok';
+  } catch (e) { $('geminiStatus').textContent = 'Gemini غیرفعال'; $('geminiStatus').className = 'badge bad'; }
+}
+async function loadProviderStatus() {
+  $('providerStatus').innerHTML = '<div class="empty">در حال بررسی سرویس‌ها…</div>';
+  try {
+    const r = await geminiBridge('GET', '/api/providers/status'), d = r.data || {};
+    if (!r.success) throw new Error(r.message || 'خواندن وضعیت ناموفق بود');
+    if (d.grok?.baseUrl) $('grokBaseUrl').value = d.grok.baseUrl;
+    const card = (name, online, detail) => `<div class="prov"><div class="prov-h"><b>${esc(name)}</b><span class="badge ${online ? 'ok' : 'warn'}">${online ? 'متصل' : 'قطع'}</span></div><div class="mut" style="font-size:12px">${esc(detail || '')}</div></div>`;
+    const fb = d.freebuff || {}, gm = d.gemini || {};
+    $('providerStatus').innerHTML = [
+      card('DeepSeek', Boolean(d.deepseek?.online), d.deepseek?.online ? 'SmartBot gateway' : 'ابتدا وارد کنسول شوید'),
+      card('Gemini Web2API', Boolean(gm.online), `${(gm.nodes || []).filter(n => n.online).length} گره از ${(gm.nodes || []).length}`),
+      card('Freebuff', Boolean(fb.configured), fb.configured ? (fb.online ? `کلید معتبر · ${(fb.models || []).length} مدل` : 'کلید ثبت شده؛ سرویس پاسخ نداد') : 'کلید در .freebuff-api-key نیست'),
+      card('Grok2API', Boolean(d.grok?.online), d.grok?.baseUrl || ''),
+      card('ChatGPT / Qwen', Boolean(d.chatgpt?.online || d.qwen?.online), d.chatgpt?.message || d.qwen?.message || ''),
+    ].join('');
+    const custom = d.custom || [];
+    if (custom.length) $('providerStatus').innerHTML += custom.map(p => {
+      const ok = Boolean(p.configured && p.online);
+      const msg = p.online ? (p.configured ? 'کلید معتبر' : 'سرویس بالاست؛ کلید/توکن لازم است') : (p.configured ? 'کلید ثبت شده؛ سرویس پاسخ نداد' : 'سرویس در دسترس نیست');
+      return card(p.label, ok, msg);
+    }).join('');
+    const sel = $('chatProvider');
+    document.querySelectorAll('#chatProvider option[data-custom="1"]').forEach(o => o.remove());
+    custom.forEach(p => { const o = document.createElement('option'); o.value = p.id; o.dataset.custom = '1'; o.dataset.models = (p.models || []).join('|'); o.textContent = p.label; sel.appendChild(o); });
+    $('providerStatus').classList.remove('hide');
+  } catch (e) { $('providerStatus').innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; $('providerStatus').classList.remove('hide'); }
+}
+async function loadProviderExplorer() {
+  const refresh = $('providerExplorerRefresh');
+  if (refresh && !refresh.dataset.bound) { refresh.onclick = loadProviderExplorer; refresh.dataset.bound = '1'; }
+  try {
+    const r = await geminiBridge('GET', '/api/providers/status');
+    renderProviderExplorer(r.data || {});
+  } catch (e) {
+    const grid = $('providerExplorerGrid');
+    if (grid) grid.innerHTML = `<div class="alert bad">${esc(e.message || 'وضعیت Providerها خوانده نشد')}</div>`;
+  }
+}
+function renderProviderExplorer(d) {
+  const grid = $('providerExplorerGrid'), filter = $('providerExplorerFilter');
+  if (!grid) return;
+  const rows = [];
+  const add = (id, label, online, models, detail) => rows.push({ id, label, online: Boolean(online), models: Array.isArray(models) ? models : [], detail: detail || '' });
+  add('deepseek', 'DeepSeek', d.deepseek?.online, ['deepseek-chat','deepseek-reasoner'], d.deepseek?.online ? 'Gateway متصل' : 'ورود لازم');
+  add('gemini', 'Gemini Web2API', d.gemini?.online, d.gemini?.webModels || [], `${(d.gemini?.nodes || []).filter(n => n.online).length} گره آنلاین`);
+  add('grok', 'Grok2API', d.grok?.online, d.grok?.models || [], d.grok?.online ? 'API متصل' : 'حساب/مدل لازم');
+  add('chatgpt', 'ChatGPT Web', d.chatgpt?.loggedIn, ['chatgpt-web'], d.chatgpt?.message || '');
+  add('qwen', 'Qwen Web', d.qwen?.loggedIn, ['qwen-web'], d.qwen?.message || '');
+  (d.custom || []).forEach(p => add(p.id, p.label || p.id, p.online, p.models || [], p.online ? 'API متصل' : (p.configured ? 'کلید ثبت شده؛ سرویس پاسخ نداد' : 'کلید اختیاری/لازم است')));
+  const names = [...new Set(rows.map(x => x.label))];
+  if (filter && filter.options.length <= 1) names.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; filter.appendChild(o); });
+  const render = () => {
+    const f = filter?.value || '';
+    const list = rows.filter(x => !f || x.label === f);
+    $('providerExplorerCount').textContent = rows.reduce((n, x) => n + x.models.length, 0) + ' مدل';
+    $('providerExplorerHint').textContent = `${rows.filter(x => x.online).length}/${rows.length} Provider آنلاین`;
+    grid.innerHTML = list.map(x => `<div class="prov" style="margin-top:0"><div class="prov-h"><b>${esc(x.label)}</b><span class="badge ${x.online ? 'ok' : 'warn'}">${x.online ? 'متصل' : 'نیازمند ورود'}</span></div><div class="mut" style="font-size:12px;margin:6px 0">${esc(x.detail)}</div><div class="ltr mut" style="font-size:11px;line-height:1.8">${x.models.length ? x.models.slice(0,6).map(esc).join(' · ') : 'مدلی اعلام نشده'}</div></div>`).join('');
+  };
+  render();
+  if (filter && !filter.dataset.bound) { filter.onchange = render; filter.dataset.bound = '1'; }
+}
+async function loadNotebookLmStatus() {
+  $('notebookLmStatus').textContent = 'در حال بررسی…'; $('notebookLmStatus').className = 'badge';
+  try {
+    const d = await geminiBridge('GET', '/api/notebooklm/status');
+    if (!d.success) throw new Error(d.message || 'وضعیت نامشخص');
+    const s = d.data || {};
+    if (s.online && s.authenticated) { $('notebookLmStatus').textContent = 'NotebookLM آماده ✓'; $('notebookLmStatus').className = 'badge ok'; }
+    else if (s.online) { $('notebookLmStatus').textContent = 'سرویس روشن؛ ورود Google لازم است'; $('notebookLmStatus').className = 'badge warn'; }
+    else if (s.configured) { $('notebookLmStatus').textContent = 'تنظیم شده؛ سرویس خاموش است'; $('notebookLmStatus').className = 'badge warn'; }
+    else { $('notebookLmStatus').textContent = 'راه‌اندازی نشده'; $('notebookLmStatus').className = 'badge bad'; }
+    $('notebookLmStatus').title = s.message || s.baseUrl || '';
+  } catch (e) { $('notebookLmStatus').textContent = 'NotebookLM در دسترس نیست'; $('notebookLmStatus').className = 'badge bad'; $('notebookLmStatus').title = e.message; }
+}
+
+$('btnSaveGrok').onclick = async () => {
+  $('btnSaveGrok').disabled = true; $('grokConfigMsg').textContent = 'در حال ذخیره…';
+  try {
+    const body = { baseUrl: $('grokBaseUrl').value.trim() };
+    if ($('grokClientKey').value.trim()) body.apiKey = $('grokClientKey').value.trim();
+    const d = await geminiBridge('POST', '/api/grok/config', body); $('grokClientKey').value = '';
+    if (!d.success) throw new Error(d.message || 'ذخیره اتصال ناموفق بود');
+    $('grokConfigMsg').textContent = d.data.configured ? 'اتصال Grok ذخیره شد ✓' : 'آدرس ذخیره شد؛ هنوز Client Key وارد نشده'; $('grokConfigMsg').className = d.data.configured ? 'ok' : 'warn';
+    loadProviderStatus();
+  } catch (e) { $('grokConfigMsg').textContent = e.message; $('grokConfigMsg').className = 'bad'; }
+  finally { $('btnSaveGrok').disabled = false; }
+};
+
+async function loadAudit() {
+  $('auditChecks').innerHTML = '<div class="empty">در حال ممیزی…</div>';
+  try {
+    const r = await api('GET', '/api/platform-audit');
+    if (!r.success) throw new Error(r.message || 'ممیزی ناموفق بود');
+    const d = ST.audit = r.data || {}, rawAccounts = d.accounts || [], sessions = d.sessions || {}, cache = d.cachePolicy || {};
+    const accounts = rawAccounts.map(a => {
+      const expired = (a.status === 'cooldown' || a.raw_status === 'cooldown') && Number(a.cooldown_until || 0) <= Date.now() / 1000;
+      return expired ? { ...a, status: 'ready', score: Math.max(Number(a.score || 0), Math.max(0, 85 - Number(a.failure_count || 0) * 3)) } : a;
+    });
+    const readyCount = accounts.filter(a => ['ok', 'ready'].includes(a.status)).length;
+    const checks = (d.checks || []).map(c => c.key === 'healthy' ? { ...c, ok: accounts.length > 0 && readyCount === accounts.length, detail: `${readyCount} آماده از ${accounts.length}` } : c);
+    const auditScore = checks.length ? Math.round(checks.filter(c => c.ok).length * 100 / checks.length) : Number(d.score || 0);
+    $('auditStats').innerHTML = [
+      ['امتیاز زیرساخت', `<b class="${auditScore >= 80 ? 'ok' : 'warn'}">${auditScore}٪</b>`],
+      ['حساب‌ها', accounts.length], ['حساب آماده', readyCount],
+      ['نشست ثابت', sessions.fixed || 0], ['نشست قدیمی', (sessions.legacy || []).length],
+    ].map(x => `<div class="stat"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+    $('auditChecks').innerHTML = checks.map(c => `<div class="alert ${c.ok ? 'ok' : 'warn'}"><b>${c.ok ? '✓' : '⚠'} ${esc(c.label)}</b><br><span class="mut">${esc(c.detail)}</span></div>`).join('');
+    $('auditAccounts').innerHTML = accounts.length ? `<table><tr><th>حساب</th><th>وضعیت</th><th>امتیاز</th><th>موفق/کل</th><th>میانگین تأخیر</th><th>آخرین خطا</th></tr>${accounts.map(a => `<tr><td>${esc(a.name)}</td><td class="${['ok','ready'].includes(a.status) ? 'ok' : 'warn'}">${esc(a.status === 'ready' ? 'آماده' : a.status)}</td><td><div class="meter"><i style="width:${Number(a.score || 0)}%"></i></div>${Number(a.score || 0)}٪</td><td>${Number(a.success_count || 0)} / ${Number(a.request_count || 0)}</td><td class="ltr">${a.average_latency_ms == null ? '—' : a.average_latency_ms + ' ms'}</td><td class="mut">${esc(a.last_error || '—')}</td></tr>`).join('')}</table>` : '<div class="empty">حسابی ثبت نشده است.</div>';
+    $('auditSessions').innerHTML = `<table><tr><td>کل نشست‌ها</td><td>${Number(sessions.total || 0)}</td></tr><tr><td>ثابت و نسخه جدید</td><td class="ok">${Number(sessions.fixed || 0)}</td></tr><tr><td>قدیمی/بدون شناسه</td><td class="${(sessions.legacy || []).length ? 'warn' : 'ok'}">${(sessions.legacy || []).length}</td></tr></table>`;
+    $('auditCache').innerHTML = `<table><tr><td>نوع</td><td>${cache.exactOnly ? 'Exact' : '—'}</td></tr><tr><td>TTL تحلیل</td><td>${Number(cache.analysisTtlSec || 0)} ثانیه</td></tr><tr><td>Fallback داشبورد</td><td>${Number(cache.staleFallbackSec || 0)} ثانیه</td></tr></table><div class="hint">موارد خارج از کش: ${(cache.excluded || []).map(esc).join('، ')}</div>`;
+    renderReliability();
+    toast('ممیزی زیرساخت به‌روز شد');
+  } catch (e) { $('auditChecks').innerHTML = `<div class="empty bad">${esc(e.message)}</div>`; }
+}
+
+async function loadRecentConvs() {
+  $('recentConvs').innerHTML = '<div class="empty">در حال خواندن…</div>';
+  const d = await api('GET', '/api/recent-conversations');
+  if (!d.success) { $('recentConvs').innerHTML = '<div class="empty bad">' + esc(d.message || 'خطا') + '</div>'; return; }
+  const rows = (d.data && d.data.conversations) || [];
+  $('recentConvs').innerHTML = rows.length ? `<table><tr><th>مشتری</th><th>پلتفرم</th><th>آخرین پیام</th><th>فرستنده</th><th>زمان</th></tr>` +
+    rows.map(c => {
+      const lead = c.lead || {}, lm = c.last_message || {};
+      const who = lm.role === 'assistant' ? 'ربات' : lm.role === 'user' ? 'مشتری' : (lm.role || '—');
+      return `<tr><td>${esc(lead.full_name || lead.username || '—')}</td><td class="mut">${esc(lead.platform || c.platform || '—')}</td>
+        <td>${esc(String(lm.content || '').slice(0, 140))}</td><td class="mut">${esc(who)}</td><td class="mut">${when(lm.created_at || c.updated_at)}</td></tr>`;
+    }).join('') + '</table>' : '<div class="empty">مکالمه‌ای پیدا نشد.</div>';
+}
+
+async function refresh() {
+  if (window.MS_ONLY) return; // در حالت درگاه ۴۱۰۰، پنل SmartBot بالا نیست و این فراخوانی‌ها ۴۰۱ می‌گیرند
+  if (refreshBusy) return;
+  refreshBusy = true;
+  try {
+    const [s, g, c] = await Promise.all([api('GET', '/proxy/'), api('GET', '/proxy/gateway/status'), api('GET', '/api/cache')]);
+    ST.settings = s.success ? s.data : null; ST.gw = g.success ? g.data : null; ST.gwErr = g.success ? '' : g.message;
+    ST.cache = c.success ? c.data : null;
+    if (!s.success) toast(s.message || 'خطا در خواندنِ تنظیمات');
+    render();
+    await loadLogs();
+    $('lastRefresh').textContent = 'آخرین تازه‌سازی: ' + new Date().toLocaleTimeString('fa-IR');
+  } catch (e) {
+    ST.gw = null; ST.gwErr = 'ارتباط با سرویس قطع است';
+    render();
+  } finally {
+    refreshBusy = false;
+  }
+}
+
+function render() {
+  const s = ST.settings, g = ST.gw;
+  // آمار
+  const accs = g ? g.accounts : [], healthy = accs.filter(accountReady).length;
+  const on = s ? s.features.filter(f => f.enabled).length : 0;
+  const readCache = ST.cache && ST.cache.reads ? ST.cache.reads : { size: 0, ttlSec: 12, staleMaxSec: 300 };
+  const analysisCache = ST.cache && ST.cache.analysis ? ST.cache.analysis : { size: 0, ttlSec: 900 };
+  const cacheStats = ST.cache && ST.cache.stats ? ST.cache.stats : {};
+  const persistentCache = ST.cache && ST.cache.persistent ? ST.cache.persistent : null;
+  const cachedReads = Number(readCache.size || 0);
+  $('stats').innerHTML = [
+    ['حساب‌های DeepSeek', accs.length], ['حساب‌های سالم', '<span class="' + (healthy ? 'ok' : 'bad') + '">' + healthy + '</span>'],
+    ['مکالمات', g ? g.conversationCount : '—'], ['قابلیت‌های روشن', on + ' از ' + (s ? s.features.length : '—')], ['کش خواندنی', cachedReads + ' پاسخ'],
+  ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  $('cacheInfo').innerHTML = ST.cache
+    ? `کشِ وضعیت و رویدادها: <b>${cachedReads}</b> پاسخ، اعتبار تازه <b>${Number(readCache.ttlSec || 12)}</b> ثانیه، fallback قطعی تا <b>${Number(readCache.staleMaxSec || 300)}</b> ثانیه · کش تحلیل AI: <b>${Number(analysisCache.size || 0)}</b> پاسخ<br>
+       نسخه: <span class="ltr">${esc(ST.cache.version || 'memory-v1')}</span> · hit: <b>${Number(cacheStats.hits || 0)}</b> · miss: <b>${Number(cacheStats.misses || 0)}</b> · stale: <b>${Number(cacheStats.staleHits || 0)}</b> · حذف LRU: <b>${Number(cacheStats.evictions || 0)}</b>${persistentCache ? ` · بازیابی پس از ری‌استارت: <b>${Number(cacheStats.restored || 0)}</b> · ورودی امن دیسک: <b>${Number(persistentCache.safeEntries || 0)}</b>` : ''}`
+    : 'وضعیت کش در دسترس نیست.';
+
+  renderGatewayMetrics();
+}
+
+async function loadLogs() {
+  let d = await api('GET', '/proxy/events');
+  if (!d.success) {
+    const fallback = await api('GET', '/proxy/gateway/logs');
+    d = fallback.success ? { success:true, data:{ events:(fallback.data.logs || []).map(x => ({ source:'gateway', type:'gateway_request', ...x })) } } : fallback;
+  }
+  if (!d.success) { $('dashLogs').innerHTML = '<div class="empty bad">' + esc(d.message || 'خطا') + '</div>'; return; }
+  ST.events = d.data.events || [];  renderGatewayMetrics();
+  const row = l => `<tr><td class="mut">${when(l.ts || l.created_at)}</td><td class="ltr">${esc(l.script_name || l.model || l.type)}</td><td class="${l.status === 'ok' || l.success === 1 ? 'ok' : 'bad'}">${esc(l.status || (l.success ? 'ok' : 'error'))}</td><td>${l.latency_ms || l.duration_ms || 0}ms</td><td class="mut">${esc(l.error_msg || l.message || '')}</td></tr>`;
+  const head = '<tr><th>زمان</th><th>مدل</th><th>وضعیت</th><th>تأخیر</th><th>پیام</th></tr>';
+  const all = ST.events;
+  $('dashLogs').innerHTML = all.length ? '<table>' + head + all.slice(0, 8).map(row).join('') + '</table>' : '<div class="empty">هنوز درخواستی ثبت نشده است.</div>';
+}
+
+function renderEvents() {
+  const q = ($('eventSearch').value || '').trim().toLowerCase(), wanted = $('eventStatus').value;
+  const list = ST.events.filter(e => {
+    const status = e.status || (e.success ? 'ok' : 'error');
+    const latency = Number(e.duration_ms || e.latency_ms || 0);
+    const matchesStatus = !wanted || (wanted === 'slow' ? latency > 30000 : wanted === 'failover' ? (Number(e.attempt || 1) > 1 || status === 'failed_attempt') : status === wanted);
+    return matchesStatus && (!q || JSON.stringify(e).toLowerCase().includes(q));
+  });
+  $('logs').innerHTML = list.length ? `<div class="event-list">${list.map(e => {
+    const status = e.status || (e.success ? 'ok' : 'error');
+    const label = e.script_name || e.type || e.model || 'رویداد AI';
+    const latency = e.duration_ms || e.latency_ms || 0;
+    const detail = [['شناسه',e.id],['قابلیت/اسکریپت',e.script_name],['لید',e.lead_id],['پلتفرم',e.platform],['مدل',e.model],['توکن ورودی',e.tokens_input],['توکن خروجی',e.tokens_output],['هزینه',e.cost_usd],['نوع خطا',e.error_type],['پیام',e.error_msg || e.message]].filter(x => x[1] !== null && x[1] !== undefined && x[1] !== '');
+    return `<details class="event"><summary><span class="mut">${when(e.ts || e.created_at)}</span><span><i class="badge ${esc(e.source)}">${esc(e.source || 'event')}</i></span><strong>${esc(label)}</strong><span class="${status === 'ok' ? 'ok' : 'bad'}">${esc(status)}</span><span class="mut ltr">${latency}ms</span></summary><div class="event-body"><div class="event-grid">${detail.map(([k,v]) => `<div class="event-kv"><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</div><pre class="json">${esc(JSON.stringify(e,null,2))}</pre></div></details>`;
+  }).join('')}</div>` : '<div class="empty">رویدادی مطابق فیلتر پیدا نشد.</div>';
+}
+
+// ─── یادگیریِ دو مرحله‌ای SmartBot ─────────────────────────────
+async function loadLearning() {
+  $('learnCandidates').innerHTML = '<div class="empty">در حال خواندن پیشنهادها…</div>';
+  // از سرور قدیمی نمونه‌ی بیشتری می‌گیریم، اما پس از فیلتر ایمنی حداکثر ۳۰ مورد رندر می‌شود.
+  const d = await api('GET', '/proxy/learning/overview?limit=200');
+  if (!d.success) {
+    ST.learning = null;
+    const message = d.message || d.error || 'API یادگیری روی SmartBot در دسترس نیست';
+    $('learnStats').innerHTML = '';
+    $('learnCandidates').innerHTML = `<div class="alert warn">${esc(message)}<br>فایل backend یادگیری باید روی هاست SmartBot مستقر و سرویس راه‌اندازی مجدد شود.</div>`;
+    $('learnVerified').innerHTML = $('learnActivity').innerHTML = '<div class="empty">—</div>';
+    return;
+  }
+  ST.learning = d.data || {};
+  renderLearning();
+}
+
+function renderLearning() {
+  const data = ST.learning || {}, s = data.stats || {};
+  const rawCandidates = data.candidates || [];
+  const safeCandidates = rawCandidates.filter(c => !learningUnsafe(c.text, c.current_reply, c.confidence));
+  const candidates = safeCandidates.slice(0, 30);
+  const rawMemory = data.verified || [];
+  const safeMemory = rawMemory.filter(v => !learningUnsafe(v.text || v.key, v.reply));
+  const memory = safeMemory.slice(0, 50);
+  const locallyFiltered = rawCandidates.length - safeCandidates.length;
+  const locallyUnsafeMemory = rawMemory.length - safeMemory.length;
+  $('learnStats').innerHTML = [
+    ['پیشنهاد در انتظار', candidates.length], ['حافظه قابل‌نمایش', memory.length],
+    ['مکالمات', s.conversations || 0], ['پیام مشتری', s.user_messages || 0],
+    ['لید موفق', s.successful_leads || 0], ['خطاهای AI', s.ai_errors || 0],
+    ['موارد ناامن فیلترشده', Number(s.filtered_unsafe || 0) + locallyFiltered], ['حافظه پنهان‌شده', Number(s.unsafe_verified || 0) + locallyUnsafeMemory],
+    ['کشِ تشخیصِ استیت/استخراج', s.classify_cache || 0],
+  ].map(([k,v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+  data.candidates = candidates;
+  $('learnCandidates').innerHTML = candidates.length ? candidates.map((c, i) => `<div class="event" style="margin-bottom:10px">
+    <div style="padding:13px 14px"><div class="row between"><strong>${esc(c.text)}</strong><span class="badge ${c.from_successful_lead ? 'gateway' : ''}">امتیاز ${Number(c.score || 0)}</span></div>
+      <div class="hint">${esc((c.reasons || []).join(' · ') || 'نمونه مکالمه')} · intent: <span class="ltr">${esc(c.suggested_intent || 'unknown')}</span> · اطمینان ${Number(c.confidence || 0)}٪ · ${when(c.created_at)}</div>
+      <textarea class="fa" rows="2" data-learn-reply="${i}" placeholder="پاسخ صحیح را بنویسید">${esc(c.current_reply || '')}</textarea>
+      <div class="row"><input data-learn-intent="${i}" style="width:210px;margin:0" value="${esc(c.suggested_intent && c.suggested_intent !== 'unknown' ? c.suggested_intent : 'console_manual')}" placeholder="intent"><button data-learn-approve="${i}">تأیید و یادگیری</button><button class="ghost" data-learn-reject="${i}">رد پیشنهاد</button></div>
+    </div></div>`).join('') : '<div class="empty">پیشنهاد بررسی‌نشده‌ای وجود ندارد.</div>';
+  document.querySelectorAll('[data-learn-approve]').forEach(b => b.onclick = () => reviewLearningCandidate(Number(b.dataset.learnApprove), 'approve'));
+  document.querySelectorAll('[data-learn-reject]').forEach(b => b.onclick = () => reviewLearningCandidate(Number(b.dataset.learnReject), 'reject'));
+
+  data.verified = memory;
+  $('learnVerified').innerHTML = memory.length ? `<table><tr><th>پیام</th><th>پاسخ</th><th>intent</th><th>استفاده</th><th>به‌روزرسانی</th><th></th></tr>` + memory.map((v, i) =>
+    `<tr><td>${esc(v.text || v.key)}</td><td>${esc(String(v.reply || '').slice(0,180))}</td><td class="ltr">${esc(v.intent || '')}</td><td>${Number(v.hits || 0)}</td><td class="mut">${when(v.updated_at || v.created_at)}</td><td><button class="del" data-learn-invalidate="${i}">حذف</button></td></tr>`
+  ).join('') + '</table>' : '<div class="empty">هنوز پاسخ تأییدشده‌ای ثبت نشده است.</div>';
+  document.querySelectorAll('[data-learn-invalidate]').forEach(b => b.onclick = () => invalidateLearning(Number(b.dataset.learnInvalidate)));
+
+  const activity = data.activity || [];
+  $('learnActivity').innerHTML = activity.length ? `<table><tr><th>زمان</th><th>ادمین</th><th>عملیات</th><th>جزئیات</th></tr>` + activity.map(a =>
+    `<tr><td class="mut">${when(a.created_at)}</td><td>${esc(a.username || '')}</td><td class="ltr">${esc(a.action || '')}</td><td>${esc(a.detail || '')}</td></tr>`
+  ).join('') + '</table>' : '<div class="empty">هنوز فعالیتی ثبت نشده است.</div>';
+}
+
+async function reviewLearningCandidate(index, decision) {
+  const item = (ST.learning && ST.learning.candidates || [])[index]; if (!item) return;
+  const reply = decision === 'approve' ? (document.querySelector(`[data-learn-reply="${index}"]`).value || '').trim() : '';
+  const intent = (document.querySelector(`[data-learn-intent="${index}"]`).value || 'console_manual').trim();
+  if (decision === 'approve' && !reply) return toast('پاسخ صحیح را وارد کنید');
+  const d = await api('POST', '/proxy/learning/review', {
+    text: item.text, reply, intent, group: item.suggested_group || intent,
+    conversationId: item.conversation_id, decision,
+    note: `score=${item.score || 0}; source=conversation`,
+  });
+  if (!d.success) return toast(d.message || 'ثبت نشد');
+  if (d.data && d.data.ok === false) return toast('گارد سلامت رد کرد: ' + (d.data.reason || d.data.guard || 'نامعتبر'));
+  toast(decision === 'approve' ? 'پاسخ تأیید و وارد حافظه شد' : 'پیشنهاد رد شد');
+  loadLearning();
+}
+
+async function invalidateLearning(index) {
+  const item = (ST.learning && ST.learning.verified || [])[index]; if (!item) return;
+  if (!confirm('این پاسخ از حافظه تأییدشده حذف شود؟')) return;
+  const d = await api('POST', '/proxy/learning/invalidate', { text: item.text || item.key, note: 'removed from console' });
+  toast(d.success ? `حذف شد (${Number(d.data && d.data.removed || 0)} رکورد)` : (d.message || 'حذف نشد'));
+  if (d.success) loadLearning();
+}
+
+
+// ── ورودِ خودکارِ حساب‌ها (accountLogins.js): رمز فقط به سرورِ محلیِ همین کنسول می‌رود و هرگز برنمی‌گردد ──
+let LP = { id: null, name: '' };
+const fmtT = t => t ? new Date(t).toLocaleString('fa-IR') : '—';
+async function decorateLogins() {
+  const d = await api('GET', '/api/logins').catch(() => null);
+  const map = {}; ((d && d.data) || []).forEach(x => map[x.id] = x); ST.logins = map;
+  document.querySelectorAll('[data-login]').forEach(b => {
+    const x = map[b.dataset.login];
+    b.textContent = x && x.hasPassword ? (x.pausedUntil ? 'ورود خودکار ⏸' : 'ورود خودکار ✓') : 'ورود خودکار';
+    b.title = x ? 'ذخیره‌شده: ' + x.identifierMasked : 'هنوز اطلاعاتِ ورود ذخیره نشده';
+  });
+  if (LP.id) paintLoginStatus();
+}
+function paintLoginStatus() {
+  const x = (ST.logins || {})[LP.id];
+  $('lpStatus').className = x && x.lastError ? 'bad' : 'mut';
+  $('lpStatus').textContent = !x ? 'اطلاعاتِ ورودی ذخیره نشده.'
+    : 'ذخیره‌شده: ' + x.identifierMasked + ' · آخرین تازه‌سازیِ موفق: ' + fmtT(x.lastOkAt) + (x.pausedUntil ? ' · تلاشِ خودکار تا ' + fmtT(x.pausedUntil) + ' متوقف است (۳ شکستِ پشت‌سرهم)' : '') + (x.lastError ? ' · آخرین خطا: ' + x.lastError : '');
+}
+function openLoginPanel(id, name) {
+  LP = { id, name }; $('lpTitle').textContent = 'ورود خودکار — ' + (name || id);
+  $('lpIdent').value = ''; $('lpPass').value = ''; $('lpArea').value = '';
+  $('loginPanel').classList.remove('hide'); paintLoginStatus(); $('lpIdent').focus();
+}
+async function lpCall(method, suffix, body, busyMsg) {
+  if (!LP.id) return null;
+  $('lpStatus').className = 'mut'; $('lpStatus').textContent = busyMsg || 'در حال انجام…';
+  ['lpSave', 'lpTest', 'lpRefresh', 'lpDel'].forEach(i => $(i).disabled = true);
+  try { return await api(method, '/api/logins/' + encodeURIComponent(LP.id) + (suffix || ''), body); }
+  catch (e) { return { success: false, message: e.message }; }
+  finally { ['lpSave', 'lpTest', 'lpRefresh', 'lpDel'].forEach(i => $(i).disabled = false); }
+}
+$('chatProvider').onchange = () => {
+  const sel = $('chatProvider'), provider = sel.value;
+  let models = provider === 'deepseek' ? ['deepseek-chat','deepseek-reasoner','deepseek-search'] : provider === 'chatgpt' ? ['chatgpt-web'] : provider === 'qwen' ? ['qwen-web'] : provider === 'gemini' ? ['gemini-3.6-flash','gemini-3.7-flash','gemini-3.5-flash-thinking-lite'] : provider === 'freebuff' ? ['deepseek-v4.1-flash','deepseek-v4-flash','deepseek-v4-pro','gpt-6-luna','claude-sonnet-5-5','gemini-3.8-flash','kimi-k3'] : ['grok-chat-fast','grok-chat-auto','grok-chat-expert','grok-4.5','grok-4.20-0309-non-reasoning','grok-4.20-0309-reasoning'];
+  const opt = sel.options[sel.selectedIndex], preset = opt && opt.dataset && opt.dataset.models ? opt.dataset.models.split('|').filter(Boolean) : null;
+  if (preset && preset.length) models = preset;
+  $('chatModel').innerHTML = models.map(x => `<option>${esc(x)}</option>`).join('');
+};
+async function openQwenChrome() {
+  const msg = document.getElementById('qwenOpenMsg'); if (msg) msg.textContent = 'در حال باز کردن Chrome…';
+  const d = await geminiBridge('POST', '/api/qwen/open', {}).catch(e => ({ success: false, message: e.message }));
+  if (msg) msg.textContent = d.success ? 'Chrome باز شد؛ در آن وارد Qwen شوید' : (d.message || 'خطا');
+}
+async function openChatgptChrome(btn) {
+  const msg = document.getElementById('chatgptOpenMsg'); if (msg) msg.textContent = 'در حال باز کردن Chrome…';
+  const d = await geminiBridge('POST', '/api/chatgpt/open', {}).catch(e => ({ success: false, message: e.message }));
+  if (msg) msg.textContent = d.success ? 'Chrome باز شد؛ در آن وارد ChatGPT شوید' : (d.message || 'خطا');
+}
+$('btnChat').onclick = async () => {
+  const m = $('chatMsg').value.trim(); if (!m) return;
+  const box = $('chat'); box.insertAdjacentHTML('beforeend', `<div class="msg u">${esc(m)}</div>`); $('chatMsg').value = '';
+  $('btnChat').disabled = true; $('cacheResult').textContent = '';
+  let d;
+  try {
+    d = $('chatProvider').value === 'deepseek'
+      ? await api('POST', '/proxy/gateway/chat', { message: m, model: $('chatModel').value })
+      : await geminiBridge('POST', '/api/providers/chat', { provider: $('chatProvider').value, message: m, model: $('chatModel').value, sessionId: `smartbot-console-${$('chatProvider').value}` });
+  } catch (e) { d = { success: false, message: e.message }; }
+  $('btnChat').disabled = false;
+  box.insertAdjacentHTML('beforeend', `<div class="msg a ${d.success ? '' : 'bad'}">${esc(d.success ? d.data.reply : (d.message || 'خطا'))}</div>`); box.scrollTop = box.scrollHeight;
+  if (d.success) lastChat = { user: m, reply: d.data.reply };
+};
+
+// ─── داور متنی و مکالمه به متن ───────────────────────────────
+$('btnJudge').onclick = async () => {
+  const text = $('judgeText').value.trim(), criteria = $('judgeCriteria').value.trim();
+  if (!text) { $('judgeMsg').textContent = 'متن را وارد کنید'; $('judgeMsg').className = 'bad'; return; }
+  const prompt = `نقش شما داور بی‌طرف متن فارسی است. فقط بر اساس معیار داده‌شده داوری کن. خروجی کوتاه و دقیق باشد و شامل «رأی»، «امتیاز از ۱۰۰»، «دلایل» و «نسخه اصلاح‌شده» باشد. هیچ واقعیت، قیمت یا قانون تازه‌ای نساز.\nمعیار: ${criteria}\nمتن: ${text}`;
+  $('btnJudge').disabled = true; $('judgeMsg').textContent = 'در حال داوری…'; $('judgeMsg').className = 'mut'; $('judgeResult').innerHTML = '';
+  try {
+    const d = await api('POST', '/proxy/gateway/chat', { message: prompt, model: $('judgeModel').value, session_id: 'smartbot-text-judge' });
+    if (!d.success) throw new Error(d.message || 'داوری انجام نشد');
+    $('judgeResult').innerHTML = `<div class="alert ok" style="white-space:pre-wrap;line-height:2">${esc(d.data.reply)}</div>`;
+    $('judgeMsg').textContent = 'داوری کامل شد'; $('judgeMsg').className = 'ok';
+  } catch (e) { $('judgeMsg').textContent = e.message; $('judgeMsg').className = 'bad'; }
+  finally { $('btnJudge').disabled = false; }
+};
+
+$('btnGeminiJudge').onclick = async () => {
+  const text = $('judgeText').value.trim(), criteria = $('judgeCriteria').value.trim();
+  if (!text) { $('judgeMsg').textContent = 'متن را وارد کنید'; $('judgeMsg').className = 'bad'; return; }
+  const prompt = `نقش شما داور بی‌طرف متن فارسی است. فقط بر اساس معیار داده‌شده داوری کن. خروجی کوتاه و دقیق باشد و شامل «رأی»، «امتیاز از ۱۰۰»، «دلایل» و «نسخه اصلاح‌شده» باشد. هیچ واقعیت، قیمت یا قانون تازه‌ای نساز.\nمعیار: ${criteria}\nمتن: ${text}`;
+  $('btnGeminiJudge').disabled = true; $('geminiJudgeResult').innerHTML = '<div class="mut">در حال داوری دوم…</div>';
+  try {
+    const d = await geminiBridge('POST', '/api/gemini/chat', { message: prompt, model: $('geminiJudgeModel').value, session_id: 'smartbot-text-judge-gemini' });
+    if (!d.success) throw new Error(d.message || 'داوری Gemini انجام نشد');
+    $('geminiJudgeResult').innerHTML = `<div class="alert ok" style="white-space:pre-wrap;line-height:2"><b>نتیجه Gemini (${esc(d.data.model)}):</b>\n${esc(d.data.reply)}</div>`;
+  } catch (e) { $('geminiJudgeResult').innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
+  finally { $('btnGeminiJudge').disabled = false; }
+};
+
+$('btnGrokJudge').onclick = async () => {
+  const text = $('judgeText').value.trim(), criteria = $('judgeCriteria').value.trim();
+  if (!text) { $('grokJudgeMsg').textContent = 'متن را وارد کنید'; $('grokJudgeMsg').className = 'bad'; return; }
+  const prompt = `نقش شما داور بی‌طرف متن فارسی است. فقط بر اساس معیار داده‌شده داوری کن. خروجی کوتاه شامل رأی، امتیاز از ۱۰۰، دلایل و نسخه اصلاح‌شده باشد. واقعیت، قیمت یا قانون تازه نساز.\nمعیار: ${criteria}\nمتن: ${text}`;
+  $('btnGrokJudge').disabled = true; $('grokJudgeMsg').textContent = 'در حال داوری…'; $('grokJudgeResult').innerHTML = '';
+  try {
+    const d = await geminiBridge('POST', '/api/providers/chat', { provider: 'grok', message: prompt, model: $('grokJudgeModel').value.trim() || 'grok-4.5' });
+    if (!d.success) throw new Error(d.message || 'داوری Grok انجام نشد');
+    $('grokJudgeResult').innerHTML = `<div class="alert ok" style="white-space:pre-wrap;line-height:2"><b>نتیجه Grok (${esc(d.data.model)}):</b>\n${esc(d.data.reply)}</div>`;
+    $('grokJudgeMsg').textContent = 'داوری کامل شد'; $('grokJudgeMsg').className = 'ok';
+  } catch (e) { $('grokJudgeMsg').textContent = e.message; $('grokJudgeMsg').className = 'bad'; }
+  finally { $('btnGrokJudge').disabled = false; }
+};
+
+const btnStt = $('btnStt');
+if (btnStt) btnStt.onclick = async () => {
+  const file = $('sttFile').files && $('sttFile').files[0];
+  if (!file) { $('sttMsg').textContent = 'یک فایل صوتی انتخاب کنید'; $('sttMsg').className = 'bad'; return; }
+  if (file.size > 100 * 1024 * 1024) { $('sttMsg').textContent = 'حجم فایل بیشتر از ۱۰۰ مگابایت است'; $('sttMsg').className = 'bad'; return; }
+  const ext = ((file.name.split('.').pop() || 'wav').toLowerCase().match(/^[a-z0-9]{1,5}$/) || ['wav'])[0];
+  const headers = { 'Content-Type': 'application/octet-stream', 'X-Audio-Ext': ext };
+  const consoleKey = localStorage.getItem('deepseek-console-access-key'); if (consoleKey) headers['X-Console-Key'] = consoleKey;
+  $('btnStt').disabled = true; $('sttMsg').textContent = 'در حال پردازش؛ فایل‌های طولانی ممکن است چند دقیقه زمان ببرند…'; $('sttMsg').className = 'mut'; $('sttResult').innerHTML = '';
+  try {
+    if ($('sttMode').value === 'notebooklm') {
+      $('sttMsg').textContent = 'در حال ارسال امن به سرویس محلی NotebookLM و استخراج متن…';
+      headers['X-NotebookLM-Keep'] = ($('notebookLmKeep') && $('notebookLmKeep').checked) ? '1' : '0';
+      if (!/\.(wav|mp3|m4a|aac|ogg|opus|aiff|aif|amr|3gp|3g2|mp4|mpeg|wma)$/i.test(file.name)) throw new Error('این فرمت در NotebookLM پشتیبانی نمی‌شود؛ MP3، WAV یا M4A را انتخاب کنید.');
+      const response = await fetch('/api/notebooklm/transcribe', { method: 'POST', headers, body: file });
+      const direct = await response.json();
+      if (!response.ok || !direct.success) throw new Error(direct.message || 'تبدیل NotebookLM انجام نشد');
+      const result = direct.data || {};
+      $('sttResult').innerHTML = `<div class="stats">${[['وضعیت','آماده'],['موتور','NotebookLM'],['زمان پردازش',Number(result.elapsedSeconds || 0).toFixed(1) + ' ثانیه'],['نویسه',Number(result.charCount || 0).toLocaleString('fa-IR')]].map(([k,v]) => `<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div><div class="card" style="margin:10px 0 0"><h2>متن استخراج‌شده از مکالمه</h2><div class="hint">${result.kept ? `دفترچه نگه داشته شد: ${esc(result.notebookId || '')}` : 'دفترچه موقت پس از استخراج حذف شد.'}</div><div style="white-space:pre-wrap;line-height:2">${esc(result.transcript || 'متنی تشخیص داده نشد.')}</div></div>`;
+      $('sttMsg').textContent = result.truncated ? 'تبدیل کامل شد؛ خروجی به سقف متن رسیده است' : 'تبدیل NotebookLM کامل شد';
+      $('sttMsg').className = result.truncated ? 'warn' : 'ok';
+      return;
+    }
+    if ($('sttMode').value === 'gemini') {
+      $('sttMsg').textContent = 'در حال بارگذاری و تبدیل مستقیم با Gemini…';
+      let response = await fetch('/api/gemini/transcribe', { method: 'POST', headers, body: file });
+      if (response.status === 404) response = await fetch(`${location.protocol}//${location.hostname}:4198/api/gemini/transcribe`, { method: 'POST', headers, body: file });
+      const direct = await response.json();
+      if (!response.ok || !direct.success) throw new Error(direct.message || 'تبدیل مستقیم Gemini انجام نشد');
+      const result = direct.data || {};
+      $('sttResult').innerHTML = `<div class="stats">${[['وضعیت','آماده'],['موتور',result.model || 'Gemini'],['زمان پردازش',Number(result.elapsedSeconds || 0).toFixed(1) + ' ثانیه'],['مسیر','API رسمی Gemini']].map(([k,v]) => `<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div><div class="card" style="margin:10px 0 0"><h2>متن Gemini</h2><div style="white-space:pre-wrap;line-height:2">${esc(result.transcript || 'متنی تشخیص داده نشد.')}</div></div>`;
+      $('sttMsg').textContent = 'تبدیل مستقیم Gemini کامل شد'; $('sttMsg').className = 'ok';
+      return;
+    }
+    if ($('sttMode').value === 'grok') {
+      $('sttMsg').textContent = 'در حال بارگذاری و تبدیل مستقیم با Grok STT…';
+      let response = await fetch('/api/grok/transcribe', { method: 'POST', headers, body: file });
+      if (response.status === 404) response = await fetch(`${location.protocol}//${location.hostname}:4198/api/grok/transcribe`, { method: 'POST', headers, body: file });
+      const direct = await response.json();
+      if (!response.ok || !direct.success) throw new Error(direct.message || 'تبدیل مستقیم Grok انجام نشد');
+      const result = direct.data || {};
+      $('sttResult').innerHTML = `<div class="stats">${[['وضعیت','آماده'],['موتور',result.model || 'grok-stt'],['زمان پردازش',Number(result.elapsedSeconds || 0).toFixed(1) + ' ثانیه'],['مسیر','Grok2API']].map(([k,v]) => `<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div><div class="card" style="margin:10px 0 0"><h2>متن Grok</h2><div style="white-space:pre-wrap;line-height:2">${esc(result.transcript || 'متنی تشخیص داده نشد.')}</div></div>`;
+      $('sttMsg').textContent = 'تبدیل مستقیم Grok کامل شد'; $('sttMsg').className = 'ok';
+      return;
+    }
+    let r = await fetch('/api/stt/transcribe', { method: 'POST', headers, body: file });
+    if (r.status === 404) r = await fetch(`${location.protocol}//${location.hostname}:4198/api/stt/transcribe`, { method: 'POST', headers, body: file });
+    const d = await r.json(); if (!r.ok || !d.success) throw new Error(d.message || 'تبدیل انجام نشد');
+    const x = d.data || {}, q = x.quality || {}, segs = x.segments || [];
+    const rawTranscript = x.transcript || '';
+    $('sttResult').innerHTML = `<div class="stats">${[['وضعیت',x.status || '—'],['مدت فایل',Math.round(Number(x.duration || 0)) + ' ثانیه'],['زمان پردازش',Number(x.elapsedSeconds || 0).toFixed(1) + ' ثانیه'],['کیفیت',q.severity || (q.acceptable ? 'قابل قبول' : 'نیازمند بازبینی')]].map(([k,v]) => `<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div><div class="card" style="margin:10px 0 0"><h2>متن خام موتور محلی</h2><div style="white-space:pre-wrap;line-height:2">${esc(rawTranscript || 'متنی تشخیص داده نشد.')}</div></div><div id="sttGeminiResult"></div>${segs.length ? `<details><summary>جزئیات ${segs.length} قطعه</summary><pre class="json">${esc(JSON.stringify(segs, null, 2))}</pre></details>` : ''}`;
+    if ($('sttMode').value === 'local-gemini' && rawTranscript) {
+      $('sttMsg').textContent = 'متن استخراج شد؛ Gemini در حال بازبینی نسخه دوم است…'; $('sttMsg').className = 'mut';
+      const chunks = rawTranscript.match(/[\s\S]{1,6000}(?=\s|$)/g) || [rawTranscript];
+      const refined = [];
+      for (let i = 0; i < chunks.length; i++) {
+        const prompt = `این بخش از رونویسی مکالمه فارسی را فقط خواناتر کن. علائم نگارشی و غلط‌های کاملاً واضح را اصلاح کن. هیچ نام، عدد، قیمت، تاریخ، قانون، برچسب گوینده یا واقعیت را تغییر نده؛ چیزی اضافه، حذف یا خلاصه نکن. عبارت نامطمئن را همان‌طور نگه دار. فقط متن اصلاح‌شده را برگردان. بخش ${i + 1} از ${chunks.length}:\n\n${chunks[i]}`;
+        const g = await geminiBridge('POST', '/api/gemini/chat', { message: prompt, model: 'gemini-3.6-flash', session_id: 'smartbot-stt-review-gemini' });
+        if (!g.success) throw new Error(g.message || 'بازبینی Gemini انجام نشد');
+        refined.push(g.data.reply);
+      }
+      $('sttGeminiResult').innerHTML = `<div class="card" style="margin:10px 0 0"><h2>نسخه بازبینی‌شده با Gemini</h2><div class="hint">نسخه پیشنهادی است؛ برای نام‌ها، اعداد و قیمت‌ها با متن خام مقایسه شود.</div><div style="white-space:pre-wrap;line-height:2">${esc(refined.join('\n'))}</div></div>`;
+      $('sttMsg').textContent = 'تبدیل و بازبینی Gemini کامل شد'; $('sttMsg').className = x.status === 'ready' ? 'ok' : 'warn';
+    } else {
+      $('sttMsg').textContent = 'تبدیل محلی کامل شد'; $('sttMsg').className = x.status === 'ready' ? 'ok' : 'warn';
+    }
+  } catch (e) { $('sttMsg').textContent = e.message; $('sttMsg').className = 'bad'; }
+  finally { $('btnStt').disabled = false; }
+};
+
+$('btnCacheReply').onclick = async () => {
+  if (!lastChat.user || !lastChat.reply) { toast('اول یک پیام بفرستید تا پاسخی برای کش‌کردن باشد'); return; }
+  $('btnCacheReply').disabled = true; $('cacheResult').textContent = 'در حال ذخیره…'; $('cacheResult').className = 'mut';
+  const d = await api('POST', '/proxy/verified/confirm', { text: lastChat.user, reply: lastChat.reply, intent: $('cacheIntent').value.trim() });
+  $('btnCacheReply').disabled = false;
+  if (!d.success) { $('cacheResult').textContent = d.message || 'خطا'; $('cacheResult').className = 'bad'; return; }
+  if (d.data.cached) { $('cacheResult').textContent = '✓ کش شد — از این پس در پاسخِ واقعی استفاده می‌شود'; $('cacheResult').className = 'ok'; }
+  else { $('cacheResult').textContent = '✗ کش نشد: ' + (d.data.reason || d.data.guard || 'نامشخص'); $('cacheResult').className = 'warn'; }
+};
+boot();
+</script>
+</body>
+</html>
